@@ -198,7 +198,7 @@ const PRICE_COLUMNS = [
       'Feita do zero, sem modelo pronto',
       'Cardápio ou serviços com até 60 itens',
       'Botão do WhatsApp, mapa e horários',
-      `Pronta em até ${q.prazo_dias_uteis} dias úteis, com 2 rodadas de ajuste`
+      `Pronto em até ${q.prazo_dias_uteis} dias úteis, com 2 rodadas de ajuste`
     ],
     acao: 'Quero o meu site'
   },
@@ -271,7 +271,8 @@ function PriceColumn({ column, index, onChoose }) {
         <p className="mt-1 text-sm text-bone-muted">
           + {aPartirDe}
           {formatBRL(q.mensalidade)}/mês
-          {!combinacao && <> (menos de {formatBRL(q.mensalidade_por_dia_menos_de)} por dia)</>}
+          {/* O valor por dia só quando a Mensalidade é fixa: na Agenda ela sobe com o número de profissionais */}
+          {!combinacao && !q.mensalidade_a_partir_de && <> (menos de {formatBRL(q.mensalidade_por_dia_menos_de)} por dia)</>}
         </p>
         <p className="mt-1 text-sm text-bone-faint">1º mês incluso</p>
         <button
