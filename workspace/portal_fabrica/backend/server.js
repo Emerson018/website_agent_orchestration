@@ -194,6 +194,15 @@ async function attachTagToContact(contactId, tagName, accountId, userId) {
   }
 }
 
+// Orçamento gravado no contato: a cotação da tabela de preços (ADR 0013), com `valor` = Implantação.
+// null quando o pedido não tem preço (nenhum tipo conhecido, ou Dashboard sem Agenda).
+function orcamentoDe(tipos, profissionais) {
+  const cotacao = quoteProject({ tipos, profissionais });
+  if (!cotacao) return null;
+  const { implantacao, tipos: tiposCotados, ...resto } = cotacao;
+  return { valor: implantacao, moeda: 'BRL', tipos: tiposCotados, profissionais, ...resto };
+}
+
 // Captação de Lead Briefing: cria ou atualiza o Contato e o Deal no CRM
 app.post('/api/leads', async (req, res) => {
   try {
@@ -256,14 +265,10 @@ app.post('/api/leads', async (req, res) => {
 
     // Orçamento do projeto fica no próprio contato (o CRM não tem mais Pipelines/Deals).
     // É sempre calculado aqui pela tabela de preços (ADR 0013): qualquer valor enviado pelo navegador é ignorado.
-    // A Agenda é cotada para 1 profissional até o operador ajustar a proposta no CRM.
+    // A Agenda é cotada para 1 profissional até o operador ajustar a proposta no CRM (PUT /api/leads/:id/proposal).
     delete finalAdditionalData.orcamento;
-    const profissionais = 1;
-    const cotacao = quoteProject({ tipos: projectTypeKeysFromLabels(projectTypes), profissionais });
-    if (cotacao) {
-      const { implantacao, tipos, ...resto } = cotacao;
-      finalAdditionalData.orcamento = { valor: implantacao, moeda: 'BRL', tipos, profissionais, ...resto };
-    }
+    const orcamento = orcamentoDe(projectTypeKeysFromLabels(projectTypes), 1);
+    if (orcamento) finalAdditionalData.orcamento = orcamento;
 
     let defaultUserId = '2b66650c-a300-4239-b922-2aab9bccac6f';
     let defaultAccountId = '98006e91-88b1-44ea-9178-50c257cd973f';
@@ -955,6 +960,43 @@ app.put('/api/leads/:id/client-design', async (req, res) => {
   } catch (err) {
     console.error(`[DesignDoCliente] Erro ao salvar o design do lead ${id}:`, err.message);
     return res.status(500).json({ error: 'Erro ao salvar o Design do Cliente.', details: err.message });
+  }
+});
+
+// Proposta fechada com o cliente: o operador registra os Tipos de Projeto (o Dashboard só com a Agenda)
+// e o número de profissionais da Agenda. Substitui a escolha do formulário e recalcula o Orçamento.
+app.put('/api/leads/:id/proposal', async (req, res) => {
+  const { id } = req.params;
+  try {
+    const { tipos, profissionais = 1 } = req.body || {};
+    if (!Array.isArray(tipos)) {
+      return res.status(400).json({ error: 'Envie os Tipos de Projeto da proposta em uma lista.' });
+    }
+    if (!Number.isInteger(profissionais) || profissionais < 1) {
+      return res.status(400).json({ error: 'O número de profissionais deve ser um número inteiro a partir de 1.' });
+    }
+    const orcamento = orcamentoDe(tipos, profissionais);
+    if (!orcamento) {
+      const semAgenda = tipos.includes('dashboard') && !tipos.includes('agenda');
+      return res.status(400).json({
+        error: semAgenda ? 'O Dashboard só é vendido junto com a Agenda.' : 'Escolha pelo menos um Tipo de Projeto.',
+      });
+    }
+
+    const contact = await findContact(id);
+    if (!contact) {
+      return res.status(404).json({ error: 'Lead ou contato não encontrado no sistema.' });
+    }
+    const tiposProjeto = normalizeProjectTypes(orcamento.tipos);
+    const additionalData = { ...(contact.additional_data || {}), tipos_projeto: tiposProjeto, orcamento };
+    const { error } = await supabase.from('contacts').update({ additional_data: additionalData }).eq('id', contact.id);
+    if (error) {
+      return res.status(502).json({ error: `Falha ao salvar a proposta: ${error.message}` });
+    }
+    return res.json({ success: true, tipos_projeto: tiposProjeto, orcamento });
+  } catch (err) {
+    console.error(`[Proposta] Erro ao salvar a proposta do lead ${id}:`, err.message);
+    return res.status(500).json({ error: 'Erro ao salvar a proposta.', details: err.message });
   }
 });
 

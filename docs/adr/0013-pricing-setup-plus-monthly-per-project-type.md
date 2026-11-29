@@ -39,4 +39,4 @@ Each Tipo de Projeto has a one-time Implantação and a Mensalidade, because the
 
 ## Consequences
 
-- Deferred: the operator recording in the CRM what the client closed (Tipos de Projeto including the Dashboard, and the Agenda's number of professionals) is left for later, tracked in Emerson018/website_agent_orchestration#24. Until then the stored quote assumes the portal choice and 1 professional.
+- The operator records in the CRM what the client closed (Tipos de Projeto including the Dashboard, and the Agenda's number of professionals), which replaces the portal choice and recomputes the stored Orçamento (Emerson018/website_agent_orchestration#24). Until the operator does, the Orçamento assumes the portal choice and 1 professional.

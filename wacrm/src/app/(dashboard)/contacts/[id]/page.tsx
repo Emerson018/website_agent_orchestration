@@ -57,6 +57,7 @@ import { openingHoursOf } from '@/lib/contacts/opening-hours';
 import { DownloadPhotosButton, dossierPhotoUrl } from '@/components/contacts/download-photos-button';
 import { MasterPromptPanel } from '@/components/contacts/master-prompt-panel';
 import { ClientDesignCard } from '@/components/contacts/client-design-card';
+import { ProposalEditor } from '@/components/contacts/proposal-editor';
 import { designDoClienteOf } from '@/lib/contacts/master-prompts';
 
 export default function ContactProfilePage() {
@@ -412,6 +413,31 @@ export default function ContactProfilePage() {
     }
   };
 
+  // Proposta fechada: o backend do portal grava os tipos e recalcula o Orçamento pela tabela de preços
+  const handleSaveProposal = async (tipos: string[], profissionais: number) => {
+    try {
+      const res = await fetch(`/api/leads/${contactId}/proposal`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tipos, profissionais }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.orcamento) throw new Error(data.error || 'Falha ao salvar a proposta.');
+      setContact((prev) =>
+        prev
+          ? {
+              ...prev,
+              additional_data: { ...(prev.additional_data || {}), tipos_projeto: data.tipos_projeto, orcamento: data.orcamento },
+            }
+          : prev
+      );
+      toast.success('Proposta salva. O orçamento foi recalculado.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Falha ao salvar a proposta.');
+      throw err;
+    }
+  };
+
   // O backend refez os Prompts Mestre (ele também já levou o prompt único antigo para a aba Site)
   const applyMasterPrompts = (promptsMestre: Record<string, unknown>) => {
     setContact((prev: any) =>
@@ -527,16 +553,11 @@ export default function ContactProfilePage() {
             {contact.email && <span>· {contact.email}</span>}
             {dossie?.nicho_detectado && <span className="capitalize">· {dossie.nicho_detectado}</span>}
           </p>
-          {tiposProjeto.length > 0 && (
-            <div className="flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
-              <span>Quer:</span>
-              {tiposProjeto.map((type) => (
-                <Badge key={type} variant="secondary" className="text-xs">
-                  {type}
-                </Badge>
-              ))}
-            </div>
-          )}
+          <ProposalEditor
+            tiposProjeto={tiposProjeto}
+            profissionais={contact.additional_data?.orcamento?.profissionais ?? 1}
+            onSave={handleSaveProposal}
+          />
           {orcamento && <QuoteSummary quote={orcamento} className="max-w-sm" />}
         </div>
 
