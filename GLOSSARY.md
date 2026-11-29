@@ -111,7 +111,7 @@ The recurring price of keeping a delivered Tipo de Projeto running: hosting, dom
 _Avoid_: Subscription, plan, hosting fee
 
 **Orçamento (Quote)**:
-The price of what a lead asked for, computed from the price table at intake: Implantação, Mensalidade "a partir de", the Combinação saving and the prazo. Prices sent by the client are never trusted.
+The price of what a lead asked for, computed from the price table at intake: Implantação, Mensalidade "a partir de", the Combinação saving and the prazo. When the operator records what the client closed (types and the Agenda's professionals), it is recomputed and becomes the closed proposal. Prices sent by the client are never trusted.
 _Avoid_: Budget, proposal (the proposal is what the operator sends), estimate
 
 **Briefing do Negócio (Business Briefing)**:

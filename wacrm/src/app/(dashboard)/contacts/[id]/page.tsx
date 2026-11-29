@@ -555,7 +555,7 @@ export default function ContactProfilePage() {
           </p>
           <ProposalEditor
             tiposProjeto={tiposProjeto}
-            profissionais={contact.additional_data?.orcamento?.profissionais ?? 1}
+            profissionais={orcamento?.profissionais ?? 1}
             onSave={handleSaveProposal}
           />
           {orcamento && <QuoteSummary quote={orcamento} className="max-w-sm" />}

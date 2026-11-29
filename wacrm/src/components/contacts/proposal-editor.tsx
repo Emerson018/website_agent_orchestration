@@ -22,32 +22,32 @@ export interface ProposalEditorProps {
 export function ProposalEditor({ tiposProjeto, profissionais, onSave }: ProposalEditorProps) {
   const [editing, setEditing] = useState(false);
   const [tipos, setTipos] = useState<MasterPromptKey[]>([]);
-  const [equipe, setEquipe] = useState('1');
+  const [profissionaisTexto, setProfissionaisTexto] = useState('1');
   const [saving, setSaving] = useState(false);
 
   const open = () => {
     setTipos(requestedPromptKeys(tiposProjeto));
-    setEquipe(String(profissionais));
+    setProfissionaisTexto(String(profissionais));
     setEditing(true);
   };
   const toggle = (key: MasterPromptKey) =>
     setTipos((prev) => (prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]));
 
   const comAgenda = tipos.includes('agenda');
-  const equipeNumero = Number(equipe);
+  const profissionaisNumero = Number(profissionaisTexto);
   const problema =
     tipos.length === 0
       ? 'Escolha pelo menos um tipo.'
       : tipos.includes('dashboard') && !comAgenda
         ? 'O Dashboard só é vendido junto com a Agenda.'
-        : comAgenda && (!Number.isInteger(equipeNumero) || equipeNumero < 1)
-          ? 'O número de profissionais deve ser um inteiro a partir de 1.'
+        : comAgenda && (!Number.isInteger(profissionaisNumero) || profissionaisNumero < 1)
+          ? 'O número de profissionais deve ser um número inteiro a partir de 1.'
           : '';
 
   async function save() {
     setSaving(true);
     try {
-      await onSave(tipos, comAgenda ? equipeNumero : 1);
+      await onSave(tipos, comAgenda ? profissionaisNumero : 1);
       setEditing(false);
     } finally {
       setSaving(false);
@@ -91,8 +91,8 @@ export function ProposalEditor({ tiposProjeto, profissionais, onSave }: Proposal
             min={1}
             step={1}
             inputMode="numeric"
-            value={equipe}
-            onChange={(e) => setEquipe(e.target.value)}
+            value={profissionaisTexto}
+            onChange={(e) => setProfissionaisTexto(e.target.value)}
             className="h-7 w-16 rounded-md border border-border bg-background px-2 text-foreground focus:border-primary focus:outline-none"
           />
         </label>

@@ -195,12 +195,15 @@ async function attachTagToContact(contactId, tagName, accountId, userId) {
 }
 
 // Orçamento gravado no contato: a cotação da tabela de preços (ADR 0013), com `valor` = Implantação.
+// `origem` diz se é a estimativa do formulário ('formulario') ou a proposta que o cliente fechou ('proposta').
 // null quando o pedido não tem preço (nenhum tipo conhecido, ou Dashboard sem Agenda).
-function orcamentoDe(tipos, profissionais) {
+function orcamentoDe(tipos, profissionais, origem) {
   const cotacao = quoteProject({ tipos, profissionais });
   if (!cotacao) return null;
   const { implantacao, tipos: tiposCotados, ...resto } = cotacao;
-  return { valor: implantacao, moeda: 'BRL', tipos: tiposCotados, profissionais, ...resto };
+  // Sem Agenda o número de profissionais não muda o preço: fica 1
+  const equipe = tiposCotados.includes('agenda') ? profissionais : 1;
+  return { valor: implantacao, moeda: 'BRL', tipos: tiposCotados, profissionais: equipe, origem, ...resto };
 }
 
 // Captação de Lead Briefing: cria ou atualiza o Contato e o Deal no CRM
@@ -267,7 +270,7 @@ app.post('/api/leads', async (req, res) => {
     // É sempre calculado aqui pela tabela de preços (ADR 0013): qualquer valor enviado pelo navegador é ignorado.
     // A Agenda é cotada para 1 profissional até o operador ajustar a proposta no CRM (PUT /api/leads/:id/proposal).
     delete finalAdditionalData.orcamento;
-    const orcamento = orcamentoDe(projectTypeKeysFromLabels(projectTypes), 1);
+    const orcamento = orcamentoDe(projectTypeKeysFromLabels(projectTypes), 1, 'formulario');
     if (orcamento) finalAdditionalData.orcamento = orcamento;
 
     let defaultUserId = '2b66650c-a300-4239-b922-2aab9bccac6f';
@@ -975,7 +978,7 @@ app.put('/api/leads/:id/proposal', async (req, res) => {
     if (!Number.isInteger(profissionais) || profissionais < 1) {
       return res.status(400).json({ error: 'O número de profissionais deve ser um número inteiro a partir de 1.' });
     }
-    const orcamento = orcamentoDe(tipos, profissionais);
+    const orcamento = orcamentoDe(tipos, profissionais, 'proposta');
     if (!orcamento) {
       const semAgenda = tipos.includes('dashboard') && !tipos.includes('agenda');
       return res.status(400).json({

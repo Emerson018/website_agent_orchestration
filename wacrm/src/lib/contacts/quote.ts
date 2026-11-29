@@ -1,5 +1,6 @@
-// Orçamento do lead, calculado pelo backend do portal com a tabela de preços (ADR 0013)
-// e gravado em contacts.additional_data.orcamento. Orçamentos antigos só têm `valor`.
+// Orçamento do lead, calculado pelo backend do portal com a tabela de preços (ADR 0013) no envio do
+// formulário e de novo quando o operador registra a proposta fechada; gravado em
+// contacts.additional_data.orcamento. Orçamentos antigos só têm `valor`.
 
 type WithAdditionalData = { additional_data?: unknown } | null | undefined;
 
@@ -7,11 +8,15 @@ export interface Quote {
   /** Implantação: o preço único de construir e entregar. */
   implantacao: number;
   moeda: string;
-  /** Mensalidade "a partir de" (Agenda cotada para 1 profissional); null em orçamentos antigos. */
+  /** Mensalidade: "a partir de" enquanto não está fechada (Agenda cotada para 1 profissional); null em orçamentos antigos. */
   mensalidade: number | null;
   /** Economia da Combinação em reais; 0 quando é um tipo só. */
   economia: number;
   prazoDiasUteis: number | null;
+  /** Profissionais da Agenda considerados no preço (1 quando não informado). */
+  profissionais: number;
+  /** true quando é a proposta que o cliente fechou, não a estimativa do formulário. */
+  fechado: boolean;
 }
 
 const numberOrNull = (value: unknown) => (typeof value === "number" && Number.isFinite(value) ? value : null);
@@ -32,5 +37,7 @@ export function quoteOf(contact: WithAdditionalData): Quote | null {
     mensalidade: numberOrNull(orcamento.mensalidade),
     economia: numberOrNull(orcamento.economia) ?? 0,
     prazoDiasUteis: numberOrNull(orcamento.prazo_dias_uteis),
+    profissionais: numberOrNull(orcamento.profissionais) ?? 1,
+    fechado: orcamento.origem === "proposta",
   };
 }

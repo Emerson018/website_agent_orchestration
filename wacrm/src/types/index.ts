@@ -112,6 +112,8 @@ export interface Contact {
       moeda: string;
       tipos?: string[];
       profissionais?: number;
+      /** 'formulario' (estimate at intake) or 'proposta' (what the client closed). */
+      origem?: 'formulario' | 'proposta';
       mensalidade?: number;
       economia?: number;
       prazo_dias_uteis?: number;

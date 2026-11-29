@@ -36,6 +36,7 @@ test('Lead intake stores the quote computed on the server and ignores prices sen
       moeda: 'BRL',
       tipos: ['site', 'agenda'],
       profissionais: 1,
+      origem: 'formulario',
       mensalidade: 148,
       mensalidade_por_dia_menos_de: 5,
       economia: 490,

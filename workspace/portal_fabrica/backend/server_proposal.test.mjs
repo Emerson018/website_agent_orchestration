@@ -51,6 +51,7 @@ test('PUT /api/leads/:id/proposal records what the client closed and recomputes 
   assert.equal(saved().orcamento.economia, 780);
   assert.equal(saved().orcamento.prazo_dias_uteis, 20);
   assert.equal(saved().orcamento.profissionais, 3);
+  assert.equal(saved().orcamento.origem, 'proposta', 'a closed proposal, not the portal estimate');
   assert.deepEqual(body.orcamento, saved().orcamento, 'returns what it saves');
   assert.deepEqual(body.tipos_projeto, saved().tipos_projeto);
   assert.deepEqual(saved().catalogo_extraido, { markdown: '## Cortes' }, 'other data is kept');
@@ -58,6 +59,10 @@ test('PUT /api/leads/:id/proposal records what the client closed and recomputes 
   // Sem número de profissionais, a Agenda é cotada para 1
   await put('c-1', { tipos: ['agenda'] });
   assert.equal(saved().orcamento.mensalidade, 89);
+  assert.equal(saved().orcamento.profissionais, 1);
+
+  // Sem Agenda, o número de profissionais não vale nada: fica 1
+  await put('c-1', { tipos: ['site'], profissionais: 4 });
   assert.equal(saved().orcamento.profissionais, 1);
 });
 

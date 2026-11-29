@@ -9,7 +9,7 @@ export function QuoteSummary({ quote, className = "" }: { quote: Quote; classNam
     <div className={`flex items-start justify-between gap-3 rounded-lg bg-muted px-3 py-2 text-xs ${className}`}>
       <span className="flex shrink-0 items-center gap-1.5 text-muted-foreground">
         <DollarSign className="h-3.5 w-3.5" />
-        Orçamento
+        {quote.fechado ? 'Proposta fechada' : 'Orçamento'}
       </span>
       <span className="flex flex-col items-end gap-0.5 text-right">
         {/* Orçamentos antigos (sem Mensalidade) guardavam o total enviado pelo navegador, não a Implantação */}
@@ -18,7 +18,11 @@ export function QuoteSummary({ quote, className = "" }: { quote: Quote; classNam
           {quote.mensalidade !== null && " de Implantação"}
         </span>
         {quote.mensalidade !== null && (
-          <span className="text-muted-foreground">+ a partir de {money(quote.mensalidade)}/mês</span>
+          <span className="text-muted-foreground">
+            + {quote.fechado ? '' : 'a partir de '}
+            {money(quote.mensalidade)}/mês
+            {quote.fechado && quote.profissionais > 1 && ` (Agenda com ${quote.profissionais} profissionais)`}
+          </span>
         )}
         {quote.economia > 0 && <span className="text-muted-foreground">Combinação: economiza {money(quote.economia)}</span>}
         {quote.prazoDiasUteis !== null && (
