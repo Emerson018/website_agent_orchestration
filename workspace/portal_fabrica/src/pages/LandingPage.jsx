@@ -28,6 +28,16 @@ const TRABALHOS = [
       webm: '/assets/trabalhos/mv-consultoria.webm',
       mp4: '/assets/trabalhos/mv-consultoria.mp4'
     }
+  },
+  {
+    name: 'Porto Farrô',
+    kind: 'Cafeteria de cafés especiais',
+    image: '/assets/trabalhos/porto-farro.jpg',
+    // Prévia em movimento: o topo do site e a rolagem até o cardápio
+    video: {
+      webm: '/assets/trabalhos/porto-farro.webm',
+      mp4: '/assets/trabalhos/porto-farro.mp4'
+    }
   }
 ];
 
@@ -804,7 +814,7 @@ export default function LandingPage() {
           <h2 id="titulo-trabalhos" className="r-up text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
             Alguns sites que já fizemos.
           </h2>
-          <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-3">
+          <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
             {TRABALHOS.map((t, i) => (
               <li key={t.name} style={stagger(i + 1)} className="r-up">
                 <figure>
