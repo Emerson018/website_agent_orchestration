@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T02:34:30+00:00",
+  "title": "Design System: Marcianos Reservas",
+  "extensions": {
+    "colorMeta": {
+      "ardosia-ground": { "role": "neutral", "displayName": "Slate Ground", "canonical": "#ccd0cf", "cssVar": "--color-ardosia-200", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "ardosia-ink": { "role": "neutral", "displayName": "Deep Ink", "canonical": "#06141b", "cssVar": "--color-ardosia-950", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "ardosia-key-dark": { "role": "primary", "displayName": "Night Key", "canonical": "#11212d", "cssVar": "--color-ardosia-900", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "ardosia-pressed": { "role": "primary", "displayName": "Pressed Slate", "canonical": "#253745", "cssVar": "--color-ardosia-800", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "ardosia-shadow": { "role": "neutral", "displayName": "Relief Shadow", "canonical": "#4a5c6a", "cssVar": "--color-ardosia-600", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "ardosia-unlit": { "role": "neutral", "displayName": "Unlit Slate", "canonical": "#9ba8ab", "cssVar": "--color-ardosia-400", "tonalRamp": ["#06141b", "#11212d", "#253745", "#4a5c6a", "#9ba8ab", "#ccd0cf"] },
+      "highlight-white": { "role": "neutral", "displayName": "Highlight White", "canonical": "#ffffff", "note": "Only inside relief shadows at 0.4 to 0.75 alpha; never a fill." }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The booked time in the confirmation's dark band." },
+      "headline": { "displayName": "Headline", "purpose": "Page title from the sm breakpoint." },
+      "headline-confirmation": { "displayName": "Headline Confirmation", "purpose": "Confirmation greeting from sm." },
+      "headline-compact": { "displayName": "Headline Compact", "purpose": "Page title and confirmation greeting below sm." },
+      "dial-numeral": { "displayName": "Dial Numeral", "purpose": "Group size on the 6+ knob face." },
+      "key-numeral-large": { "displayName": "Key Numeral Large", "purpose": "People keys from sm; date on day cards." },
+      "key-numeral": { "displayName": "Key Numeral", "purpose": "Time keys; people keys below sm." },
+      "title": { "displayName": "Title", "purpose": "Section questions; values in the confirmation card." },
+      "body": { "displayName": "Body", "purpose": "Intro line, field text, summary line, confirm label from sm." },
+      "body-small": { "displayName": "Body Small", "purpose": "Notes, chosen-value echoes, footer, secondary keys, confirm label below sm." },
+      "label": { "displayName": "Label", "purpose": "Field labels, errors, dot legend, summary next step, band date line." },
+      "caption": { "displayName": "Caption", "purpose": "Weekday on day cards, dial unit, definition terms, status chip, copyright." },
+      "micro": { "displayName": "Micro", "purpose": "Per-slot note inside a time key; notes character counter." }
+    },
+    "shadows": [
+      { "name": "neu-raise", "value": "-6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42)", "purpose": "Cards, summary plate, knob face, keys on hover." },
+      { "name": "neu-raise-sm", "value": "-3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38)", "purpose": "Keys at rest, switch thumb." },
+      { "name": "neu-sink", "value": "inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6)", "purpose": "Fields, placeholder well, switch track, disabled keys, a key while held." },
+      { "name": "neu-press", "value": "inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45)", "purpose": "Selected keys, ON switch, confirm key while held." },
+      { "name": "neu-primary-raise", "value": "-6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.55)", "purpose": "The dark confirm key at rest." },
+      { "name": "neu-groove", "value": "inset 1px 1px 2px rgb(74 92 106 / 0.6), inset -1px -1px 1px rgb(255 255 255 / 0.75)", "purpose": "The 4px divider channel." },
+      { "name": "chip-sink-dark", "value": "inset 2px 2px 5px rgb(6 20 27 / 0.6)", "purpose": "Status chip sunk into the dark time band." },
+      { "name": "focus-ring", "value": "outline: 2px solid #06141b; outline-offset: 3px", "purpose": "Keyboard focus on every focusable element except fields." },
+      { "name": "field-focus-ring", "value": "var(--neu-sink), 0 0 0 2px #253745", "purpose": "Field focus; error swaps the ring to #06141b." }
+    ],
+    "motion": [
+      { "name": "ease-out-strong", "value": "cubic-bezier(0.23, 1, 0.32, 1)", "purpose": "Every transition and reveal in this world." },
+      { "name": "key-state", "value": "180ms", "purpose": "Shadow, fill and colour changes on keys and fields." },
+      { "name": "key-press", "value": "160ms, scale(0.98)", "purpose": "Keys and the confirm key while held; no scale under reduced motion." },
+      { "name": "switch-thumb", "value": "220ms translateX(24px)", "purpose": "Switch thumb slide; instant under reduced motion." },
+      { "name": "pass-print", "value": "620ms clip-path reveal top to bottom with a 10px drop", "purpose": "Confirmation card, once; 300ms fade under reduced motion." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "container", "value": "1120px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Key",
+      "kind": "chip",
+      "refersTo": "key",
+      "description": "Every choice on the booking page: raised from the ground, pressed and filled when chosen.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-key\" role=\"radio\" aria-checked=\"false\">19:00</button><button class=\"ds-key\" role=\"radio\" aria-checked=\"true\">20:30</button><button class=\"ds-key\" disabled><s>21:00</s></button></div>",
+      "css": ".ds-row { display: flex; gap: 16px; padding: 24px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-key { display: inline-flex; align-items: center; justify-content: center; min-height: 92px; min-width: 96px; border: 0; border-radius: 18px; background: #ccd0cf; color: #253745; font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: -3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38); transition: box-shadow 180ms cubic-bezier(0.23,1,0.32,1), background-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1); cursor: pointer; } .ds-key:not(:disabled):not([aria-checked='true']):hover { box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42); color: #06141b; } .ds-key:not(:disabled):active { box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6); transform: scale(0.98); } .ds-key[aria-checked='true'] { background: #253745; color: #ccd0cf; box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45); } .ds-key:disabled { cursor: not-allowed; background: transparent; box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6); } .ds-key:focus-visible { outline: 2px solid #06141b; outline-offset: 3px; }"
+    },
+    {
+      "name": "People Key",
+      "kind": "chip",
+      "refersTo": "key-people",
+      "description": "Round keys for 1 to 5 and 6+.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-people\" aria-checked=\"false\">1</button><button class=\"ds-people\" aria-checked=\"true\">2</button><button class=\"ds-people\" aria-checked=\"false\">6+</button></div>",
+      "css": ".ds-row { display: flex; gap: 20px; padding: 24px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-people { width: 64px; height: 64px; border: 0; border-radius: 999px; background: #ccd0cf; color: #253745; font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; box-shadow: -3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38); transition: box-shadow 180ms cubic-bezier(0.23,1,0.32,1), background-color 180ms cubic-bezier(0.23,1,0.32,1), color 180ms cubic-bezier(0.23,1,0.32,1); cursor: pointer; } .ds-people[aria-checked='false']:hover { box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42); color: #06141b; } .ds-people[aria-checked='true'] { background: #253745; color: #ccd0cf; box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45); } .ds-people:focus-visible { outline: 2px solid #06141b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Primary Key",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The dark confirm key of the same keyboard; never a pill.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-primary\">Confirmar reserva</button></div>",
+      "css": ".ds-stage { padding: 32px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-primary { display: inline-flex; align-items: center; gap: 8px; height: 56px; padding: 0 32px; border: 0; border-radius: 18px; background: #11212d; color: #ccd0cf; font-size: 16px; font-weight: 600; box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.55); transition: background-color 160ms cubic-bezier(0.23,1,0.32,1), box-shadow 180ms cubic-bezier(0.23,1,0.32,1), transform 160ms cubic-bezier(0.23,1,0.32,1); cursor: pointer; } .ds-primary:hover { background: #253745; } .ds-primary:active { box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45); transform: scale(0.98); } .ds-primary:focus-visible { outline: 2px solid #06141b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Sunken Field",
+      "kind": "input",
+      "refersTo": "input-field",
+      "description": "Text input sunk into the ground, no border.",
+      "html": "<div class=\"ds-stage\"><label class=\"ds-label\" for=\"ds-name\">Nome para a reserva</label><input id=\"ds-name\" class=\"ds-field\" placeholder=\"Como devemos chamar você\" /></div>",
+      "css": ".ds-stage { padding: 24px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; max-width: 420px; } .ds-label { display: block; margin-bottom: 8px; font-size: 14px; font-weight: 500; color: #06141b; } .ds-field { width: 100%; border: 0; border-radius: 16px; background: #ccd0cf; color: #06141b; font: inherit; font-size: 16px; line-height: 1.4; padding: 14px 16px; caret-color: #253745; box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6); transition: box-shadow 180ms cubic-bezier(0.23,1,0.32,1); } .ds-field::placeholder { color: #253745; opacity: 0.85; } .ds-field:focus-visible { outline: none; box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6), 0 0 0 2px #253745; } .ds-field[aria-invalid='true'] { box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6), 0 0 0 2px #06141b; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "refersTo": "switch-off",
+      "description": "Sunk track, raised thumb with a centre dot; ON fills the track Pressed Slate.",
+      "html": "<div class=\"ds-stage\"><button class=\"ds-switch\" role=\"switch\" aria-checked=\"false\" onclick=\"this.setAttribute('aria-checked', this.getAttribute('aria-checked')==='true'?'false':'true')\"></button><button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\"></button></div>",
+      "css": ".ds-stage { display: flex; gap: 24px; padding: 24px; background: #ccd0cf; } .ds-switch { position: relative; width: 56px; height: 32px; border: 0; border-radius: 999px; background: #9ba8ab; box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6); transition: background-color 200ms cubic-bezier(0.23,1,0.32,1), box-shadow 200ms cubic-bezier(0.23,1,0.32,1); cursor: pointer; } .ds-switch::after { content: ''; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 999px; background: radial-gradient(circle, #4a5c6a 0 3px, transparent 3.5px), #ccd0cf; box-shadow: -3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38); transition: transform 220ms cubic-bezier(0.23,1,0.32,1); } .ds-switch[aria-checked='true'] { background: #253745; box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45); } .ds-switch[aria-checked='true']::after { transform: translateX(24px); box-shadow: -1px -1px 3px rgb(255 255 255 / 0.4), 2px 2px 6px rgb(6 20 27 / 0.6); } .ds-switch:focus-visible { outline: 2px solid #06141b; outline-offset: 3px; }"
+    },
+    {
+      "name": "Time Key with Availability Dots",
+      "kind": "custom",
+      "refersTo": "key-time",
+      "description": "A time key whose dot row shows free tables; lit = free.",
+      "html": "<div class=\"ds-row\"><button class=\"ds-slot\" aria-checked=\"false\"><span class=\"ds-time\">19:00</span><span class=\"ds-dots\"><i class=\"ds-dot on\"></i><i class=\"ds-dot on\"></i><i class=\"ds-dot on\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></span></button><button class=\"ds-slot\" aria-checked=\"true\"><span class=\"ds-time\">20:30</span><span class=\"ds-dots\"><i class=\"ds-dot on\"></i><i class=\"ds-dot on\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></span></button></div>",
+      "css": ".ds-row { display: flex; gap: 16px; padding: 24px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-slot { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; min-height: 92px; min-width: 118px; padding: 12px 8px; border: 0; border-radius: 18px; background: #ccd0cf; color: #253745; box-shadow: -3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38); cursor: pointer; transition: box-shadow 180ms cubic-bezier(0.23,1,0.32,1), background-color 180ms cubic-bezier(0.23,1,0.32,1); } .ds-slot:hover { box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42); } .ds-slot[aria-checked='true'] { background: #253745; color: #ccd0cf; box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45); } .ds-time { font-size: 18px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; } .ds-dots { display: flex; gap: 6px; } .ds-dot { display: block; width: 7px; height: 7px; border-radius: 999px; background: #9ba8ab; box-shadow: inset 1px 1px 2px rgb(74 92 106 / 0.6); } .ds-dot.on { background: #253745; box-shadow: none; } .ds-slot[aria-checked='true'] .ds-dot { background: #4a5c6a; box-shadow: none; } .ds-slot[aria-checked='true'] .ds-dot.on { background: #ccd0cf; }"
+    },
+    {
+      "name": "Raised Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "The ground raised into a plate: group panel, summary plate, confirmation.",
+      "html": "<div class=\"ds-stage\"><div class=\"ds-card\"><p class=\"ds-card-title\">sáb, 28/11 · 20:30</p><p class=\"ds-card-sub\">2 pessoas · faltam seus dados</p></div></div>",
+      "css": ".ds-stage { padding: 32px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-card { border-radius: 26px; background: #ccd0cf; padding: 24px; box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42); } .ds-card-title { margin: 0; font-size: 16px; font-weight: 600; color: #06141b; } .ds-card-sub { margin: 0; font-size: 14px; line-height: 1.375; color: #253745; }"
+    },
+    {
+      "name": "Confirmation Time Band",
+      "kind": "custom",
+      "refersTo": "pass-time-band",
+      "description": "The dark band atop the confirmation card with the booked time and a sunken status chip.",
+      "html": "<div class=\"ds-stage\"><article class=\"ds-pass\"><div class=\"ds-band\"><div><p class=\"ds-date\">sábado, 28 de novembro</p><p class=\"ds-time\">20:30</p></div><span class=\"ds-chip\">Confirmada</span></div><dl class=\"ds-dl\"><div><dt>Nome</dt><dd>Ana</dd></div><div><dt>Pessoas</dt><dd>2 pessoas</dd></div></dl></article></div>",
+      "css": ".ds-stage { padding: 32px; background: #ccd0cf; font-family: 'Nunito Variable', Nunito, ui-rounded, sans-serif; } .ds-pass { overflow: hidden; border-radius: 26px; background: #ccd0cf; box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42); } .ds-band { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; padding: 24px 24px 20px; background: #11212d; color: #ccd0cf; } .ds-date { margin: 0; font-size: 14px; font-weight: 500; } .ds-time { margin: 0; font-size: 52px; font-weight: 600; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; } .ds-chip { border-radius: 999px; background: #253745; padding: 6px 14px; font-size: 13px; font-weight: 600; box-shadow: inset 2px 2px 5px rgb(6 20 27 / 0.6); } .ds-dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; margin: 0; padding: 24px; } .ds-dl dt { font-size: 13px; color: #253745; } .ds-dl dd { margin: 0; font-size: 17px; font-weight: 600; color: #06141b; }"
+    },
+    {
+      "name": "Groove",
+      "kind": "custom",
+      "refersTo": "groove",
+      "description": "The world's divider: a 4px channel cut into the surface.",
+      "html": "<div class=\"ds-stage\"><span class=\"ds-groove\"></span></div>",
+      "css": ".ds-stage { padding: 32px; background: #ccd0cf; } .ds-groove { display: block; height: 4px; border-radius: 999px; box-shadow: inset 1px 1px 2px rgb(74 92 106 / 0.6), inset -1px -1px 1px rgb(255 255 255 / 0.75); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Slate Keyboard",
+    "overview": "The booking page is one sheet of soft slate (#CCD0CF), and every control on it is moulded out of that same sheet. Light falls from the top left as a white highlight; shadow drops to the bottom right in the slate's own darker tone. Keys stand proud of the surface at rest and sink into it when chosen, filling with the deep pressed slate, so a finished booking reads as a row of keys pressed into place. There is no second surface colour, no photograph, no ornament: the material is the decoration.\n\nDensity is relaxed and tactile. Controls are large enough to press with a thumb (48px minimum, 64px people circles on desktop), sections breathe at 40px, and the page holds one centred 1120px column at full browser width rather than a phone strip. Type is a single rounded family, Nunito, ranked by weight and size rather than by a second face. Motion is the physics of a key: short, decelerating, never bouncy.\n\nThe world refuses flat bordered boxes and generic pill-shaped action buttons. Edges come from light and shadow, dividers are grooves cut into the surface, and the primary action is a dark key from the same keyboard.\n\nThe owner's admin panel shares the stylesheet but is a separate world (warm paper, mint action colour, Exo 2 and Nunito); nothing here applies to it, and none of its tokens belong to this system.",
+    "keyCharacteristics": [
+      "One ground (#CCD0CF); every control is extruded from it or sunk into it.",
+      "Selection is always pressed-in plus the #253745 fill, never shadow alone.",
+      "Only the six slate tones plus white highlights.",
+      "Nunito throughout, hierarchy by weight (400/500/600/700) and size.",
+      "Grooves and wells instead of lines and borders."
+    ],
+    "rules": [
+      { "name": "The Six Tones Rule", "body": "The slate ramp plus white highlights is the whole palette. No accent hue, no status green or red: errors are Deep Ink with an alert icon and weight.", "section": "colors" },
+      { "name": "The Pressed Fill Rule", "body": "Anything chosen is pressed in and filled with Pressed Slate. Shadow change alone never signals state.", "section": "colors" },
+      { "name": "The One Family Rule", "body": "Nunito carries every role. Rank by weight and size; no display face, no uppercase tracking labels.", "section": "typography" },
+      { "name": "The One Light Rule", "body": "Light always comes from the top left. Highlights are white at top-left, shadows are slate at bottom-right, on every raised and sunken element.", "section": "elevation" },
+      { "name": "The Same Surface Rule", "body": "Raised and sunk elements share the ground colour; only a chosen or primary element changes fill.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do mould every control from the ground (#CCD0CF) with Raise Small at rest and Sink or Press when held or chosen.",
+      "Do fill every chosen control with Pressed Slate (#253745) and ground-coloured text; shadow alone is not a state.",
+      "Do keep the light source at the top left on every shadow.",
+      "Do use 18px corners for keys and the confirm key, 16px for fields, 26px for cards, and full circles only for people keys, the knob, dots, the switch and the status chip.",
+      "Do divide with a groove, never a line.",
+      "Do keep text to Deep Ink and Pressed Slate on the ground, and ground-coloured text on the two dark fills.",
+      "Do use tabular figures for people, dates, times and counts.",
+      "Do keep motion on the strong ease-out curve, 160 to 220ms for controls, and drop scale and slide under reduced motion."
+    ],
+    "donts": [
+      "Don't draw flat 1px borders or bordered boxes; edges come from relief.",
+      "Don't make action buttons pill-shaped; the confirm key is a dark 18px key of the same keyboard.",
+      "Don't add a hue outside the six slate tones, or use white as a fill.",
+      "Don't set text in Relief Shadow (#4A5C6A) at small sizes or in Unlit Slate (#9BA8AB) at all.",
+      "Don't introduce a second typeface or uppercase tracked labels.",
+      "Don't let the admin panel's tokens (paper, mint, status colours, Exo 2) leak into this world, or this world's into the panel."
+    ]
+  }
+}
