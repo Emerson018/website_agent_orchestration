@@ -1,5 +1,5 @@
 import React, { useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Loader2, Minus, Plus, TriangleAlert } from 'lucide-react';
+import { CircleAlert, Loader2, Minus, Plus, TriangleAlert } from 'lucide-react';
 import { createAgendamento, getAgendaConfig, getOcupacao, trackPageAccess } from '../../services/api';
 import {
   GRUPO_GRANDE,
@@ -30,24 +30,6 @@ function readCachedConfig() {
   } catch {
     return null;
   }
-}
-
-// O céu do fim de tarde no Guaíba, do pêssego ao lilás. Cada horário ganha a cor da sua posição na noite.
-const SKY_STOPS = ['#f8d9bd', '#f2c6aa', '#ecbcb2', '#e2b7c2', '#d5b5d3', '#c6b5e2', '#b3a9dc', '#a29bd2'];
-
-function mix(a, b, t) {
-  const pa = [1, 3, 5].map((i) => parseInt(a.slice(i, i + 2), 16));
-  const pb = [1, 3, 5].map((i) => parseInt(b.slice(i, i + 2), 16));
-  return `#${pa.map((v, k) => Math.round(v + (pb[k] - v) * t).toString(16).padStart(2, '0')).join('')}`;
-}
-
-/** Cor do céu para o horário de índice i entre n horários. */
-function skyColor(i, n) {
-  if (n <= 1) return SKY_STOPS[0];
-  const pos = (i / (n - 1)) * (SKY_STOPS.length - 1);
-  const lo = Math.floor(pos);
-  const hi = Math.min(SKY_STOPS.length - 1, lo + 1);
-  return mix(SKY_STOPS[lo], SKY_STOPS[hi], pos - lo);
 }
 
 const SLOT_NOTE = {
@@ -86,6 +68,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [notes, setNotes] = useState('');
+  const [notesOpen, setNotesOpen] = useState(false);
   const [errors, setErrors] = useState({});
   const [timeCleared, setTimeCleared] = useState('');
   const [sending, setSending] = useState(false);
@@ -214,6 +197,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
     setDate('');
     setTime('');
     setNotes('');
+    setNotesOpen(false);
     setErrors({});
     getOcupacao().then(setOcupacao).catch(() => {});
   };
@@ -224,16 +208,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
   if (confirmed) {
     return (
       <section className="mx-auto w-full max-w-[1120px] px-5 pb-12 pt-10 sm:px-8 lg:pt-16" aria-labelledby={ids.heading}>
-        <div className="max-w-[720px]">
-        <BoardingPass
-          booking={confirmed}
-          config={config || {}}
-          headingId={ids.heading}
-          Heading={Heading}
-          onRestart={restart}
-          sky={skyColor(Math.max(0, times.indexOf(confirmed.time)), times.length)}
-        />
-        </div>
+        <BoardingPass booking={confirmed} config={config || {}} headingId={ids.heading} Heading={Heading} onRestart={restart} />
       </section>
     );
   }
@@ -247,18 +222,16 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
     <section className="mx-auto w-full max-w-[1120px]" aria-labelledby={ids.heading}>
       <form onSubmit={handleSubmit} noValidate>
         <header className="px-5 pb-8 pt-8 sm:px-8 lg:pb-10 lg:pt-14">
-          <div className="min-w-0">
-            <Heading id={ids.heading} className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-dusk-ink sm:text-[38px]">
-              Reserve sua mesa
-            </Heading>
-            <p className="mt-1 text-[16px] text-dusk-ink-soft">Pessoas, dia e horário. Leva menos de um minuto.</p>
-          </div>
+          <Heading id={ids.heading} className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 sm:text-[38px]">
+            Reserve sua mesa
+          </Heading>
+          <p className="mt-1 text-[16px] text-ardosia-800">Pessoas, dia e horário. Leva menos de um minuto.</p>
         </header>
 
-        <div className="space-y-9 px-5 sm:px-8">
-          {/* Pessoas */}
+        <div className="space-y-10 px-5 sm:px-8">
+          {/* Pessoas: teclas redondas */}
           <Group title="Quantas pessoas?" value={pessoasLabel(guests)}>
-            <div role="radiogroup" aria-label="Quantas pessoas" className="grid grid-cols-6 gap-2 sm:gap-3">
+            <div role="radiogroup" aria-label="Quantas pessoas" className="flex flex-wrap gap-3 sm:gap-5">
               {PEOPLE_KEYS.map((n) => (
                 <button
                   key={n}
@@ -267,7 +240,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                   aria-checked={!bigGroup && guests === n}
                   aria-label={pessoasLabel(n)}
                   onClick={() => chooseGuests(n)}
-                  className="dusk-key h-14 text-lg font-semibold tabular-nums"
+                  className="neu-key size-12 rounded-full text-lg font-semibold tabular-nums sm:size-16 sm:text-xl"
                 >
                   {n}
                 </button>
@@ -278,46 +251,40 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                 aria-checked={bigGroup}
                 aria-label="6 ou mais pessoas"
                 onClick={chooseBigGroup}
-                className="dusk-key h-14 text-lg font-semibold"
+                className="neu-key size-12 rounded-full text-lg font-semibold sm:size-16 sm:text-xl"
               >
                 6+
               </button>
             </div>
 
             {bigGroup && (
-              <div className="mt-3 rounded-2xl border border-dusk-line bg-dusk-surface p-4 sm:flex sm:items-center sm:justify-between sm:gap-6">
-                <div className="flex items-center justify-between gap-4 sm:order-2">
-                  <span id={`${uid}-big-label`} className="text-[15px] text-dusk-ink sm:sr-only">
-                    Quantas pessoas no grupo?
-                  </span>
-                  <div className="flex items-center gap-2" role="group" aria-labelledby={`${uid}-big-label`}>
-                    <button
-                      type="button"
-                      className="dusk-key size-11"
-                      aria-label="Uma pessoa a menos"
-                      disabled={guests <= GRUPO_GRANDE}
-                      onClick={() => setGuests((g) => Math.max(GRUPO_GRANDE, g - 1))}
-                    >
-                      <Minus className="size-5" aria-hidden />
-                    </button>
-                    <output aria-live="polite" className="w-10 text-center text-xl font-semibold tabular-nums">
-                      {guests}
-                    </output>
-                    <button
-                      type="button"
-                      className="dusk-key size-11"
-                      aria-label="Uma pessoa a mais"
-                      disabled={guests >= MAX_PESSOAS}
-                      onClick={() => setGuests((g) => Math.min(MAX_PESSOAS, g + 1))}
-                    >
-                      <Plus className="size-5" aria-hidden />
-                    </button>
-                  </div>
+              <div className="neu-card mt-6 flex flex-col items-center gap-5 p-5 sm:flex-row sm:gap-8 sm:p-6">
+                <div className="flex items-center gap-4" role="group" aria-labelledby={`${uid}-big-label`}>
+                  <button
+                    type="button"
+                    className="neu-key size-12 rounded-full"
+                    aria-label="Uma pessoa a menos"
+                    disabled={guests <= GRUPO_GRANDE}
+                    onClick={() => setGuests((g) => Math.max(GRUPO_GRANDE, g - 1))}
+                  >
+                    <Minus className="size-5" aria-hidden />
+                  </button>
+                  <GroupDial value={guests} min={GRUPO_GRANDE} max={MAX_PESSOAS} labelId={`${uid}-big-label`} />
+                  <button
+                    type="button"
+                    className="neu-key size-12 rounded-full"
+                    aria-label="Uma pessoa a mais"
+                    disabled={guests >= MAX_PESSOAS}
+                    onClick={() => setGuests((g) => Math.min(MAX_PESSOAS, g + 1))}
+                  >
+                    <Plus className="size-5" aria-hidden />
+                  </button>
                 </div>
-                <p className="mt-3 flex gap-2 text-[15px] leading-relaxed text-dusk-ink-soft sm:mt-0">
-                  <TriangleAlert className="mt-0.5 size-4 shrink-0 text-dusk-amber" aria-hidden />
+                <p className="flex gap-2 text-[15px] leading-relaxed text-ardosia-800">
+                  <TriangleAlert className="mt-0.5 size-4 shrink-0 text-ardosia-950" aria-hidden />
                   <span>
-                    Grupos a partir de {GRUPO_GRANDE} pessoas fazem <strong className="font-semibold text-dusk-ink">pré-reserva</strong>: a equipe do{' '}
+                    <span id={`${uid}-big-label`} className="sr-only">Quantas pessoas no grupo. </span>
+                    Grupos a partir de {GRUPO_GRANDE} pessoas fazem <strong className="font-semibold text-ardosia-950">pré-reserva</strong>: a equipe do{' '}
                     {appName} confirma pelo WhatsApp. Mais de {MAX_PESSOAS} pessoas? Fale com a gente.
                   </span>
                 </p>
@@ -325,14 +292,14 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
             )}
           </Group>
 
-          {/* Dia */}
+          {/* Dia: cartões em relevo */}
           <Group title="Que dia?" value={date ? shortDateLabel(date) : null}>
             <div
               ref={daysRef}
               role="radiogroup"
               aria-label="Dia da reserva"
               aria-describedby={errors.date ? ids.dateError : undefined}
-              className="grid grid-cols-[repeat(auto-fit,minmax(88px,1fr))] gap-2 sm:gap-3"
+              className="grid grid-cols-[repeat(auto-fit,minmax(92px,1fr))] gap-3 sm:gap-4"
             >
               {openDays.map((d) => {
                 const key = toDateKey(d);
@@ -345,44 +312,52 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                     aria-checked={date === key}
                     aria-label={shortDateLabel(key)}
                     onClick={() => chooseDate(key)}
-                    className="dusk-key h-[76px] flex-col gap-1 px-2"
+                    className="neu-key h-[84px] flex-col gap-1 px-2"
                   >
                     <span className="text-[13px] font-medium">{label}</span>
-                    <span className="text-xl font-semibold leading-none tabular-nums text-dusk-ink">{dayMonth(d)}</span>
+                    <span className="text-xl font-semibold leading-none tabular-nums">{dayMonth(d)}</span>
                   </button>
                 );
               })}
               {!loadingSlots && openDays.length === 0 && (
-                <p className="col-span-full text-[15px] text-dusk-ink-soft">Não há dias abertos para reserva agora. Fale com o {appName} pelo WhatsApp.</p>
+                <p className="col-span-full text-[15px] text-ardosia-800">Não há dias abertos para reserva agora. Fale com o {appName} pelo WhatsApp.</p>
               )}
             </div>
             <FieldError id={ids.dateError} message={errors.date} />
           </Group>
 
-          {/* Horário: a faixa de céu */}
+          {/* Horário: teclas com a fileira de pontos das mesas livres */}
           <Group title="Que horário?" value={time || null}>
             <div ref={timesRef} aria-describedby={errors.time ? ids.timeError : undefined}>
               {!date ? (
-                <SkyPlaceholder>Escolha o dia para ver os horários livres.</SkyPlaceholder>
+                <SlotPlaceholder>Escolha o dia para ver os horários livres.</SlotPlaceholder>
               ) : loadingSlots ? (
-                <SkyPlaceholder>
+                <SlotPlaceholder>
                   <span className="flex items-center gap-2" role="status">
                     <Loader2 className="size-4 animate-spin" aria-hidden /> Vendo os horários livres…
                   </span>
-                </SkyPlaceholder>
+                </SlotPlaceholder>
               ) : times.length === 0 ? (
-                <SkyPlaceholder>Nenhum horário de reserva cadastrado para esse dia.</SkyPlaceholder>
+                <SlotPlaceholder>Nenhum horário de reserva cadastrado para esse dia.</SlotPlaceholder>
               ) : (
+                <>
+                <p className="mb-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-[14px] text-ardosia-800" aria-hidden>
+                  <span>Cada ponto é uma mesa:</span>
+                  <span className="flex items-center gap-1.5"><span className="neu-dot" data-lit="" /> livre</span>
+                  <span className="flex items-center gap-1.5"><span className="neu-dot" /> reservada</span>
+                </p>
                 <div
                   role="radiogroup"
                   aria-label="Horário da reserva"
                   style={{ '--cols': cols }}
-                  className="grid grid-cols-4 overflow-hidden rounded-[20px] sm:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
+                  className="grid grid-cols-4 gap-2.5 sm:gap-4 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
                 >
-                  {times.map((slot, i) => {
-                    const { state } = availabilityOf(slot);
+                  {times.map((slot) => {
+                    const { state, remaining, limit } = availabilityOf(slot);
                     const disabled = state === 'cheio' || state === 'bloqueado' || state === 'passou';
                     const note = SLOT_NOTE[state];
+                    const showDots = !disabled && limit > 0 && limit <= 8;
+                    const free = `${remaining} ${remaining === 1 ? 'mesa livre' : 'mesas livres'}`;
                     return (
                       <button
                         key={slot}
@@ -390,32 +365,41 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                         role="radio"
                         aria-checked={time === slot}
                         disabled={disabled}
-                        aria-label={note ? `${slot}, ${note}` : slot}
+                        aria-label={note ? `${slot}, ${note}` : `${slot}, ${free}`}
                         onClick={() => chooseTime(slot)}
-                        style={{ '--sky': skyColor(i, times.length) }}
-                        className="dusk-slot"
+                        className="neu-key min-h-[92px] flex-col gap-2.5 px-2 py-3"
                       >
                         <span className={`text-lg font-semibold leading-none tabular-nums ${disabled ? 'line-through' : ''}`}>{slot}</span>
+                        {showDots ? (
+                          <span className="flex gap-1.5" aria-hidden>
+                            {Array.from({ length: limit }, (_, k) => (
+                              <span key={k} className="neu-dot" data-lit={k < remaining ? '' : undefined} />
+                            ))}
+                          </span>
+                        ) : (
+                          !disabled && <span className="text-[12px] font-medium">{free}</span>
+                        )}
                         {note && <span className={`text-[12px] ${state === 'poucos' ? 'font-bold' : 'font-medium'}`}>{note}</span>}
                       </button>
                     );
                   })}
                 </div>
+                </>
               )}
             </div>
             {timeCleared && (
-              <p className="mt-2 text-sm font-medium text-dusk-amber" role="status">
-                {timeCleared}
+              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-ardosia-950" role="status">
+                <CircleAlert className="size-4 shrink-0" aria-hidden /> {timeCleared}
               </p>
             )}
             <FieldError id={ids.timeError} message={errors.time} />
           </Group>
 
-          {/* Dados */}
+          {/* Dados: campos afundados */}
           <Group title="Seus dados">
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2">
               <div>
-                <label htmlFor={ids.name} className="mb-1.5 block text-sm font-medium text-dusk-ink">
+                <label htmlFor={ids.name} className="mb-2 block text-sm font-medium text-ardosia-950">
                   Nome para a reserva
                 </label>
                 <input
@@ -432,12 +416,12 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? ids.nameError : undefined}
                   placeholder="Como devemos chamar você"
-                  className="dusk-field"
+                  className="neu-field"
                 />
                 <FieldError id={ids.nameError} message={errors.name} />
               </div>
               <div>
-                <label htmlFor={ids.phone} className="mb-1.5 block text-sm font-medium text-dusk-ink">
+                <label htmlFor={ids.phone} className="mb-2 block text-sm font-medium text-ardosia-950">
                   WhatsApp
                 </label>
                 <input
@@ -454,42 +438,61 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                   aria-invalid={Boolean(errors.phone)}
                   aria-describedby={errors.phone ? ids.phoneError : undefined}
                   placeholder="(51) 99999-9999"
-                  className="dusk-field"
+                  className="neu-field"
                 />
                 <FieldError id={ids.phoneError} message={errors.phone} />
               </div>
               {notesEnabled && (
                 <div className="sm:col-span-2">
-                  <label htmlFor={ids.notes} className="mb-1.5 block text-sm font-medium text-dusk-ink">
-                    Alguma observação? <span className="font-normal text-dusk-ink-soft">(opcional)</span>
-                  </label>
-                  <textarea
-                    id={ids.notes}
-                    rows={2}
-                    maxLength={200}
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    placeholder="Aniversário, alergia, cadeirinha para criança…"
-                    className="dusk-field resize-none"
-                  />
-                  <p className="mt-1 text-right text-xs text-dusk-ink-soft" aria-hidden>
-                    {notes.length}/200
-                  </p>
+                  <div className="flex items-center justify-between gap-4">
+                    <span id={`${uid}-notes-label`} className="text-sm font-medium text-ardosia-950">
+                      Alguma observação? <span className="font-normal text-ardosia-800">(aniversário, alergia, cadeirinha)</span>
+                    </span>
+                    <button
+                      type="button"
+                      role="switch"
+                      aria-checked={notesOpen}
+                      aria-labelledby={`${uid}-notes-label`}
+                      onClick={() => setNotesOpen((v) => !v)}
+                      className="neu-switch"
+                    />
+                  </div>
+                  {notesOpen && (
+                    <div className="mt-3">
+                      <label htmlFor={ids.notes} className="sr-only">
+                        Observação
+                      </label>
+                      <textarea
+                        id={ids.notes}
+                        rows={2}
+                        maxLength={200}
+                        value={notes}
+                        onChange={(e) => setNotes(e.target.value)}
+                        placeholder="Aniversário, alergia, cadeirinha para criança…"
+                        className="neu-field resize-none"
+                      />
+                      <p className="mt-1.5 text-right text-xs text-ardosia-800" aria-hidden>
+                        {notes.length}/200
+                      </p>
+                    </div>
+                  )}
                 </div>
               )}
             </div>
           </Group>
 
           {submitError && (
-            <div role="alert" className="rounded-2xl border border-dusk-danger/40 bg-dusk-surface p-4 text-[15px] leading-relaxed">
-              <p className="font-semibold text-dusk-ink">Não conseguimos salvar sua reserva.</p>
-              <p className="mt-1 text-dusk-ink-soft">
+            <div role="alert" className="neu-card p-5 text-[15px] leading-relaxed">
+              <p className="flex items-center gap-2 font-semibold text-ardosia-950">
+                <CircleAlert className="size-4 shrink-0" aria-hidden /> Não conseguimos salvar sua reserva.
+              </p>
+              <p className="mt-1 text-ardosia-800">
                 Seus dados continuam aqui: tente de novo em instantes
                 {restaurantWhatsapp ? (
                   <>
                     {' '}
                     ou{' '}
-                    <a href={restaurantWhatsapp} target="_blank" rel="noreferrer" className="font-semibold text-dusk-violet underline underline-offset-4">
+                    <a href={restaurantWhatsapp} target="_blank" rel="noreferrer" className="font-semibold text-ardosia-950 underline underline-offset-4">
                       reserve pelo WhatsApp
                     </a>
                   </>
@@ -500,27 +503,14 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
           )}
         </div>
 
-        {/* Resumo e botão sempre à mão, presos embaixo da tela */}
-        <div className="sticky bottom-0 z-10 mt-9 border-t border-dusk-line bg-dusk-surface/95 px-5 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 backdrop-blur sm:mx-8 sm:mb-6 sm:rounded-[20px] sm:border sm:px-6 sm:py-4">
-          <div className="flex items-center gap-3 sm:gap-4">
+        {/* Placa do resumo em relevo, presa embaixo da tela, com a tecla escura de confirmar */}
+        <div className="sticky bottom-0 z-10 mt-10 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pb-6">
+          <div className="neu-card flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
             <div className="min-w-0 flex-1" aria-live="polite">
-              <p className="flex items-center gap-2 text-[16px] font-semibold text-dusk-ink">
-                {time && (
-                  <span
-                    aria-hidden
-                    className="size-3.5 shrink-0 rounded-full ring-1 ring-dusk-ink/15"
-                    style={{ background: skyColor(times.indexOf(time), times.length) }}
-                  />
-                )}
-                <span className="truncate">{summaryWhen}</span>
-              </p>
-              <p className="text-[14px] leading-snug text-dusk-ink-soft">{date ? `${pessoasLabel(guests)} · ${nextStep}` : nextStep}</p>
+              <p className="truncate text-[16px] font-semibold text-ardosia-950">{summaryWhen}</p>
+              <p className="text-[14px] leading-snug text-ardosia-800">{date ? `${pessoasLabel(guests)} · ${nextStep}` : nextStep}</p>
             </div>
-            <button
-              type="submit"
-              disabled={sending}
-              className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-dusk-violet px-5 text-[15px] font-semibold text-white transition-[background-color,transform] duration-150 enabled:active:scale-[0.97] disabled:cursor-wait disabled:opacity-80 sm:h-14 sm:px-8 sm:text-[16px] [@media(hover:hover)]:enabled:hover:bg-dusk-violet-hover"
-            >
+            <button type="submit" disabled={sending} className="neu-primary h-12 shrink-0 px-5 text-[15px] font-semibold sm:h-14 sm:px-8 sm:text-[16px]">
               {sending && <Loader2 className="size-4 animate-spin" aria-hidden />}
               {sending ? 'Reservando…' : isBig ? 'Enviar pré-reserva' : 'Confirmar reserva'}
             </button>
@@ -531,14 +521,41 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
   );
 }
 
+/** Dial do grupo grande: o número no disco em relevo e um anel de pontos, um aceso por pessoa (de min a max). */
+function GroupDial({ value, min, max, labelId }) {
+  const steps = max - min;
+  return (
+    <div className="neu-knob" role="meter" aria-valuemin={min} aria-valuemax={max} aria-valuenow={value} aria-labelledby={labelId}>
+      {Array.from({ length: steps + 1 }, (_, k) => {
+        const angle = -135 + (270 * k) / steps;
+        return (
+          <span
+            key={k}
+            aria-hidden
+            className="neu-dot"
+            data-lit={min + k <= value ? '' : undefined}
+            style={{ transform: `rotate(${angle}deg) translateY(-76px)` }}
+          />
+        );
+      })}
+      <div className="neu-knob-face">
+        <output aria-live="polite" className="text-[32px] font-bold leading-none tabular-nums text-ardosia-950">
+          {value}
+        </output>
+        <span className="mt-1 text-[13px] font-medium text-ardosia-800">pessoas</span>
+      </div>
+    </div>
+  );
+}
+
 function Group({ title, value = null, children }) {
   return (
     // min-w-0: um fieldset não encolhe abaixo do conteúdo
     <fieldset className="min-w-0">
-      <legend className="mb-3 w-full">
+      <legend className="mb-4 w-full">
         <span className="flex items-baseline justify-between gap-3">
-          <span className="text-[17px] font-semibold text-dusk-ink">{title}</span>
-          {value && <span className="text-[15px] text-dusk-ink-soft">{value}</span>}
+          <span className="text-[17px] font-semibold text-ardosia-950">{title}</span>
+          {value && <span className="text-[15px] text-ardosia-800">{value}</span>}
         </span>
       </legend>
       {children}
@@ -546,10 +563,10 @@ function Group({ title, value = null, children }) {
   );
 }
 
-/** Lugar da faixa de céu antes de haver horários. */
-function SkyPlaceholder({ children }) {
+/** Lugar dos horários antes de haver horários: uma canaleta afundada com o aviso. */
+function SlotPlaceholder({ children }) {
   return (
-    <div className="flex min-h-[88px] items-center justify-center rounded-[20px] border border-dashed border-dusk-line-strong bg-dusk-surface/60 px-4 text-center text-[15px] text-dusk-ink-soft">
+    <div className="flex min-h-[92px] items-center justify-center rounded-[22px] px-4 text-center text-[15px] text-ardosia-800 shadow-[var(--neu-sink)]">
       {children}
     </div>
   );
@@ -558,7 +575,8 @@ function SkyPlaceholder({ children }) {
 function FieldError({ id, message }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-2 text-sm font-medium text-dusk-danger">
+    <p id={id} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-ardosia-950">
+      <CircleAlert className="size-4 shrink-0" aria-hidden />
       {message}
     </p>
   );

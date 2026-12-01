@@ -1,291 +1,332 @@
 ---
 name: Marcianos Reservas
-description: Public table booking for Marcianos, Porto Alegre, set in the colours of a Guaíba dusk.
+description: Public table booking for Marcianos, Porto Alegre, where every choice is a slate control moulded from the page itself.
 colors:
-  dusk-violet: "#5b4b8a"
-  dusk-violet-hover: "#4a3c75"
-  dusk-violet-soft: "#ece8f6"
-  dusk-amber: "#8a4b12"
-  dusk-danger: "#a3302a"
-  dusk-ground: "#f3f1f7"
-  dusk-surface: "#ffffff"
-  dusk-line: "#e3dfec"
-  dusk-line-strong: "#cec8dc"
-  dusk-ink: "#2b2440"
-  dusk-ink-soft: "#5f5875"
-  sky-1: "#f8d9bd"
-  sky-2: "#f2c6aa"
-  sky-3: "#ecbcb2"
-  sky-4: "#e2b7c2"
-  sky-5: "#d5b5d3"
-  sky-6: "#c6b5e2"
-  sky-7: "#b3a9dc"
-  sky-8: "#a29bd2"
+  ardosia-ground: "#ccd0cf"
+  ardosia-ink: "#06141b"
+  ardosia-key-dark: "#11212d"
+  ardosia-pressed: "#253745"
+  ardosia-shadow: "#4a5c6a"
+  ardosia-unlit: "#9ba8ab"
+  highlight-white: "#ffffff"
 typography:
   display:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "52px"
     fontWeight: 600
     lineHeight: 1
     letterSpacing: "-0.02em"
     fontFeature: "\"tnum\""
   headline:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "38px"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
-  title:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "17px"
-    fontWeight: 600
-  body:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.4
-  headline-confirm:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+  headline-confirmation:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "36px"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
-  headline-phone:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+  headline-compact:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "30px"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
-  body-small:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "15px"
+  dial-numeral:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "32px"
+    fontWeight: 700
+    lineHeight: 1
+    fontFeature: "\"tnum\""
+  key-numeral-large:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "20px"
+    fontWeight: 600
+    lineHeight: 1
+    fontFeature: "\"tnum\""
+  key-numeral:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "18px"
+    fontWeight: 600
+    lineHeight: 1
+    fontFeature: "\"tnum\""
+  title:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "17px"
+    fontWeight: 600
+    lineHeight: 1.5
+  body:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.5
-  caption:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
-    fontSize: "14px"
+  body-small:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "15px"
     fontWeight: 400
+    lineHeight: 1.625
   label:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "14px"
+    fontWeight: 500
+    lineHeight: 1.375
+  caption:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "13px"
     fontWeight: 500
+    lineHeight: 1.4
   micro:
-    fontFamily: "ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif"
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "12px"
     fontWeight: 500
+    lineHeight: 1.33
 rounded:
-  ring: "12px"
-  key: "14px"
-  band: "20px"
-  card: "24px"
-  pill: "999px"
+  field: "16px"
+  key: "18px"
+  well: "22px"
+  card: "26px"
+  full: "999px"
 spacing:
   xs: "8px"
   sm: "12px"
-  md: "20px"
-  lg: "24px"
-  xl: "32px"
-  group: "36px"
+  md: "16px"
+  lg: "20px"
+  xl: "24px"
+  2xl: "32px"
+  section: "40px"
 components:
+  key:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-pressed}"
+    rounded: "{rounded.key}"
+  key-hover:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-ink}"
+  key-selected:
+    backgroundColor: "{colors.ardosia-pressed}"
+    textColor: "{colors.ardosia-ground}"
+  key-people:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-pressed}"
+    typography: "{typography.key-numeral-large}"
+    rounded: "{rounded.full}"
+    size: "64px"
+  key-day:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-pressed}"
+    rounded: "{rounded.key}"
+    height: "84px"
+  key-time:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-pressed}"
+    typography: "{typography.key-numeral}"
+    rounded: "{rounded.key}"
+    padding: "12px 8px"
+    height: "92px"
   button-primary:
-    backgroundColor: "{colors.dusk-violet}"
-    textColor: "{colors.dusk-surface}"
+    backgroundColor: "{colors.ardosia-key-dark}"
+    textColor: "{colors.ardosia-ground}"
     typography: "{typography.body}"
-    rounded: "{rounded.pill}"
+    rounded: "{rounded.key}"
     padding: "0 32px"
     height: "56px"
   button-primary-hover:
-    backgroundColor: "{colors.dusk-violet-hover}"
-  key:
-    backgroundColor: "{colors.dusk-surface}"
-    textColor: "{colors.dusk-ink-soft}"
-    rounded: "{rounded.key}"
-    height: "56px"
-  key-selected:
-    backgroundColor: "{colors.dusk-violet-soft}"
-    textColor: "{colors.dusk-ink}"
-    rounded: "{rounded.key}"
-  sky-slot:
-    textColor: "{colors.dusk-ink}"
-    height: "88px"
-  sky-band:
-    rounded: "{rounded.band}"
-  field:
-    backgroundColor: "{colors.dusk-surface}"
-    textColor: "{colors.dusk-ink}"
+    backgroundColor: "{colors.ardosia-pressed}"
+    textColor: "{colors.ardosia-ground}"
+  input-field:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-ink}"
     typography: "{typography.body}"
-    rounded: "{rounded.key}"
-    padding: "12px 14px"
-  summary-bar:
-    backgroundColor: "{colors.dusk-surface}"
-    textColor: "{colors.dusk-ink}"
-    rounded: "{rounded.band}"
-    padding: "16px 24px"
-  reservation-card:
-    backgroundColor: "{colors.dusk-surface}"
-    textColor: "{colors.dusk-ink}"
+    rounded: "{rounded.field}"
+    padding: "14px 16px"
+  card:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-ink}"
     rounded: "{rounded.card}"
     padding: "24px"
-  status-pill:
-    backgroundColor: "{colors.dusk-surface}"
-    textColor: "{colors.dusk-ink}"
-    typography: "{typography.label}"
-    rounded: "{rounded.pill}"
-    padding: "4px 12px"
+  switch-off:
+    backgroundColor: "{colors.ardosia-unlit}"
+    rounded: "{rounded.full}"
+    width: "56px"
+    height: "32px"
+  switch-on:
+    backgroundColor: "{colors.ardosia-pressed}"
+    rounded: "{rounded.full}"
+    width: "56px"
+    height: "32px"
+  pass-time-band:
+    backgroundColor: "{colors.ardosia-key-dark}"
+    textColor: "{colors.ardosia-ground}"
+    typography: "{typography.display}"
+    padding: "24px 24px 20px"
+  status-chip:
+    backgroundColor: "{colors.ardosia-pressed}"
+    textColor: "{colors.ardosia-ground}"
+    typography: "{typography.caption}"
+    rounded: "{rounded.full}"
+    padding: "6px 14px"
 ---
 
 # Design System: Marcianos Reservas
 
-This file documents the public booking world ("dusk"): the booking page, the reservation widget and its confirmation card. The same stylesheet (`src/index.css`) also carries an older, separate world for the owner's admin panel (warm ground, mint action colour, Nunito, its own `panel-` tokens). That panel world is an out-of-scope neighbour; none of its tokens belong to this system, and neither world should borrow from the other.
-
 ## Overview
 
-**Creative North Star: "The Evening Is the Schedule"**
+**Creative North Star: "The Slate Keyboard"**
 
-Booking a table at Marcianos means choosing a moment of the night. The times between 18:30 and 22:00 are painted as one continuous band of Guaíba sky, peach at the first sitting fading to lilac at the last, so the guest reads the evening as colour before reading it as numbers. Everything around that band stays quiet: a pale, cool lilac-grey ground, white surfaces with soft lilac-grey hairlines, deep plum-ink text and a single muted violet for action.
+The booking page is one sheet of soft slate (#CCD0CF), and every control on it is moulded out of that same sheet. Light falls from the top left as a white highlight; shadow drops to the bottom right in the slate's own darker tone. Keys stand proud of the surface at rest and sink into it when chosen, filling with the deep pressed slate, so a finished booking reads as a row of keys pressed into place. There is no second surface colour, no photograph, no ornament: the material is the decoration.
 
-The page is one wide column (up to 1120px), not a phone-width form. Choices are big, calm keys laid out across the full width; the form reads top to bottom as people, day, time, details, confirm. A summary bar pinned to the bottom of the viewport keeps what has been chosen, and the confirm action, always within reach. Density is generous but not airy: groups are separated by 36px, keys by 8 to 12px.
+Density is relaxed and tactile. Controls are large enough to press with a thumb (48px minimum, 64px people circles on desktop), sections breathe at 40px, and the page holds one centred 1120px column at full browser width rather than a phone strip. Type is a single rounded family, Nunito, ranked by weight and size rather than by a second face. Motion is the physics of a key: short, decelerating, never bouncy.
 
-Rank comes from weight and size, not from a second typeface or from colour. Depth is near-flat: hairlines and tonal fills do the work; the only rings are state rings drawn inside elements. The confirmation card reuses the sky colour of the chosen time across its header, so the result feels like a ticket for that exact moment of the evening.
+The world refuses flat bordered boxes and generic pill-shaped action buttons. Edges come from light and shadow, dividers are grooves cut into the surface, and the primary action is a dark key from the same keyboard.
+
+The owner's admin panel shares the stylesheet but is a separate world (warm paper, mint action colour, Exo 2 and Nunito); nothing here applies to it, and none of its tokens belong to this system.
 
 **Key Characteristics:**
-- One continuous sky band of equal cells for the times; colour is computed from each slot's position in the night.
-- Cool lilac-grey ground, white surfaces, lilac-grey hairlines; never cream or warm paper.
-- Muted violet is the only action colour; plum-ink carries text.
-- Rounded keys (14px) for every choice; pill-shaped primary button.
-- Flat surfaces; state shown with inset rings and tonal fills, not shadows.
-- The chosen time's sky colour follows the guest: summary swatch, then the confirmation card's header.
+- One ground (#CCD0CF); every control is extruded from it or sunk into it.
+- Selection is always pressed-in plus the #253745 fill, never shadow alone.
+- Only the six slate tones plus white highlights.
+- Nunito throughout, hierarchy by weight (400/500/600/700) and size.
+- Grooves and wells instead of lines and borders.
 
 ## Colors
 
-A cool, low-chroma dusk palette with one muted violet for action, and a warm-to-cool sky ramp that is the only saturated colour on the page.
+Six cool slate tones from near-black ink to the pale ground, plus white used only as the light of the relief.
 
 ### Primary
-- **Muted Dusk Violet** (`dusk-violet`): the confirm button, the selected key's border and inset ring, keyboard focus outlines, the text caret, and text links ("reserve pelo WhatsApp", "Fazer outra reserva"). Hover deepens to **Night Violet** (`dusk-violet-hover`).
-- **Violet Mist** (`dusk-violet-soft`): the fill of a selected key and the text selection highlight. A tint, never a block of colour.
-
-### Secondary
-- **The Guaíba Sky** (`sky-1` peach through `sky-8` lilac): eight stops, interpolated across however many time slots the restaurant configures, so the first slot is always peach and the last always lilac. Used only to represent a time: the slot cells, the 14px swatch in the summary bar, and the header of the confirmation card. A disabled slot mixes its sky 35% into the ground.
-
-### Tertiary
-- **Ember Amber** (`dusk-amber`): caution only, and only on the light ground: the cleared-time notice and the warning glyph on the large-group note. It never sits on a sky cell: on the darker lilac cells it falls to 2.6:1, so inside the band scarcity is set in plum ink at bold weight instead.
-- **Brick Red** (`dusk-danger`): field errors, invalid field borders, and the save-failure alert's border (at 40%).
+- **Pressed Slate** (`ardosia-pressed`): the colour of a chosen thing. Fills selected keys, the ON switch track, the status chip, lit availability dots, and is the hover state of the confirm key. Also the secondary text colour (7.9:1 on the ground) and, at 0.85 opacity, the placeholder colour (about 5.5:1).
+- **Night Key** (`ardosia-key-dark`): the confirm key and the time band of the confirmation card. The one raised dark surface on any screen.
 
 ### Neutral
-- **Dusk Ground** (`dusk-ground`): the page background, also painted on `html` so overscroll matches.
-- **White Surface** (`dusk-surface`): keys, fields, the summary bar (at 95% with a backdrop blur), the confirmation card body.
-- **Lilac Hairline** (`dusk-line`): resting borders on keys and cards, the summary bar's top edge, the footer rule.
-- **Firm Hairline** (`dusk-line-strong`): field borders, key hover borders, the dashed sky placeholder, scrollbar thumb.
-- **Plum Ink** (`dusk-ink`): headings, values, selected key text, slot time labels, and the selected slot ring.
-- **Soft Plum Ink** (`dusk-ink-soft`): secondary text, unselected key text, legend values, footer.
+- **Slate Ground** (`ardosia-ground`): the page and every control moulded from it; also the text colour on Pressed Slate (7.9:1) and Night Key (10.6:1).
+- **Deep Ink** (`ardosia-ink`): headings, labels, field text, values, error text, the focus outline (12.0:1 on the ground).
+- **Relief Shadow** (`ardosia-shadow`): the cast shadow of the relief, the switch thumb's centre dot, and unlit dots inside a selected key. At 4.45:1 it never carries small text.
+- **Unlit Slate** (`ardosia-unlit`): unlit availability dots and the OFF switch track. Decorative only (1.57:1); never text.
+- **Highlight White** (`highlight-white`): only inside relief shadows, at 0.4 to 0.75 alpha, as the top-left light. Never a fill.
 
 ### Named Rules
-**The Sky Is Time Rule.** The sky colours appear only where a reservation time is represented (band, swatch, card header). They are never decoration, never a background for anything else.
+**The Six Tones Rule.** The slate ramp plus white highlights is the whole palette. No accent hue, no status green or red: errors are Deep Ink with an alert icon and weight.
 
-**The One Action Colour Rule.** Violet is the only colour that means "do this". Amber and red speak only of scarcity and error.
+**The Pressed Fill Rule.** Anything chosen is pressed in and filled with Pressed Slate. Shadow change alone never signals state.
 
 ## Typography
 
-**Display Font:** system UI sans (ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica Neue, Arial)
-**Body Font:** the same stack
+**Display Font:** Nunito Variable (self-hosted via @fontsource-variable/nunito), falling back to ui-rounded, ui-sans-serif, system-ui
+**Body Font:** Nunito Variable, same stack
 
-**Character:** one plain, familiar sans for everything as shipped; hierarchy is set by weight (400 / 500 / 600) and size, with tabular figures wherever numbers are compared. The display and headline roles currently fall back to the system face; that is the build's state, not a rule against a chosen display face.
+**Character:** One soft-terminal rounded sans that matches the moulded keys. Hierarchy comes from weight (400 body, 500 labels, 600 titles and keys, 700 the dial number and the "últimos lugares" warning) and from size, never from a second family. Every number a guest compares (people, dates, times, dial) uses tabular figures.
 
 ### Hierarchy
-- **Display** (600, 52px, line-height 1, -0.02em, tabular): the reserved time on the confirmation card's sky header.
-- **Headline** (600, 30px on phones / 38px from 640px, -0.02em): the page title "Reserve sua mesa" and the confirmation title (36px there).
-- **Title** (600, 17px): fieldset legends ("Quantas pessoas?", "Que dia?"), confirmation card values. Slot times and day numbers sit at 18-20px / 600, tabular.
-- **Body** (400, 16px, 1.4): intro line, field text (16px is also the iOS no-zoom floor), summary line; 15px for notes and footer.
-- **Label** (500, 13-14px): field labels (14px / 500), day names in day keys, card term labels (13px / 400), slot notes (12px / 500).
+- **Display** (600, 52px, line-height 1, -0.02em, tabular): the booked time in the confirmation's dark band.
+- **Headline** (600, 38px from the sm breakpoint, line-height 1.25, -0.02em): the page title. Drops to **Headline Compact** (30px) on narrow screens.
+- **Headline Confirmation** (600, 36px from sm, 30px below): the confirmation greeting.
+- **Dial Numeral** (700, 32px, line-height 1, tabular): the group size on the 6+ knob.
+- **Key Numeral Large** (600, 20px): people keys from sm, and the date on day cards.
+- **Key Numeral** (600, 18px, tabular): time keys, and people keys on narrow screens.
+- **Title** (600, 17px): section questions ("Quantas pessoas?") and values in the confirmation card.
+- **Body** (400, 16px): the intro line, field text (16px also prevents iOS zoom), the summary line (600), and the confirm label from sm.
+- **Body Small** (400, 15px, line-height 1.625): explanatory notes, the chosen-value echo beside each title, the footer, secondary keys and the confirm label on narrow screens (600).
+- **Label** (500, 14px): field labels, errors (600), the dot legend, the summary's next-step line, the band's date line.
+- **Caption** (500, 13px): day-card weekday, dial unit, definition terms in the confirmation, the status chip (600), the copyright line.
+- **Micro** (500, 12px): the per-slot note inside a time key ("últimos lugares" at 700) and the notes character counter.
 
 ### Named Rules
-**The Weight Ranks Rule.** Within a family, rank by weight and size; colour stays reserved for action and state, and labels stay in sentence case.
-
-**The Tabular Time Rule.** Every number a guest compares (people, dates, times) uses tabular figures.
+**The One Family Rule.** Nunito carries every role. Rank by weight and size; no display face, no uppercase tracking labels.
 
 ## Layout
 
-A single column, max 1120px, centred, with 20px side gutters on phones and 32px from 640px. Header top padding grows from 32px to 56px at 1024px.
+A single centred column, max 1120px, padded 20px on mobile and 32px from sm. Sections (people, day, time, details) stack with 40px between them; each section is a fieldset whose title sits left with the chosen value echoed right, 16px above its controls.
 
-- **Groups** stack with 36px between them; each fieldset legend sits 12px above its controls, with the current value right-aligned on the legend line.
-- **People keys:** six equal columns at every width (1-5 and 6+), gaps 8px / 12px.
-- **Day keys:** auto-fit columns with an 88px minimum, so the week spans the full width on desktop and wraps on phones.
-- **Sky band:** one row of equal cells (up to 8 columns) from 640px; 4 columns below, wrapping into rows. No gaps between cells: the band is one continuous surface.
-- **Details:** name and WhatsApp side by side from 640px; notes span both.
-- **Summary bar:** sticky to the viewport bottom at every width; full-bleed with a top hairline on phones (respecting the safe-area inset), an inset rounded panel with a full border from 640px.
-- **Confirmation:** same 1120px column and gutters; content constrained to 720px on the shared left edge. Action keys stack on phones, three columns from 640px.
-- **Footer:** same column, separated by a hairline; contact items stack, then run in a row from 1024px.
+People keys sit in a wrapping row (12px gaps, 20px from sm). Day cards use an auto-fit grid with a 92px minimum, so the week is one row on desktop and wraps to three columns on mobile. Time keys are a four-column grid on mobile and one row of up to eight columns from lg. Name and WhatsApp fields sit side by side from sm. The summary plate is sticky to the bottom of the viewport at every width, inset 12px on mobile and respecting the safe area. On desktop the confirmation splits into the card and a 320px side column of actions; below lg the actions stack under the card.
+
+Spacing follows a 4px base used at 8, 12, 16, 20, 24, 32 and 40px.
 
 ## Elevation & Depth
 
-The world is flat. Surfaces separate by tone (white on lilac-grey ground) and hairlines, never by drop shadow. `box-shadow` exists only as rings that express state: the selected key's 1px inset violet ring, the selected slot's 3px inset ink ring, the field focus glow, and the slot focus halo. The summary bar's 95% white with backdrop blur is the one translucent layer, so the form shows faintly beneath it as it scrolls.
+Depth is the whole language: neumorphic relief from one light source at the top left. Everything sits on the same ground and is either raised out of it (white highlight top-left, slate shadow bottom-right) or sunk into it (the inverse, inset). There are no floating layers, no drop shadows detached from the surface, and no tonal second surface. Dark elements (the confirm key, the pressed fill) take a deeper inset when pressed.
 
 ### Shadow Vocabulary
-- **Selected key ring** (`box-shadow: inset 0 0 0 1px var(--color-dusk-violet)`): doubles the violet border to 2px visually without shifting layout.
-- **Selected slot ring** (`box-shadow: inset 0 0 0 3px var(--color-dusk-ink)` on a pseudo-element inset 6px, radius 12px): the chosen time, drawn inside the cell so the band's clipping and neighbouring cells never cut it. Eases in from scale 0.96.
-- **Slot focus halo** (`inset 0 0 0 2px var(--color-dusk-violet), 0 0 0 3px rgb(255 255 255 / 0.85)`; ink 3px when also selected): keyboard focus on a sky cell.
-- **Field focus glow** (`box-shadow: 0 0 0 3px rgb(91 75 138 / 0.18)`): violet border plus a soft violet halo.
+- **Raise** (`box-shadow: -6px -6px 14px rgb(255 255 255 / 0.6), 6px 6px 16px rgb(74 92 106 / 0.42)`): cards, the summary plate, the knob face, and keys on hover.
+- **Raise Small** (`box-shadow: -3px -3px 8px rgb(255 255 255 / 0.55), 4px 4px 9px rgb(74 92 106 / 0.38)`): keys at rest, the switch thumb.
+- **Sink** (`box-shadow: inset 3px 3px 7px rgb(74 92 106 / 0.42), inset -3px -3px 7px rgb(255 255 255 / 0.6)`): fields, the slot placeholder well, the switch track, disabled keys, and a key while held down.
+- **Press** (`box-shadow: inset 3px 3px 8px rgb(6 20 27 / 0.55), inset -2px -2px 6px rgb(74 92 106 / 0.45)`): selected keys, the ON switch, the confirm key while held down.
+- **Groove** (`box-shadow: inset 1px 1px 2px rgb(74 92 106 / 0.6), inset -1px -1px 1px rgb(255 255 255 / 0.75)`): the 4px divider channel.
 
 ### Named Rules
-**The Rings, Not Shadows Rule.** State is drawn with rings and tonal fills. Nothing in the booking world lifts or casts a shadow.
+**The One Light Rule.** Light always comes from the top left. Highlights are white at top-left, shadows are slate at bottom-right, on every raised and sunken element.
+
+**The Same Surface Rule.** Raised and sunk elements share the ground colour; only a chosen or primary element changes fill.
+
+Known limitation, accepted by the user's pinned reference: shadow-only edges (unselected keys, the OFF switch track) separate from the ground at under 3:1. It is offset, not excused, by the Pressed Fill Rule and by the switch thumb's centre dot.
 
 ## Shapes
 
-Soft, consistent rounding that grows with the size of the surface: 12px for the in-cell slot ring, 14px for keys and fields, 20px for the sky band, the summary panel and the sky placeholder, 24px for the confirmation card, full pills for the primary button, the status pill and the time swatch. The sky band clips its cells to its 20px outer corners; individual cells are square inside it. Borders are 1px hairlines; the empty-band placeholder uses a dashed firm hairline. Icons are Lucide line icons at 16-20px.
+Soft, generous corners that read as moulded rather than cut: fields 16px, keys and the confirm key 18px, the slot placeholder well 22px, cards and the summary plate 26px. Full circles are reserved for things that are round by nature: people keys, the knob face, availability dots, the switch, and the status chip. Nothing in this world has a border; edges are made by light.
 
 ## Components
 
-### Buttons
-Calm and decisive: one filled pill, everything else a key.
-- **Shape:** full pill (999px).
-- **Primary:** violet fill, white 15-16px / 600 text, 48px tall with 20px sides on phones, 56px tall with 32px sides from 640px. Label states the outcome ("Confirmar reserva", "Enviar pré-reserva" for groups of 6+, "Reservando…" with a spinner while sending).
-- **Hover / Active:** deepens to night violet on hover-capable pointers only; presses to scale 0.97.
-- **Text link:** violet, 600, underlined with a 4px offset; used for secondary actions such as "Fazer outra reserva".
+### Keys
+Every choice is a key of one keyboard.
+- **Shape:** gently rounded (18px), or a full circle for people.
+- **Rest:** ground fill, Pressed Slate label, Raise Small.
+- **Hover (fine pointers):** lifts to Raise and the label darkens to Deep Ink.
+- **Active:** sinks (Sink) and scales to 0.98.
+- **Selected:** Pressed Slate fill, ground-coloured label, Press shadow. Exposed as `role="radio"` with `aria-checked`.
+- **Disabled:** transparent, sunk, label struck through (full or closed time slots), not-allowed cursor.
+- **Variants:** people circles (48px, 64px from sm); day cards (84px tall, weekday caption over date numeral); time keys (92px minimum, time over a dot row); secondary actions in the confirmation (48px minimum, 15px semibold label with a 20px line icon).
+- **Motion:** 180ms shadow, fill and colour, 160ms transform, on the strong ease-out curve.
 
-### Keys (choice chips)
-Every discrete choice is a key: people count, day, the large-group stepper, and the confirmation card's actions.
-- **Style:** white surface, lilac hairline, 14px corners, soft-ink text; 56px tall for people, 76px for days (day name over date), 44px square for steppers, 48px minimum for card actions.
-- **State:** hover firms the border and darkens text; selected fills with violet mist, violet border plus 1px inset ring, ink text; press scales to 0.97; disabled drops to 50% opacity. Transitions run 160ms on the strong ease-out.
-
-### Sky Band (signature)
-The times as one continuous band of equal cells, each painted with its position's sky colour.
-- **Cell:** 88px minimum height, centred time (18px / 600, tabular), optional note below (12px / 500): "últimos lugares" in plum ink at 700 when nearly full (amber is too weak on the lilac end of the band); "esgotado", "fechado", "já passou" on disabled cells, which also strike through the time and fade the sky into the ground.
-- **Selected:** a 3px plum-ink ring inside the cell, 6px inset, 12px radius, easing in over 200ms from scale 0.96. No lift, no shadow.
-- **Hover:** brightness 1.04 and saturation 1.1.
-- **Focus:** 2px violet inset ring with a white halo; ink when also selected.
-- **Empty:** before a day is chosen, a dashed 20px-rounded placeholder at the band's height explains what to do.
+### Primary Key (confirm)
+The one dark key: Night Key fill, ground label, 18px corners, a raise slightly deeper than other keys (shadow alpha 0.55), 48px tall with 20px sides on mobile and 56px with 32px sides from sm. Hover fills Pressed Slate; active presses in and scales to 0.98; while sending it shows a spinner at 0.85 opacity with a wait cursor. Never a pill.
 
 ### Inputs / Fields
-- **Style:** white, 1px firm hairline, 14px corners, 12px by 14px padding, 16px text; labels sit above at 14px / 500 ink.
-- **Focus:** border turns violet with a 3px soft violet glow.
-- **Error:** brick-red border and a red 14px / 500 message below, linked by `aria-describedby`; submitting focuses and scrolls to the first error.
+- **Style:** sunk into the ground (Sink), no border, 16px corners, 14px 16px padding, 16px Deep Ink text, Pressed Slate caret, placeholder Pressed Slate at 0.85.
+- **Focus:** the sink stays and a 2px Pressed Slate ring is added outside it.
+- **Error:** a 2px Deep Ink ring, plus a 14px semibold Deep Ink message with an alert icon below.
 
-### Summary Bar
-Sticky at the bottom of the viewport: a 14px sky swatch of the chosen time, the chosen day and time (16px / 600), a second line with people and the single next step ("falta o horário", "tudo pronto"), and the primary button on the right.
+### Switch
+A sunk 56 by 32 track in Unlit Slate with a raised 24px ground-coloured thumb carrying a 3px Relief Shadow centre dot. ON fills the track Pressed Slate with the Press shadow and slides the thumb 24px (220ms). `role="switch"`.
 
-### Reservation Card
-The confirmation, revealed once top-down (620ms clip reveal on the strong ease-out; a fade under reduced motion).
-- **Corner Style:** 24px, clipped.
-- **Header:** filled with the chosen time's sky colour; long date (14px / 500 ink at 80%), the time as display type, and a white status pill ("Confirmada" / "Pré-reserva").
-- **Body:** white, 24px padding, a two-column term list (13px soft-ink terms over 17px / 600 values).
-- **Border:** 1px lilac hairline. No shadow.
+### Cards / Containers
+- **Corner Style:** 26px.
+- **Background:** the ground, raised with Raise.
+- **Border:** none.
+- **Internal Padding:** 20px on mobile, 24px from sm; the summary plate uses 12px 16px, 16px 24px from sm.
+- **Uses:** the 6+ group panel, the submit-error notice, the sticky summary plate, the confirmation card.
+
+### Availability Dots
+7px circles, one per table in a slot. Lit (free) is Pressed Slate; unlit (reserved) is Unlit Slate with a tiny inset so it reads as a pit in the surface. Inside a selected key, lit dots invert to the ground tone and unlit ones to Relief Shadow. A one-line legend above the grid says what a dot means. Rows only render for slots of eight tables or fewer; larger slots state "N mesas livres" in Micro type.
+
+### Group Dial
+For 6 or more guests: a 168px knob whose raised 112px face shows the count in Dial Numeral over a "pessoas" caption, ringed by availability-style dots across a 270-degree arc, one lit per person from 6 to the maximum. Circular minus and plus keys flank it. Exposed as `role="meter"`.
+
+### Confirmation Card
+A raised card that reveals once from top to bottom (620ms clip, 10px drop; a 300ms fade under reduced motion). Its top band is Night Key with the date line and the time in Display, and a status chip sunk into the band (Pressed Slate fill, inset shadow, 13px semibold). Below, a two-column definition list on the ground.
+
+### Groove
+The only divider: a 4px full-round channel cut into the surface with the Groove shadow. Used above the footer.
+
+### Focus
+Every focusable element in this world gets a 2px Deep Ink outline at a 3px offset; fields use their ring instead.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** paint times with the sky ramp computed from each slot's position in the evening, first slot peach, last slot lilac, whatever the number of slots.
-- **Do** carry the chosen time's sky colour forward into the summary swatch and the confirmation card's header.
-- **Do** use the key (white, lilac hairline, 14px corners, violet-mist selected state) for every discrete choice.
-- **Do** draw selection and focus as rings inside the element (3px ink for a chosen slot, 2px violet for focus) so clipping never cuts them.
-- **Do** keep the confirm action in the sticky summary bar at every width.
-- **Do** keep field text at 16px and use tabular figures for people, dates and times.
-- **Do** gate hover styles behind `(hover: hover) and (pointer: fine)` and replace press scaling and ring scaling with static states under reduced motion.
+- **Do** mould every control from the ground (#CCD0CF) with Raise Small at rest and Sink or Press when held or chosen.
+- **Do** fill every chosen control with Pressed Slate (#253745) and ground-coloured text; shadow alone is not a state.
+- **Do** keep the light source at the top left on every shadow.
+- **Do** use 18px corners for keys and the confirm key, 16px for fields, 26px for cards, and full circles only for people keys, the knob, dots, the switch and the status chip.
+- **Do** divide with a groove, never a line.
+- **Do** keep text to Deep Ink and Pressed Slate on the ground, and ground-coloured text on the two dark fills.
+- **Do** use tabular figures for people, dates, times and counts.
+- **Do** keep motion on the strong ease-out curve, 160 to 220ms for controls, and drop scale and slide under reduced motion.
 
 ### Don't:
-- **Don't** use sky colours as decoration or as a background for anything that is not a time.
-- **Don't** introduce a second action colour; amber and red mean scarcity and error only.
-- **Don't** warm the ground toward cream or paper; the ground is cool lilac-grey.
-- **Don't** add drop shadows or lift to surfaces; the selected slot is marked by its ring, not by rising.
-- **Don't** split the sky band into separated tiles; its cells touch inside one rounded band.
-- **Don't** depend on the restaurant logo; the name appears in text (footer, copy) and the owner may replace or remove the mark.
-- **Don't** borrow the panel world's mint, warm ground, Nunito or `panel-` components on booking surfaces.
+- **Don't** draw flat 1px borders or bordered boxes; edges come from relief.
+- **Don't** make action buttons pill-shaped; the confirm key is a dark 18px key of the same keyboard.
+- **Don't** add a hue outside the six slate tones, or use white as a fill.
+- **Don't** set text in Relief Shadow (#4A5C6A) at small sizes or in Unlit Slate (#9BA8AB) at all.
+- **Don't** introduce a second typeface or uppercase tracked labels.
+- **Don't** let the admin panel's tokens (paper, mint, status colours, Exo 2) leak into this world, or this world's into the panel.
