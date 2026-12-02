@@ -258,7 +258,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
             </div>
 
             {bigGroup && (
-              <div className="neu-card mt-6 flex flex-col items-center gap-5 p-5 sm:flex-row sm:gap-8 sm:p-6">
+              <div className="neu-card mo-rise mt-6 flex flex-col items-center gap-5 p-5 sm:flex-row sm:gap-8 sm:p-6">
                 <div className="flex items-center gap-4" role="group" aria-labelledby={`${uid}-big-label`}>
                   <button
                     type="button"
@@ -347,12 +347,13 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                   <span className="flex items-center gap-1.5"><span className="neu-dot" /> reservada</span>
                 </p>
                 <div
+                  key={date}
                   role="radiogroup"
                   aria-label="Horário da reserva"
                   style={{ '--cols': cols }}
                   className="grid grid-cols-4 gap-2.5 sm:gap-4 lg:grid-cols-[repeat(var(--cols),minmax(0,1fr))]"
                 >
-                  {times.map((slot) => {
+                  {times.map((slot, i) => {
                     const { state, remaining, limit } = availabilityOf(slot);
                     const disabled = state === 'cheio' || state === 'bloqueado' || state === 'passou';
                     const note = SLOT_NOTE[state];
@@ -367,7 +368,8 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                         disabled={disabled}
                         aria-label={note ? `${slot}, ${note}` : `${slot}, ${free}`}
                         onClick={() => chooseTime(slot)}
-                        className="neu-key min-h-[92px] flex-col gap-2.5 px-2 py-3"
+                        style={{ '--i': i }}
+                        className="neu-key mo-rise min-h-[92px] flex-col gap-2.5 px-2 py-3"
                       >
                         <span className={`text-lg font-semibold leading-none tabular-nums ${disabled ? 'line-through' : ''}`}>{slot}</span>
                         {showDots ? (
@@ -388,7 +390,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
               )}
             </div>
             {timeCleared && (
-              <p className="mt-3 flex items-center gap-2 text-sm font-semibold text-ardosia-950" role="status">
+              <p className="mo-drop mt-3 flex items-center gap-2 text-sm font-semibold text-ardosia-950" role="status">
                 <CircleAlert className="size-4 shrink-0" aria-hidden /> {timeCleared}
               </p>
             )}
@@ -458,7 +460,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                     />
                   </div>
                   {notesOpen && (
-                    <div className="mt-3">
+                    <div className="mo-rise mt-3">
                       <label htmlFor={ids.notes} className="sr-only">
                         Observação
                       </label>
@@ -482,7 +484,7 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
           </Group>
 
           {submitError && (
-            <div role="alert" className="neu-card p-5 text-[15px] leading-relaxed">
+            <div role="alert" className="neu-card mo-rise p-5 text-[15px] leading-relaxed">
               <p className="flex items-center gap-2 font-semibold text-ardosia-950">
                 <CircleAlert className="size-4 shrink-0" aria-hidden /> Não conseguimos salvar sua reserva.
               </p>
@@ -507,12 +509,16 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
         <div className="sticky bottom-0 z-10 mt-10 px-3 pb-[max(12px,env(safe-area-inset-bottom))] pt-3 sm:px-8 sm:pb-6">
           <div className="neu-card flex items-center gap-3 px-4 py-3 sm:gap-4 sm:px-6 sm:py-4">
             <div className="min-w-0 flex-1" aria-live="polite">
-              <p className="truncate text-[16px] font-semibold text-ardosia-950">{summaryWhen}</p>
+              <p key={summaryWhen} className="mo-swap truncate text-[16px] font-semibold text-ardosia-950">
+                {summaryWhen}
+              </p>
               <p className="text-[14px] leading-snug text-ardosia-800">{date ? `${pessoasLabel(guests)} · ${nextStep}` : nextStep}</p>
             </div>
             <button type="submit" disabled={sending} className="neu-primary h-12 shrink-0 px-5 text-[15px] font-semibold sm:h-14 sm:px-8 sm:text-[16px]">
               {sending && <Loader2 className="size-4 animate-spin" aria-hidden />}
-              {sending ? 'Reservando…' : isBig ? 'Enviar pré-reserva' : 'Confirmar reserva'}
+              <span key={sending ? 'sending' : isBig ? 'pre' : 'confirm'} className="mo-swap">
+                {sending ? 'Reservando…' : isBig ? 'Enviar pré-reserva' : 'Confirmar reserva'}
+              </span>
             </button>
           </div>
         </div>
@@ -539,7 +545,7 @@ function GroupDial({ value, min, max, labelId }) {
         );
       })}
       <div className="neu-knob-face">
-        <output aria-live="polite" className="text-[32px] font-bold leading-none tabular-nums text-ardosia-950">
+        <output key={value} aria-live="polite" className="mo-swap text-[32px] font-bold leading-none tabular-nums text-ardosia-950">
           {value}
         </output>
         <span className="mt-1 text-[13px] font-medium text-ardosia-800">pessoas</span>
@@ -575,7 +581,7 @@ function SlotPlaceholder({ children }) {
 function FieldError({ id, message }) {
   if (!message) return null;
   return (
-    <p id={id} className="mt-2 flex items-center gap-1.5 text-sm font-semibold text-ardosia-950">
+    <p id={id} className="mo-drop mt-2 flex items-center gap-1.5 text-sm font-semibold text-ardosia-950">
       <CircleAlert className="size-4 shrink-0" aria-hidden />
       {message}
     </p>
