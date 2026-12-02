@@ -3,7 +3,6 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   STATUS,
-  buildIcs,
   getReservationsTaken,
   getSlotAvailability,
   googleCalendarUrl,
@@ -81,10 +80,4 @@ test('o link do Outlook leva início e fim no horário local', () => {
 test('a reserva perto da meia-noite termina no dia seguinte', () => {
   const url = new URL(googleCalendarUrl({ ...evento, time: '23:00' }));
   assert.equal(url.searchParams.get('dates'), '20990110T230000/20990111T010000');
-});
-
-test('o arquivo .ics escapa vírgulas e ponto e vírgula do endereço', () => {
-  const ics = buildIcs({ ...evento, location: 'Rua A, 10; fundos' });
-  assert.match(ics, /DTSTART:20990110T203000\r\n/);
-  assert.ok(ics.includes('LOCATION:Rua A\\, 10\\; fundos\r\n'));
 });

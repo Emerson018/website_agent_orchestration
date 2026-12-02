@@ -173,28 +173,6 @@ const compactStamp = (d) =>
 const isoLocalStamp = (d) =>
   `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:00`;
 
-/** Arquivo .ics: abre na Agenda do iPhone e em qualquer outro app de agenda. */
-export function buildIcs({ title, dateKey, time, durationMinutes = 120, location, description }) {
-  const { start, end } = eventTimes(dateKey, time, durationMinutes);
-  const esc = (s) => String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
-  return [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Marcianos//Reserva//PT-BR',
-    'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${dateKey}-${time.replace(':', '')}-${Date.now()}@marcianos`,
-    `DTSTAMP:${compactStamp(new Date())}`,
-    `DTSTART:${compactStamp(start)}`,
-    `DTEND:${compactStamp(end)}`,
-    `SUMMARY:${esc(title)}`,
-    `LOCATION:${esc(location)}`,
-    `DESCRIPTION:${esc(description)}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n');
-}
-
 /** Link que abre o Google Agenda com o evento da reserva preenchido. */
 export function googleCalendarUrl({ title, dateKey, time, durationMinutes = 120, location, description }) {
   const { start, end } = eventTimes(dateKey, time, durationMinutes);

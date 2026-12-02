@@ -419,16 +419,47 @@ body {
   }
 }
 
-/* Opções de agenda do botão "Salvar data": descem logo abaixo dos botões do cartão */
+/* Opções de agenda do botão "Salvar data": a altura abre de 0 até o conteúdo (linha de grid 0fr → 1fr,
+   sem medir em JS) enquanto as opções descem e aparecem. Transição, não keyframes: tocar de novo no
+   meio do movimento inverte dali mesmo. */
 .calendar-options {
-  animation: calendar-options-in 200ms var(--ease-out-strong) both;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 280ms var(--ease-out-strong);
 }
 
-@keyframes calendar-options-in {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
+.calendar-options[data-open] {
+  grid-template-rows: 1fr;
+}
+
+/* Recorta o conteúdo durante a abertura; a folga lateral (e o pb-3.5 da lista) deixa a sombra do relevo inteira */
+.calendar-options-clip {
+  min-height: 0;
+  overflow: hidden;
+  margin-inline: -16px;
+  padding-inline: 16px;
+}
+
+.calendar-options-body {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 180ms var(--ease-out-strong),
+    transform 280ms var(--ease-out-strong);
+}
+
+.calendar-options[data-open] .calendar-options-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 40ms;
+}
+
+.calendar-chevron {
+  transition: transform 280ms var(--ease-out-strong);
+}
+
+.calendar-chevron[data-open] {
+  transform: rotate(180deg);
 }
 
 /* ---------- Painel do dono ---------- */
@@ -520,8 +551,14 @@ body {
   .reserva-card {
     animation: pass-fade 300ms ease both;
   }
-  .calendar-options {
-    animation: pass-fade 150ms ease both;
+  /* Sem deslocamento: as opções só aparecem e somem no lugar */
+  .calendar-options,
+  .calendar-chevron {
+    transition: none;
+  }
+  .calendar-options-body {
+    transform: none;
+    transition: opacity 150ms ease;
   }
   .panel-dialog[open],
   .panel-toast {
