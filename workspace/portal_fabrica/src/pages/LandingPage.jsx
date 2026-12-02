@@ -10,14 +10,24 @@ import { DESCONTO_PIX, PARCELAS, quoteProject } from '../../backend/pricing.js';
 // Sites que a Aether já fez (PRODUCT.md, Evidence on Hand): nome, tipo de negócio e captura de tela, sem links.
 const TRABALHOS = [
   {
-    name: '20barranove',
-    kind: 'Parrilla e hamburgueria artesanal',
-    image: '/assets/trabalhos/20barranove.jpg'
+    name: 'Flor e Ser',
+    kind: 'Espaço terapêutico e massagens',
+    image: '/assets/trabalhos/flor-e-ser.jpg',
+    // Prévia em movimento: a abertura com a flor de lótus e a rolagem até as massagens
+    video: {
+      webm: '/assets/trabalhos/flor-e-ser.webm',
+      mp4: '/assets/trabalhos/flor-e-ser.mp4'
+    }
   },
   {
-    name: 'Campeiro Fogão',
-    kind: 'Gastronomia campeira e fogo de chão',
-    image: '/assets/trabalhos/campeiro-fogao.jpg'
+    name: 'Lotus',
+    kind: 'Espaço de massagem',
+    image: '/assets/trabalhos/lotus.jpg',
+    // Prévia em movimento: o filme de abertura da flor e a rolagem até "Onde você sente?"
+    video: {
+      webm: '/assets/trabalhos/lotus.webm',
+      mp4: '/assets/trabalhos/lotus.mp4'
+    }
   },
   {
     name: 'Mariana Veiga',
@@ -30,13 +40,13 @@ const TRABALHOS = [
     }
   },
   {
-    name: 'Porto Farrô',
+    name: 'Porto Café',
     kind: 'Cafeteria de cafés especiais',
-    image: '/assets/trabalhos/porto-farro.jpg',
+    image: '/assets/trabalhos/porto-cafe.jpg',
     // Prévia em movimento: o topo do site e a rolagem até o cardápio
     video: {
-      webm: '/assets/trabalhos/porto-farro.webm',
-      mp4: '/assets/trabalhos/porto-farro.mp4'
+      webm: '/assets/trabalhos/porto-cafe.webm',
+      mp4: '/assets/trabalhos/porto-cafe.mp4'
     }
   }
 ];
