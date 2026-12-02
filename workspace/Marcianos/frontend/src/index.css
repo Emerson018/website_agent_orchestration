@@ -478,6 +478,31 @@ body {
 
 /* Janela de detalhes (.panel-dialog, na camada de componentes): a única sombra de verdade do painel, junto com menus e avisos */
 
+/* ---------- Movimento do agendamento ----------
+   Só entradas e trocas, nunca ao digitar. Curva forte de saída, tudo abaixo de 250ms.
+   mo-rise: algo novo surge (horários do dia, painel do grupo, observação), com cascata por --i.
+   mo-drop: avisos e erros descem 4px. mo-swap: texto que troca (resumo, número do dial, botão). */
+@keyframes mo-rise {
+  from { opacity: 0; transform: translateY(8px); }
+}
+@keyframes mo-drop {
+  from { opacity: 0; transform: translateY(-4px); }
+}
+@keyframes mo-swap {
+  from { opacity: 0; filter: blur(2px); }
+}
+
+.mo-rise {
+  animation: mo-rise 220ms var(--ease-out-strong) backwards;
+  animation-delay: calc(var(--i, 0) * 30ms);
+}
+.mo-drop {
+  animation: mo-drop 160ms var(--ease-out-strong) backwards;
+}
+.mo-swap {
+  animation: mo-swap 180ms var(--ease-out-strong) backwards;
+}
+
 @keyframes dialog-in {
   from {
     opacity: 0;
@@ -519,6 +544,13 @@ body {
   }
   .neu-switch::after {
     transition: none;
+  }
+  /* Sem deslocamento nem desfoque: tudo só esmaece, e a cascata vira uma entrada única */
+  .mo-rise,
+  .mo-drop,
+  .mo-swap {
+    animation: pass-fade 200ms ease both;
+    animation-delay: 0ms;
   }
 }
 

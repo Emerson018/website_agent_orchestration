@@ -39,11 +39,11 @@ export default function BoardingPass({ booking, config, headingId, Heading = 'h1
         id={headingId}
         ref={headingRef}
         tabIndex={-1}
-        className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 outline-none sm:text-[36px]"
+        className="mo-rise text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 outline-none sm:text-[36px]"
       >
         {isPre ? `Pré-reserva enviada, ${firstName}!` : `Reserva confirmada, ${firstName}!`}
       </Heading>
-      <p className="mt-2 text-[16px] leading-relaxed text-ardosia-800">
+      <p className="mo-rise mt-2 text-[16px] leading-relaxed text-ardosia-800" style={{ '--i': 1 }}>
         {isPre
           ? `A equipe do ${appName} vai confirmar sua mesa para ${pessoasLabel(booking.guests)} pelo WhatsApp ${booking.phone}.`
           : 'Sua mesa está garantida. Até lá!'}
@@ -85,7 +85,7 @@ export default function BoardingPass({ booking, config, headingId, Heading = 'h1
         </dl>
       </article>
 
-      <div className="mt-7 lg:mt-0">
+      <div className="mo-rise mt-7 lg:mt-0" style={{ '--i': 6 }}>
       <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1">
         <button type="button" onClick={saveToCalendar} className="neu-key min-h-12 gap-2 px-4 text-[15px] font-semibold">
           <CalendarPlus className="size-5" aria-hidden /> Salvar data
