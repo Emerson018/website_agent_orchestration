@@ -158,27 +158,67 @@ export function longDateLabel(dateKey) {
 export const pessoasLabel = (n) => `${n} ${Number(n) === 1 ? 'pessoa' : 'pessoas'}`;
 export const vagasLabel = (n) => `${n} ${Number(n) === 1 ? 'vaga' : 'vagas'}`;
 
-/** Arquivo .ics para o cliente salvar a reserva na agenda do celular. */
-export function buildIcs({ title, dateKey, time, durationMinutes = 120, location, description }) {
+/** Início e fim do evento da reserva, no horário local do restaurante. */
+function eventTimes(dateKey, time, durationMinutes) {
   const [h, m] = time.split(':').map(Number);
   const start = fromDateKey(dateKey);
   start.setHours(h, m, 0, 0);
-  const end = new Date(start.getTime() + durationMinutes * 60000);
-  const stamp = (d) =>
-    `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+  return { start, end: new Date(start.getTime() + durationMinutes * 60000) };
+}
+
+// 20261205T190000: data e hora locais, sem fuso (o evento fica no horário do restaurante)
+const compactStamp = (d) =>
+  `${d.getFullYear()}${pad2(d.getMonth() + 1)}${pad2(d.getDate())}T${pad2(d.getHours())}${pad2(d.getMinutes())}00`;
+// 2026-12-05T19:00:00
+const isoLocalStamp = (d) =>
+  `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}T${pad2(d.getHours())}:${pad2(d.getMinutes())}:00`;
+
+/** Arquivo .ics: abre na Agenda do iPhone e em qualquer outro app de agenda. */
+export function buildIcs({ title, dateKey, time, durationMinutes = 120, location, description }) {
+  const { start, end } = eventTimes(dateKey, time, durationMinutes);
   const esc = (s) => String(s || '').replace(/([,;\\])/g, '\\$1').replace(/\n/g, '\\n');
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//Marcianos//Reserva//PT-BR',
+    'METHOD:PUBLISH',
     'BEGIN:VEVENT',
-    `UID:${Date.now()}@marcianos`,
-    `DTSTART:${stamp(start)}`,
-    `DTEND:${stamp(end)}`,
+    `UID:${dateKey}-${time.replace(':', '')}-${Date.now()}@marcianos`,
+    `DTSTAMP:${compactStamp(new Date())}`,
+    `DTSTART:${compactStamp(start)}`,
+    `DTEND:${compactStamp(end)}`,
     `SUMMARY:${esc(title)}`,
     `LOCATION:${esc(location)}`,
     `DESCRIPTION:${esc(description)}`,
     'END:VEVENT',
     'END:VCALENDAR',
   ].join('\r\n');
+}
+
+/** Link que abre o Google Agenda com o evento da reserva preenchido. */
+export function googleCalendarUrl({ title, dateKey, time, durationMinutes = 120, location, description }) {
+  const { start, end } = eventTimes(dateKey, time, durationMinutes);
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: title,
+    dates: `${compactStamp(start)}/${compactStamp(end)}`,
+  });
+  if (description) params.set('details', description);
+  if (location) params.set('location', location);
+  return `https://calendar.google.com/calendar/render?${params}`;
+}
+
+/** Link que abre o Outlook (conta pessoal ou Hotmail) com o evento da reserva preenchido. */
+export function outlookCalendarUrl({ title, dateKey, time, durationMinutes = 120, location, description }) {
+  const { start, end } = eventTimes(dateKey, time, durationMinutes);
+  const params = new URLSearchParams({
+    path: '/calendar/action/compose',
+    rru: 'addevent',
+    subject: title,
+    startdt: isoLocalStamp(start),
+    enddt: isoLocalStamp(end),
+  });
+  if (description) params.set('body', description);
+  if (location) params.set('location', location);
+  return `https://outlook.live.com/calendar/0/action/compose?${params}`;
 }

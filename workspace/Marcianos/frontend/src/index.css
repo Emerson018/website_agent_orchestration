@@ -419,6 +419,18 @@ body {
   }
 }
 
+/* Opções de agenda do botão "Salvar data": descem logo abaixo dos botões do cartão */
+.calendar-options {
+  animation: calendar-options-in 200ms var(--ease-out-strong) both;
+}
+
+@keyframes calendar-options-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
 /* ---------- Painel do dono ---------- */
 
 .panel-root {
@@ -507,6 +519,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reserva-card {
     animation: pass-fade 300ms ease both;
+  }
+  .calendar-options {
+    animation: pass-fade 150ms ease both;
   }
   .panel-dialog[open],
   .panel-toast {

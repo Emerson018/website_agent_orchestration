@@ -1,6 +1,14 @@
-import React, { useEffect, useRef } from 'react';
-import { CalendarPlus, MapPin, MessageCircle } from 'lucide-react';
-import { STATUS, buildIcs, longDateLabel, pessoasLabel, whatsappLink } from '../../services/agenda';
+import React, { useEffect, useId, useRef, useState } from 'react';
+import { CalendarPlus, ChevronDown, Download, MapPin, MessageCircle } from 'lucide-react';
+import {
+  STATUS,
+  buildIcs,
+  googleCalendarUrl,
+  longDateLabel,
+  outlookCalendarUrl,
+  pessoasLabel,
+  whatsappLink,
+} from '../../services/agenda';
 
 /** O fim da reserva: uma placa em relevo com tudo para chegar lá. */
 export default function BoardingPass({ booking, config, headingId, Heading = 'h1', onRestart }) {
@@ -17,15 +25,19 @@ export default function BoardingPass({ booking, config, headingId, Heading = 'h1
   const mapsUrl = config.address ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${appName}, ${config.address}`)}` : null;
   const restaurantWhatsapp = whatsappLink(config.phone, `Olá! Tenho uma reserva no ${appName} para ${longDateLabel(booking.date)} às ${booking.time}.`);
 
-  const saveToCalendar = () => {
-    const ics = buildIcs({
-      title: `Reserva no ${appName} (${pessoasLabel(booking.guests)})`,
-      dateKey: booking.date,
-      time: booking.time,
-      location: config.address,
-      description: `${isPre ? 'Pré-reserva' : 'Reserva confirmada'} em nome de ${booking.name}.`,
-    });
-    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+  const [calendarOpen, setCalendarOpen] = useState(false);
+  const calendarPanelId = useId();
+  const calendarEvent = {
+    title: `Reserva no ${appName} (${pessoasLabel(booking.guests)})`,
+    dateKey: booking.date,
+    time: booking.time,
+    location: config.address,
+    description: `${isPre ? 'Pré-reserva' : 'Reserva confirmada'} em nome de ${booking.name}.`,
+  };
+
+  // iPhone (Agenda da Apple) e qualquer outro app de agenda abrem o arquivo .ics
+  const downloadIcs = () => {
+    const url = URL.createObjectURL(new Blob([buildIcs(calendarEvent)], { type: 'text/calendar;charset=utf-8' }));
     const link = document.createElement('a');
     link.href = url;
     link.download = `reserva-${appName.toLowerCase()}-${booking.date}.ics`;
@@ -87,9 +99,55 @@ export default function BoardingPass({ booking, config, headingId, Heading = 'h1
 
       <div className="mt-7 lg:mt-0">
       <div className="grid gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-1">
-        <button type="button" onClick={saveToCalendar} className="neu-key min-h-12 gap-2 px-4 text-[15px] font-semibold">
+        <button
+          type="button"
+          onClick={() => setCalendarOpen((open) => !open)}
+          aria-expanded={calendarOpen}
+          aria-controls={calendarPanelId}
+          className="neu-key min-h-12 gap-2 px-4 text-[15px] font-semibold"
+        >
           <CalendarPlus className="size-5" aria-hidden /> Salvar data
+          <ChevronDown
+            className={`size-4 transition-transform duration-200 ${calendarOpen ? 'rotate-180' : ''}`}
+            aria-hidden
+          />
         </button>
+        {calendarOpen && (
+          <div id={calendarPanelId} className="calendar-options neu-card p-4 sm:order-last sm:col-span-3 lg:order-none lg:col-span-1">
+            <p className="mb-3 text-[14px] text-ardosia-800">Em qual agenda?</p>
+            <ul className="grid gap-2.5">
+              <li>
+                <a
+                  href={googleCalendarUrl(calendarEvent)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="neu-key min-h-12 w-full gap-2 px-4 text-[15px] font-semibold"
+                >
+                  Google Agenda
+                </a>
+              </li>
+              <li>
+                <a
+                  href={outlookCalendarUrl(calendarEvent)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="neu-key min-h-12 w-full gap-2 px-4 text-[15px] font-semibold"
+                >
+                  Outlook
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={downloadIcs}
+                  className="neu-key min-h-12 w-full gap-2 px-4 text-[15px] font-semibold"
+                >
+                  <Download className="size-4" aria-hidden /> iPhone e outras agendas
+                </button>
+              </li>
+            </ul>
+          </div>
+        )}
         {mapsUrl && (
           <a href={mapsUrl} target="_blank" rel="noreferrer" className="neu-key min-h-12 gap-2 px-4 text-[15px] font-semibold">
             <MapPin className="size-5" aria-hidden /> Como chegar

@@ -1,7 +1,14 @@
 // Regras de capacidade da agenda. Rode com: npm test
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { STATUS, getReservationsTaken, getSlotAvailability } from './agenda.js';
+import {
+  STATUS,
+  buildIcs,
+  getReservationsTaken,
+  getSlotAvailability,
+  googleCalendarUrl,
+  outlookCalendarUrl,
+} from './agenda.js';
 
 const DAY = '2099-01-10';
 const TIME = '20:00';
@@ -42,4 +49,42 @@ test('com todas as vagas reservadas o horário esgota', () => {
 
 test('grupo grande segue podendo pedir pré-reserva com vaga livre', () => {
   assert.equal(availability([booking(4)], 8).state, 'livre');
+});
+
+// Salvar a reserva na agenda do cliente
+const evento = {
+  title: 'Reserva no Marcianos (2 pessoas)',
+  dateKey: '2099-01-10',
+  time: '20:30',
+  location: 'Rua das Estrelas, 42',
+  description: 'Reserva confirmada em nome de Ana.',
+};
+
+test('o link do Google Agenda leva data, horário de 2 horas, local e descrição', () => {
+  const url = new URL(googleCalendarUrl(evento));
+  assert.equal(url.origin + url.pathname, 'https://calendar.google.com/calendar/render');
+  assert.equal(url.searchParams.get('action'), 'TEMPLATE');
+  assert.equal(url.searchParams.get('text'), evento.title);
+  assert.equal(url.searchParams.get('dates'), '20990110T203000/20990110T223000');
+  assert.equal(url.searchParams.get('location'), evento.location);
+  assert.equal(url.searchParams.get('details'), evento.description);
+});
+
+test('o link do Outlook leva início e fim no horário local', () => {
+  const url = new URL(outlookCalendarUrl(evento));
+  assert.equal(url.searchParams.get('subject'), evento.title);
+  assert.equal(url.searchParams.get('startdt'), '2099-01-10T20:30:00');
+  assert.equal(url.searchParams.get('enddt'), '2099-01-10T22:30:00');
+  assert.equal(url.searchParams.get('location'), evento.location);
+});
+
+test('a reserva perto da meia-noite termina no dia seguinte', () => {
+  const url = new URL(googleCalendarUrl({ ...evento, time: '23:00' }));
+  assert.equal(url.searchParams.get('dates'), '20990110T230000/20990111T010000');
+});
+
+test('o arquivo .ics escapa vírgulas e ponto e vírgula do endereço', () => {
+  const ics = buildIcs({ ...evento, location: 'Rua A, 10; fundos' });
+  assert.match(ics, /DTSTART:20990110T203000\r\n/);
+  assert.ok(ics.includes('LOCATION:Rua A\\, 10\\; fundos\r\n'));
 });
