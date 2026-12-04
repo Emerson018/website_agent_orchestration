@@ -10,14 +10,17 @@ export default function MainLayout({ children }) {
             Aether
           </a>
           <nav aria-label="Navegação principal" className="flex items-center gap-7 text-sm">
-            <a href="#como-funciona" className="hidden text-bone-muted transition-colors hover:text-bone md:inline">
-              Como funciona
-            </a>
             <a href="#trabalhos" className="hidden text-bone-muted transition-colors hover:text-bone md:inline">
               Trabalhos
             </a>
+            <a href="#como-funciona" className="hidden text-bone-muted transition-colors hover:text-bone md:inline">
+              Como funciona
+            </a>
             <a href="#precos" className="hidden text-bone-muted transition-colors hover:text-bone md:inline">
               Preços
+            </a>
+            <a href="#duvidas" className="hidden text-bone-muted transition-colors hover:text-bone lg:inline">
+              Dúvidas
             </a>
             <a
               href="#formulario"

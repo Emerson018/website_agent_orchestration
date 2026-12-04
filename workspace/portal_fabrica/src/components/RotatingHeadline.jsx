@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 
-// O que a Aether entrega, uma palavra por vez, cada uma no seu tom da paleta
+// O que a Aether entrega, uma palavra por vez, cada uma no seu tom da paleta.
+// O possessivo troca junto ("seu site" / "sua agenda"), para a frase concordar com cada palavra.
 const WORDS = [
-  { word: 'site', tone: 'lime' },
-  { word: 'agenda', tone: 'lavender' },
-  { word: 'app', tone: 'mist' },
+  { possessivo: 'seu', word: 'site', tone: 'lime' },
+  { possessivo: 'sua', word: 'agenda', tone: 'lavender' },
 ];
 
 const INTERVAL_MS = 1800;
@@ -22,7 +22,7 @@ export default function RotatingHeadline({ id }) {
   }, []);
 
   // Mede cada palavra para o espaço dela abrir e fechar suavemente,
-  // sem deixar buraco depois de "app" nem empurrar o resto da linha de uma vez
+  // sem deixar buraco depois de "seu site" nem empurrar o resto da linha de uma vez
   useLayoutEffect(() => {
     const slot = slotRef.current;
     if (!slot) return undefined;
@@ -36,12 +36,12 @@ export default function RotatingHeadline({ id }) {
   return (
     <h1
       id={id}
-      aria-label="Conecte site, agenda e app ao crescimento do seu negócio."
+      aria-label="Conecte seu site e sua agenda ao crescimento do seu negócio."
       className="text-[clamp(2.4rem,4.6vw,4.25rem)] leading-[1] tracking-[-0.015em]"
     >
       <span aria-hidden className="block whitespace-nowrap">
         Conecte{' '}
-        {/* Todas as palavras empilhadas no mesmo lugar: a ativa aparece, a anterior sai para cima */}
+        {/* "seu site" e "sua agenda" empilhados no mesmo lugar: o ativo aparece, o anterior sai para cima */}
         <span
           ref={slotRef}
           className="swap swap-noun"
@@ -53,6 +53,7 @@ export default function RotatingHeadline({ id }) {
               className="swap-item"
               data-state={i === index ? 'active' : i === previous ? 'past' : 'next'}
             >
+              {item.possessivo}{' '}
               <em className={`swap-tone-${item.tone} pr-[0.08em] font-medium italic`}>{item.word}</em>
             </span>
           ))}

@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Check, Loader2, MessageCircle } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowRight, Check, Loader2, MessageCircle, Plus } from 'lucide-react';
 import { apiFetch, formatBrazilianPhone, isValidBrazilianPhone } from '../lib/api';
 import { WHATSAPP_URL } from '../lib/contact';
 import EcosDeLuzBackdrop from '../components/EcosDeLuzBackdrop';
@@ -113,31 +113,66 @@ function TrabalhoPreview({ trabalho }) {
 
 const PASSOS = [
   {
-    title: 'Você deixa o contato',
-    text: 'Seu nome, e-mail, WhatsApp ou o Instagram do seu negócio. Leva menos de um minuto.'
+    title: 'Você pede a proposta',
+    text: 'Seu nome, e-mail, WhatsApp e, se tiver, o Instagram do seu negócio. Leva menos de um minuto.'
   },
   {
     title: 'A gente estuda o seu negócio',
-    text: 'Analisamos o seu perfil, o que os clientes dizem nas avaliações e seu negócio.'
+    text: 'Analisamos o seu perfil, o que os clientes dizem nas avaliações e o que faz o seu negócio ser escolhido.'
   },
   {
-    title: 'Você recebe a proposta',
-    text: 'Um projeto pensado a partir do que já faz o seu negócio ser escolhido, com a sua cara e o seu jeito de atender.'
+    title: 'Você aprova a proposta',
+    text: 'Com o valor final e o prazo. No Pix, 50% para começar e 50% na entrega; no cartão, em até 10x sem juros.'
+  },
+  {
+    title: 'Seu projeto no ar',
+    text: 'O site em até 7 dias úteis e a agenda em até 10, contados do seu material, com 2 rodadas de ajuste.'
   }
 ];
 
-const DIFERENCIAIS = [
+// Site ou Agenda: o que cada um resolve (o texto só descreve o que o Master Prompt manda construir)
+const SOLUCOES = [
   {
-    title: 'Feito do zero, nunca de modelo',
-    text: 'Cada site nasce do seu negócio: as suas cores, as suas fotos, o seu jeito de falar com o cliente. Nada de tema pronto trocando só o logo.'
+    titulo: 'Site',
+    resumo: 'Para quem precisa ser encontrado.',
+    problema:
+      'Sem um lugar seu, quem procura o seu negócio depende do que estiver espalhado no Google e no Instagram, e nem sempre acha preço, horário ou caminho.',
+    solucao:
+      'Uma página criada do zero com a sua cara: o cardápio ou os serviços, as fotos, o horário e o mapa, e um botão que leva direto ao seu WhatsApp.',
+    ideal: 'Restaurantes, cafés, lojas e qualquer negócio que vive de ser encontrado.'
   },
   {
-    title: 'Com o que os seus clientes já dizem',
-    text: 'As avaliações reais do seu Google Maps viram prova de confiança para quem ainda não conhece você.'
+    titulo: 'Agenda',
+    resumo: 'Para quem trabalha com horário marcado.',
+    problema:
+      'Combinar horário por mensagem toma o seu dia, e quem escreve fora do expediente fica esperando resposta.',
+    solucao:
+      'O cliente escolhe o serviço, o dia e um horário livre pelo celular, a qualquer hora. Você confirma ou cancela cada um num painel só seu.',
+    ideal: 'Barbearias, salões, clínicas, estúdios e espaços de massagem.'
+  }
+];
+
+// Perguntas frequentes: só o que a ADR 0013 e o glossário definem (domínio, mensalidade, ajustes, cancelamento)
+const PERGUNTAS = [
+  {
+    pergunta: 'O domínio fica no nome de quem?',
+    resposta:
+      'No seu. O endereço do site (como seunegocio.com.br) é registrado no seu nome, e o custo dele já está na mensalidade.'
   },
   {
-    title: 'Pensado para o celular',
-    text: 'É no celular que as pessoas procuram onde comer, cortar o cabelo ou marcar um horário. O seu site funciona bem lá.'
+    pergunta: 'O que a mensalidade cobre?',
+    resposta:
+      'Tudo o que mantém o projeto no ar: hospedagem, domínio, manutenção e pequenos ajustes. Na Agenda, também o banco de dados e o painel. O primeiro mês já vem incluso, e a cobrança começa 30 dias depois da entrega, no Pix Automático ou no cartão.'
+  },
+  {
+    pergunta: 'E se eu quiser mudar alguma coisa?',
+    resposta:
+      'Durante a criação você tem 2 rodadas de ajuste. Depois da entrega, pequenos ajustes entram na mensalidade. Textos escritos do zero, fotos profissionais ou itens além do combinado são orçados à parte, antes de começar.'
+  },
+  {
+    pergunta: 'Posso cancelar quando quiser?',
+    resposta:
+      'Pode. Não tem fidelidade. Se cancelar, você recebe os arquivos do projeto (na Agenda, também a exportação dos seus dados), e o domínio continua no seu nome.'
   }
 ];
 
@@ -354,9 +389,6 @@ function QuoteSummary({ projectTypes }) {
 const joinPt = (items) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
 
-// Título dos diferenciais: palavras que entram depois que a versão genérica é riscada
-const CLAIM_WORDS = ['Um', 'projeto', 'que', 'só', 'podia', 'ser', 'do'];
-
 export default function LandingPage() {
   useScrollReveal();
 
@@ -520,9 +552,12 @@ export default function LandingPage() {
   };
 
 
+  // Economia real da Combinação Site + Agenda (tabela de preços), citada em Site ou Agenda
+  const economiaCombinacao = quoteProject({ tipos: ['site', 'agenda'] })?.economia ?? 0;
+
   return (
     <div id="topo">
-      {/* Primeira dobra: a escultura Ecos de Luz ao fundo, o título e o formulário */}
+      {/* 1. Primeira dobra: a escultura Ecos de Luz ao fundo; o que é, para quem e o próximo passo */}
       <section className="relative isolate overflow-hidden" aria-labelledby="titulo-aether">
         <div className="absolute inset-x-0 top-0 -z-10 h-[50svh] lg:h-[100svh] lg:min-h-[640px]">
           <EcosDeLuzBackdrop />
@@ -535,290 +570,37 @@ export default function LandingPage() {
           <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-[linear-gradient(180deg,#050507_10%,transparent)]" />
         </div>
 
-        <div className="pointer-events-none mx-auto grid min-h-[100svh] max-w-[1400px] items-end px-5 pb-16 pt-[46svh] sm:px-8 lg:items-center lg:pb-12 lg:pt-24 lg:px-12">
+        <div className="pointer-events-none mx-auto grid min-h-[100svh] max-w-[1400px] items-end px-5 pb-20 pt-[46svh] sm:px-8 lg:items-center lg:pb-12 lg:pt-24 lg:px-12">
           <div className="aether-rise w-full max-w-[34rem]">
             <RotatingHeadline id="titulo-aether" />
-            <p className="mt-5 max-w-[30rem] text-base leading-relaxed text-bone-muted [text-wrap:balance] sm:text-[17px]">
-              Estudamos seu negócio e criamos seu projeto do zero a partir dele.
+            <p className="mt-6 max-w-[31rem] text-base leading-relaxed text-bone-muted [text-wrap:pretty] sm:text-[17px]">
+              Sites e agendas online criados do zero a partir do seu negócio real, para restaurantes, cafés, barbearias,
+              clínicas e espaços de beleza.
             </p>
-
-            <div className="relative isolate mt-8">
-            <div id="formulario" className="pointer-events-auto scroll-mt-24 border border-line bg-void/85 p-6 sm:px-7 sm:py-6">
-              {submittedData ? (
-                <div role="status" className="aether-enter space-y-5">
-                  <span className="aether-pop grid size-10 place-items-center rounded-full border border-signal text-signal">
-                    <Check className="size-5" aria-hidden />
-                  </span>
-                  <div className="space-y-2">
-                    <h2 className="text-3xl leading-tight">Recebemos, {submittedData.name.split(' ')[0]}.</h2>
-                    <p className="text-sm leading-relaxed text-bone-muted">
-                      Vamos estudar {submittedData.company ? <strong className="text-bone">{submittedData.company}</strong> : 'o seu negócio'} e
-                      chamar você no WhatsApp <strong className="text-bone">{submittedData.phone}</strong> com a proposta
-                      {submittedData.projectTypes?.length > 0 && (
-                        <>
-                          {' '}de <strong className="text-bone">{joinPt(submittedData.projectTypes)}</strong>
-                        </>
-                      )}
-                      .
-                    </p>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={handleResetForm}
-                    className="text-sm text-bone-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-bone"
-                  >
-                    Voltar ao site
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <h2 className="whitespace-nowrap text-2xl leading-none sm:text-[1.75rem]">Peça a sua proposta</h2>
-                    <span className="text-xs text-bone-faint">Sem compromisso</span>
-                  </div>
-
-                  {/* Tipo de projeto: múltipla escolha, cada opção é um checkbox de verdade com cara de chip */}
-                  <fieldset>
-                    <legend className={labelClass}>
-                      O que você quer criar? <span className="text-bone-faint">(pode escolher os dois)</span>
-                    </legend>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {PROJECT_TYPE_OPTIONS.map((option) => {
-                        const checked = formData.projectTypes.includes(option.key);
-                        return (
-                          <label key={option.key} className="group press relative cursor-pointer">
-                            <input
-                              type="checkbox"
-                              name="project_types"
-                              value={option.key}
-                              checked={checked}
-                              onChange={handleProjectTypeToggle(option.key)}
-                              aria-describedby={`tipo-${option.key}-dica`}
-                              className="peer absolute inset-0 cursor-pointer opacity-0"
-                            />
-                            <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-bone-muted transition-colors peer-hover:border-bone-muted peer-hover:text-bone peer-checked:border-signal peer-checked:bg-signal/10 peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
-                              {/* Marcador: círculo vazio que se preenche com o ✓ ao marcar */}
-                              <span
-                                aria-hidden
-                                className={`grid size-3.5 place-items-center rounded-full border transition-colors duration-150 ${checked ? 'border-signal bg-signal' : 'border-line-strong'}`}
-                              >
-                                <Check
-                                  strokeWidth={3}
-                                  className={`size-2.5 text-void transition-[opacity,transform] duration-150 ${checked ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}
-                                />
-                              </span>
-                              {option.label}
-                            </span>
-                            {/* Dica: plaqueta de hairline sobre o chip, ligada ao marcador por um filamento */}
-                            <span
-                              id={`tipo-${option.key}-dica`}
-                              role="tooltip"
-                              className="tipo-dica pointer-events-none absolute bottom-full left-0 z-20 mb-3 block w-[15.5rem] border border-line-strong bg-void px-3.5 py-3 text-left text-xs leading-relaxed text-bone-muted group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none peer-focus-visible:visible peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100 peer-focus-visible:blur-none"
-                            >
-                              <span className="mb-1 block font-medium text-bone">{option.label}</span>
-                              {option.hint}
-                              <span aria-hidden className="absolute left-[1.3rem] top-full h-3 w-px bg-line-strong" />
-                            </span>
-                          </label>
-                        );
-                      })}
-                    </div>
-                    <QuoteSummary projectTypes={formData.projectTypes} />
-                  </fieldset>
-
-                  <div className="grid gap-4 sm:grid-cols-2">
-                    <div className={fieldWrapClass}>
-                      <label htmlFor="field-name" className={labelClass}>
-                        Seu nome
-                      </label>
-                      <input
-                        id="field-name"
-                        type="text"
-                        autoComplete="name"
-                        value={formData.name}
-                        onChange={handleChange('name')}
-                        className={fieldClass}
-                        required
-                      />
-                    </div>
-                    <div className={fieldWrapClass}>
-                      <label htmlFor="field-company" className={labelClass}>
-                        Nome do negócio <span className="text-bone-faint">(opcional)</span>
-                      </label>
-                      <input
-                        id="field-company"
-                        type="text"
-                        autoComplete="organization"
-                        value={formData.company}
-                        onChange={handleChange('company')}
-                        className={fieldClass}
-                      />
-                    </div>
-                    <div className={fieldWrapClass}>
-                      <label htmlFor="field-email" className={labelClass}>
-                        E-mail
-                      </label>
-                      <input
-                        id="field-email"
-                        type="email"
-                        autoComplete="email"
-                        value={formData.email}
-                        onChange={handleChange('email')}
-                        className={fieldClass}
-                        required
-                      />
-                    </div>
-                    <div className={fieldWrapClass}>
-                      <label htmlFor="field-phone" className={labelClass}>
-                        WhatsApp
-                      </label>
-                      <input
-                        id="field-phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        value={formData.phone}
-                        onChange={handlePhoneChange}
-                        placeholder="(51) 99999-9999"
-                        className={fieldClass}
-                        required
-                      />
-                    </div>
-                  </div>
-                  <div className={fieldWrapClass}>
-                    <label htmlFor="field-website" className={labelClass}>
-                      Site ou Instagram <span className="text-bone-faint">(opcional)</span>
-                    </label>
-                    <input
-                      id="field-website"
-                      type="text"
-                      inputMode="url"
-                      value={formData.website}
-                      onChange={handleChange('website')}
-                      placeholder="seunegocio.com.br ou @seunegocio"
-                      className={fieldClass}
-                    />
-                  </div>
-
-                  {errorMessage && (
-                    <p key={errorMessage} role="alert" className="aether-drop text-sm text-signal">
-                      {errorMessage}
-                      {sendFailed && (
-                        <>
-                          {' '}
-                          <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="font-medium text-bone underline underline-offset-4">
-                            Abrir o WhatsApp
-                          </a>
-                        </>
-                      )}
-                    </p>
-                  )}
-
-                  <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-signal px-6 py-3 text-sm font-semibold text-void press hover:bg-signal-hover disabled:cursor-wait disabled:opacity-70"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <Loader2 className="size-4 animate-spin" aria-hidden />
-                          Enviando...
-                        </>
-                      ) : (
-                        <>
-                          Solicitar serviço
-                          <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                        </>
-                      )}
-                    </button>
-                    <a
-                      href={WHATSAPP_URL}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm text-bone-muted transition-colors hover:text-bone"
-                    >
-                      <MessageCircle className="size-4" aria-hidden />
-                      Ou chame no WhatsApp
-                    </a>
-                  </div>
-                </form>
-              )}
+            <div className="pointer-events-auto mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <a
+                href="#formulario"
+                className="group inline-flex items-center gap-2 whitespace-nowrap rounded-full bg-signal px-6 py-3 text-sm font-semibold text-void press hover:bg-signal-hover"
+              >
+                Solicitar serviço
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap text-sm text-bone-muted transition-colors hover:text-bone"
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Ou chame no WhatsApp
+              </a>
             </div>
-            </div>
+            <p className="mt-5 text-xs text-bone-faint">Sem compromisso. O valor final vem na sua proposta.</p>
           </div>
         </div>
       </section>
 
-      {/* Como funciona: três pontos ligados por um fio */}
-      <section id="como-funciona" aria-labelledby="titulo-como" className="scroll-mt-8 border-t border-line">
-        <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-          <h2 id="titulo-como" className="r-up max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
-            Do seu negócio real até o site, em três passos.
-          </h2>
-          <ol className="relative mt-16 grid gap-12 md:grid-cols-3 md:gap-10">
-            <span aria-hidden style={stagger(1)} className="r-line absolute left-[5px] top-2 bottom-2 w-px bg-line-strong md:inset-x-0 md:top-[5px] md:bottom-auto md:h-px md:w-auto" />
-            {PASSOS.map((passo, i) => (
-              <li key={passo.title} style={stagger(i + 1)} className="r-up relative pl-8 md:pl-0 md:pt-10">
-                <span
-                  aria-hidden
-                  className={`absolute left-0 top-1.5 size-[11px] rounded-full md:top-0 ${
-                    i === 2 ? 'r-lit bg-signal shadow-[0_0_0_4px_rgb(198_244_50/0.18)]' : 'bg-bone'
-                  }`}
-                />
-                <h3 className="text-[1.65rem] leading-tight">{passo.title}</h3>
-                <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-bone-muted">{passo.text}</p>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      {/* Diferenciais */}
-      <section
-        aria-labelledby="titulo-diferenciais"
-        className="border-t border-line bg-void bg-[radial-gradient(ellipse_70%_90%_at_8%_0%,rgb(198_244_50/0.07),transparent_70%)]"
-      >
-        <div data-reveal className="mx-auto grid max-w-[1400px] gap-14 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-12">
-          {/* A promessa do modelo pronto é riscada e reescrita: "de qualquer negócio" vira "do seu negócio" */}
-          <h2
-            id="titulo-diferenciais"
-            aria-label="Um projeto que só podia ser do seu negócio."
-            className="r-up claim max-w-[14ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]"
-          >
-            <span aria-hidden className="claim-generic">
-              Um projeto que podia ser <span className="claim-strike">de qualquer negócio</span>.
-            </span>
-            <span aria-hidden className="claim-own">
-              {CLAIM_WORDS.map((w, i) => (
-                <React.Fragment key={w}>
-                  <span className="claim-word" style={{ '--w': i }}>
-                    {w}
-                  </span>{' '}
-                </React.Fragment>
-              ))}
-              <em className="claim-accent font-medium italic">
-                <span className="claim-word" style={{ '--w': CLAIM_WORDS.length }}>
-                  seu
-                </span>{' '}
-                <span className="claim-word" style={{ '--w': CLAIM_WORDS.length + 1 }}>
-                  negócio.
-                </span>
-              </em>
-            </span>
-          </h2>
-          <dl className="divide-y divide-line border-y border-line">
-            {DIFERENCIAIS.map((d, i) => (
-              <div key={d.title} style={stagger(i + 1)} className="r-up grid gap-2 py-7 sm:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] sm:gap-8">
-                <dt className="font-display text-2xl leading-tight">{d.title}</dt>
-                <dd className="text-[15px] leading-relaxed text-bone-muted">{d.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* Trabalhos */}
+      {/* 2. Trabalhos: a prova vem logo depois da promessa */}
       <section id="trabalhos" aria-labelledby="titulo-trabalhos" className="scroll-mt-8 border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2 id="titulo-trabalhos" className="r-up text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
@@ -842,7 +624,74 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Preços: três colunas abertas separadas por hairlines (sem cards) e as condições de pagamento */}
+      {/* 3. Site ou Agenda: duas colunas abertas, separadas por um filete, com o problema e o que muda */}
+      <section
+        id="site-ou-agenda"
+        aria-labelledby="titulo-solucoes"
+        className="scroll-mt-8 border-t border-line bg-void bg-[radial-gradient(ellipse_70%_90%_at_8%_0%,rgb(198_244_50/0.07),transparent_70%)]"
+      >
+        <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+          <h2 id="titulo-solucoes" className="r-up max-w-[20ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
+            Site ou Agenda:{' '}
+            <span className="block">o que cada um <em className="font-medium italic">resolve</em>.</span>
+          </h2>
+          <div className="mt-14 grid divide-y divide-line border-y border-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+            {SOLUCOES.map((s, i) => (
+              <article key={s.titulo} style={stagger(i + 1)} className="r-up py-10 lg:px-10 lg:first:pl-0 lg:last:pr-0">
+                <h3 className="font-display text-[2rem] leading-tight">{s.titulo}</h3>
+                <p className="mt-1 text-[15px] text-bone">{s.resumo}</p>
+                <dl className="mt-8 space-y-6">
+                  <div>
+                    <dt className="text-xs font-medium tracking-wide text-bone-faint">O problema</dt>
+                    <dd className="mt-1.5 max-w-[48ch] text-[15px] leading-relaxed text-bone-muted">{s.problema}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-medium tracking-wide text-bone-faint">O que muda</dt>
+                    <dd className="mt-1.5 max-w-[48ch] text-[15px] leading-relaxed text-bone">{s.solucao}</dd>
+                  </div>
+                  <div>
+                    <dt className="text-xs font-medium tracking-wide text-bone-faint">Ideal para</dt>
+                    <dd className="mt-1.5 max-w-[48ch] text-[15px] leading-relaxed text-bone-muted">{s.ideal}</dd>
+                  </div>
+                </dl>
+              </article>
+            ))}
+          </div>
+          <p style={stagger(3)} className="r-up mt-8 max-w-[60ch] text-[15px] leading-relaxed text-bone-muted">
+            Precisa dos dois? Site e Agenda saem juntos, com a mesma cara e ligados um ao outro
+            {economiaCombinacao > 0 && <>, e você economiza {formatBRL(economiaCombinacao)}</>}.{' '}
+            <a href="#precos" className="text-bone underline decoration-line-strong underline-offset-4 transition-colors hover:text-signal">
+              Ver preços
+            </a>
+          </p>
+        </div>
+      </section>
+
+      {/* 4. Como funciona: quatro pontos ligados por um fio; o último acende quando o fio chega */}
+      <section id="como-funciona" aria-labelledby="titulo-como" className="scroll-mt-8 border-t border-line">
+        <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+          <h2 id="titulo-como" className="r-up max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
+            Do seu negócio real ao projeto no ar, em quatro passos.
+          </h2>
+          <ol className="relative mt-16 grid gap-12 lg:grid-cols-4 lg:gap-10">
+            <span aria-hidden style={stagger(1)} className="r-line absolute left-[5px] top-2 bottom-2 w-px bg-line-strong lg:inset-x-0 lg:top-[5px] lg:bottom-auto lg:h-px lg:w-auto" />
+            {PASSOS.map((passo, i) => (
+              <li key={passo.title} style={stagger(i + 1)} className="r-up relative pl-8 lg:pl-0 lg:pt-10">
+                <span
+                  aria-hidden
+                  className={`absolute left-0 top-1.5 size-[11px] rounded-full lg:top-0 ${
+                    i === PASSOS.length - 1 ? 'r-lit bg-signal shadow-[0_0_0_4px_rgb(198_244_50/0.18)]' : 'bg-bone'
+                  }`}
+                />
+                <h3 className="text-[1.65rem] leading-tight">{passo.title}</h3>
+                <p className="mt-3 max-w-[34ch] text-[15px] leading-relaxed text-bone-muted">{passo.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* 5. Preços: três colunas abertas separadas por hairlines (sem cards) e as condições de pagamento */}
       <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-8 border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2 id="titulo-precos" className="r-up max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
@@ -872,8 +721,35 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Fechamento: a mão da escultura volta, parada, sobre o campo lima */}
+      {/* 6. Perguntas frequentes: lista aberta com filetes; cada pergunta abre a resposta no lugar */}
+      <section id="duvidas" aria-labelledby="titulo-duvidas" className="scroll-mt-8 border-t border-line">
+        <div
+          data-reveal
+          className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-12"
+        >
+          <h2 id="titulo-duvidas" className="r-up max-w-[12ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
+            Perguntas frequentes.
+          </h2>
+          <div className="border-t border-line">
+            {PERGUNTAS.map((item, i) => (
+              <details key={item.pergunta} style={stagger(i + 1)} className="faq r-up group border-b border-line">
+                <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-6 text-left [&::-webkit-details-marker]:hidden">
+                  <span className="font-display text-[1.45rem] leading-snug text-bone">{item.pergunta}</span>
+                  <Plus
+                    aria-hidden
+                    className="mt-1.5 size-5 shrink-0 text-bone-muted transition-transform duration-200 group-open:rotate-45 group-open:text-bone"
+                  />
+                </summary>
+                <p className="max-w-[60ch] pb-7 pr-11 text-[15px] leading-relaxed text-bone-muted">{item.resposta}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 7. Formulário: a mão da escultura volta, parada, sobre o campo lima, ao lado do pedido */}
       <section
+        id="pedido"
         data-reveal
         aria-labelledby="titulo-fechamento"
         className="relative isolate overflow-hidden border-t border-line bg-void bg-[radial-gradient(ellipse_60%_100%_at_85%_30%,rgb(198_244_50/0.09),transparent_72%)]"
@@ -883,30 +759,219 @@ export default function LandingPage() {
           alt=""
           aria-hidden
           loading="lazy"
-          className="r-fade pointer-events-none relative -z-10 block h-72 w-full object-cover object-[75%_8%] opacity-70 mix-blend-screen [mask-image:linear-gradient(180deg,black_50%,transparent)] sm:h-96 lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[52%] lg:[mask-image:linear-gradient(90deg,transparent,black_40%)]"
+          className="r-fade pointer-events-none relative -z-10 block h-64 w-full object-cover object-[75%_8%] opacity-70 mix-blend-screen [mask-image:linear-gradient(180deg,black_50%,transparent)] sm:h-80 lg:absolute lg:right-0 lg:top-0 lg:h-full lg:w-[48%] lg:[mask-image:linear-gradient(90deg,transparent,black_40%)]"
         />
-        {/* Texto e ações sempre sobre o campo escuro: no celular a arte fica acima, no desktop à direita */}
-        <div className="mx-auto flex max-w-[1400px] flex-col items-start gap-8 px-5 pb-28 pt-2 sm:px-8 sm:pb-36 lg:px-12 lg:py-36">
-          <h2 id="titulo-fechamento" style={stagger(1)} className="r-up max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
-            O seu negócio já tem o que é preciso. Vamos acender.
-          </h2>
-          <div style={stagger(2)} className="r-up flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-            <a
-              href="#formulario"
-              className="inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-void press hover:bg-signal-hover"
-            >
-              Solicitar serviço
-              <ArrowUpRight className="size-4" aria-hidden />
-            </a>
-            <a
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-sm text-bone-muted transition-colors hover:text-bone"
-            >
-              <MessageCircle className="size-4" aria-hidden />
-              Chamar no WhatsApp
-            </a>
+        {/* Texto e formulário sempre sobre o campo escuro: no celular a arte fica acima, no desktop à direita */}
+        <div className="mx-auto max-w-[1400px] px-5 pb-24 pt-2 sm:px-8 sm:pb-32 lg:px-12 lg:py-32">
+          <div className="w-full max-w-[36rem]">
+            <h2 id="titulo-fechamento" style={stagger(1)} className="r-up max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
+              O seu negócio já tem o que é preciso. Vamos acender.
+            </h2>
+
+            <div style={stagger(2)} className="r-up relative isolate mt-10">
+              <div id="formulario" className="scroll-mt-24 border border-line bg-void/85 p-6 sm:px-7 sm:py-6">
+                {submittedData ? (
+                  <div role="status" className="aether-enter space-y-5">
+                    <span className="aether-pop grid size-10 place-items-center rounded-full border border-signal text-signal">
+                      <Check className="size-5" aria-hidden />
+                    </span>
+                    <div className="space-y-2">
+                      <h3 className="text-3xl leading-tight">Recebemos, {submittedData.name.split(' ')[0]}.</h3>
+                      <p className="text-sm leading-relaxed text-bone-muted">
+                        Vamos estudar {submittedData.company ? <strong className="text-bone">{submittedData.company}</strong> : 'o seu negócio'} e
+                        chamar você no WhatsApp <strong className="text-bone">{submittedData.phone}</strong> com a proposta
+                        {submittedData.projectTypes?.length > 0 && (
+                          <>
+                            {' '}de <strong className="text-bone">{joinPt(submittedData.projectTypes)}</strong>
+                          </>
+                        )}
+                        .
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleResetForm}
+                      className="text-sm text-bone-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-bone"
+                    >
+                      Enviar outro pedido
+                    </button>
+                  </div>
+                ) : (
+                  <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                    <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                      <h3 className="whitespace-nowrap text-2xl leading-none sm:text-[1.75rem]">Peça a sua proposta</h3>
+                      <span className="text-xs text-bone-faint">Sem compromisso</span>
+                    </div>
+
+                    {/* Tipo de projeto: múltipla escolha, cada opção é um checkbox de verdade com cara de chip */}
+                    <fieldset>
+                      <legend className={labelClass}>
+                        O que você quer criar? <span className="text-bone-faint">(pode escolher os dois)</span>
+                      </legend>
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {PROJECT_TYPE_OPTIONS.map((option) => {
+                          const checked = formData.projectTypes.includes(option.key);
+                          return (
+                            <label key={option.key} className="group press relative cursor-pointer">
+                              <input
+                                type="checkbox"
+                                name="project_types"
+                                value={option.key}
+                                checked={checked}
+                                onChange={handleProjectTypeToggle(option.key)}
+                                aria-describedby={`tipo-${option.key}-dica`}
+                                className="peer absolute inset-0 cursor-pointer opacity-0"
+                              />
+                              <span className="inline-flex items-center gap-1.5 rounded-full border border-line-strong px-3.5 py-1.5 text-sm text-bone-muted transition-colors peer-hover:border-bone-muted peer-hover:text-bone peer-checked:border-signal peer-checked:bg-signal/10 peer-checked:text-bone peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-signal">
+                                {/* Marcador: círculo vazio que se preenche com o ✓ ao marcar */}
+                                <span
+                                  aria-hidden
+                                  className={`grid size-3.5 place-items-center rounded-full border transition-colors duration-150 ${checked ? 'border-signal bg-signal' : 'border-line-strong'}`}
+                                >
+                                  <Check
+                                    strokeWidth={3}
+                                    className={`size-2.5 text-void transition-[opacity,transform] duration-150 ${checked ? 'scale-100 opacity-100' : 'scale-50 opacity-0'}`}
+                                  />
+                                </span>
+                                {option.label}
+                              </span>
+                              {/* Dica: plaqueta de hairline sobre o chip, ligada ao marcador por um filamento */}
+                              <span
+                                id={`tipo-${option.key}-dica`}
+                                role="tooltip"
+                                className="tipo-dica pointer-events-none absolute bottom-full left-0 z-20 mb-3 block w-[15.5rem] border border-line-strong bg-void px-3.5 py-3 text-left text-xs leading-relaxed text-bone-muted group-hover:visible group-hover:translate-y-0 group-hover:opacity-100 group-hover:blur-none peer-focus-visible:visible peer-focus-visible:translate-y-0 peer-focus-visible:opacity-100 peer-focus-visible:blur-none"
+                              >
+                                <span className="mb-1 block font-medium text-bone">{option.label}</span>
+                                {option.hint}
+                                <span aria-hidden className="absolute left-[1.3rem] top-full h-3 w-px bg-line-strong" />
+                              </span>
+                            </label>
+                          );
+                        })}
+                      </div>
+                      <QuoteSummary projectTypes={formData.projectTypes} />
+                    </fieldset>
+
+                    <div className="grid gap-4 sm:grid-cols-2">
+                      <div className={fieldWrapClass}>
+                        <label htmlFor="field-name" className={labelClass}>
+                          Seu nome
+                        </label>
+                        <input
+                          id="field-name"
+                          type="text"
+                          autoComplete="name"
+                          value={formData.name}
+                          onChange={handleChange('name')}
+                          className={fieldClass}
+                          required
+                        />
+                      </div>
+                      <div className={fieldWrapClass}>
+                        <label htmlFor="field-company" className={labelClass}>
+                          Nome do negócio <span className="text-bone-faint">(opcional)</span>
+                        </label>
+                        <input
+                          id="field-company"
+                          type="text"
+                          autoComplete="organization"
+                          value={formData.company}
+                          onChange={handleChange('company')}
+                          className={fieldClass}
+                        />
+                      </div>
+                      <div className={fieldWrapClass}>
+                        <label htmlFor="field-email" className={labelClass}>
+                          E-mail
+                        </label>
+                        <input
+                          id="field-email"
+                          type="email"
+                          autoComplete="email"
+                          value={formData.email}
+                          onChange={handleChange('email')}
+                          className={fieldClass}
+                          required
+                        />
+                      </div>
+                      <div className={fieldWrapClass}>
+                        <label htmlFor="field-phone" className={labelClass}>
+                          WhatsApp
+                        </label>
+                        <input
+                          id="field-phone"
+                          type="tel"
+                          inputMode="tel"
+                          autoComplete="tel"
+                          value={formData.phone}
+                          onChange={handlePhoneChange}
+                          placeholder="(51) 99999-9999"
+                          className={fieldClass}
+                          required
+                        />
+                      </div>
+                    </div>
+                    <div className={fieldWrapClass}>
+                      <label htmlFor="field-website" className={labelClass}>
+                        Site ou Instagram <span className="text-bone-faint">(opcional)</span>
+                      </label>
+                      <input
+                        id="field-website"
+                        type="text"
+                        inputMode="url"
+                        value={formData.website}
+                        onChange={handleChange('website')}
+                        placeholder="seunegocio.com.br ou @seunegocio"
+                        className={fieldClass}
+                      />
+                    </div>
+
+                    {errorMessage && (
+                      <p key={errorMessage} role="alert" className="aether-drop text-sm text-signal">
+                        {errorMessage}
+                        {sendFailed && (
+                          <>
+                            {' '}
+                            <a href={WHATSAPP_URL} target="_blank" rel="noreferrer" className="font-medium text-bone underline underline-offset-4">
+                              Abrir o WhatsApp
+                            </a>
+                          </>
+                        )}
+                      </p>
+                    )}
+
+                    <div className="flex flex-col gap-4 pt-1 sm:flex-row sm:items-center sm:justify-between">
+                      <button
+                        type="submit"
+                        disabled={isSubmitting}
+                        className="group inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full bg-signal px-6 py-3 text-sm font-semibold text-void press hover:bg-signal-hover disabled:cursor-wait disabled:opacity-70"
+                      >
+                        {isSubmitting ? (
+                          <>
+                            <Loader2 className="size-4 animate-spin" aria-hidden />
+                            Enviando...
+                          </>
+                        ) : (
+                          <>
+                            Solicitar serviço
+                            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                          </>
+                        )}
+                      </button>
+                      <a
+                        href={WHATSAPP_URL}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap text-sm text-bone-muted transition-colors hover:text-bone"
+                      >
+                        <MessageCircle className="size-4" aria-hidden />
+                        Ou chame no WhatsApp
+                      </a>
+                    </div>
+                  </form>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </section>

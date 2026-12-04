@@ -121,11 +121,11 @@ A near-monochrome dark palette of void (primary) and bone (secondary), with one 
 ### Tertiary
 - **Signal Lime** (tertiary, aliased as signal): #C6F432, the action and light color. Primary button fills, the header CTA's hover border and text, the footer WhatsApp link hover, the focus-visible outline, the input caret and focused underline, text selection, error messages, the success check ring, and the single "awakened" point on the step rail. Hover lifts to **Lit Signal** (signal-hover, #d4f76a), a paler lime. It is also one of the two glow colors of the Ecos de Luz sculpture, alongside a deep violet (#1b004b) that appears only there.
 
-- **Lime field**: the same lime inside radial gradients (at 0.07 and 0.09 alpha, fading to transparent by 70-72%) behind Diferenciais and Fechamento. It is depth, not a color you read.
+- **Lime field**: the same lime inside radial gradients (at 0.07 and 0.09 alpha, fading to transparent by 70-72%) behind Site ou Agenda and the closing form section. It is depth, not a color you read.
 
 ### Headline accents
 - **Lavender** (lavender, #b9a7ff): the hero sculpture's violet lifted to a readable tint. Only for the rotating word "agenda" in the hero title.
-- **Lime Mist** (lime-mist, #e6fca6): the lime at its palest, almost pure light. Only for the rotating word "app" in the hero title; "site" uses Signal Lime.
+- **Lime Mist** (lime-mist, #e6fca6): the lime at its palest, almost pure light. Kept as a token; unused since the App mobile type is off. "site" uses Signal Lime.
 
 ### Neutral
 - **Void** (void): page, body and theme-color background; the text color on lime buttons; the base of every darkening gradient over the hero.
@@ -159,7 +159,7 @@ A near-monochrome dark palette of void (primary) and bone (secondary), with one 
 ### Named Rules
 **The Bone Italic Rule.** Emphasis inside a serif headline is Cormorant italic at the same weight. In section headlines it stays bone. Never a different weight jump.
 
-**The Rotating Word Rule.** The hero title reads "Conecte site / agenda / app ao crescimento do seu negócio." Only the noun changes: Cormorant italic in its own accent (site in Signal Lime, agenda in Lavender, app in Lime Mist), swapping every 1.8s. Never gradient text. Screen readers get one static sentence through aria-label.
+**The Rotating Word Rule.** The hero title reads "Conecte seu site / sua agenda ao crescimento do seu negócio." The possessive changes with the noun so the sentence always agrees; the possessive stays plain bone and the noun is Cormorant italic in its own accent (site in Signal Lime, agenda in Lavender), swapping every 1.8s. Never gradient text. Screen readers get one static sentence through aria-label: "Conecte seu site e sua agenda ao crescimento do seu negócio."
 
 **The Serif Speaks Rule.** h1-h3, definition terms, work names and the wordmark are Cormorant at 500 with balanced wrapping; all explanation, labels and actions are Plus Jakarta Sans.
 
@@ -167,16 +167,16 @@ A near-monochrome dark palette of void (primary) and bone (secondary), with one 
 
 A single 1400px centered container with gutters of 20px, 32px from sm (640px) and 48px from lg (1024px). Sections are full-bleed bands separated by a 1px top hairline, with vertical padding of 96px, 128px from sm.
 
-The first viewport is a full-height (100svh) band. On desktop the hero canvas fills it and the copy sits in a left column (max 34rem), vertically centered; a left-to-right void gradient (void at 0%, 0.9 alpha at 34%, clear by 70%) keeps the text side readable while leaving the sculpture on the right interactive. On phones the canvas occupies the top 50svh, centered, fading to void downward, and the copy starts at 46svh, anchored to the bottom. A top fade (112px) keeps the header clear of the art.
+The page runs in this order: first viewport (what it is, for whom, the next step), Trabalhos, Site ou Agenda, Como funciona, Preços, Perguntas frequentes, and the proposal form last. The first viewport is a full-height (100svh) band with no form in it: the headline, one line saying what Aether makes and for whom, the primary pill to the form with WhatsApp as the quiet secondary, and a faint "Sem compromisso" note. On desktop the hero canvas fills it and the copy sits in a left column (max 34rem), vertically centered; a left-to-right void gradient (void at 0%, 0.9 alpha at 34%, clear by 70%) keeps the text side readable while leaving the sculpture on the right interactive. On phones the canvas occupies the top 50svh, centered, fading to void downward, and the copy starts at 46svh, anchored to the bottom. A top fade (112px) keeps the header clear of the art.
 
-Content patterns in use: a three-column step rail from md (stacked with a vertical rail below); a 5fr/7fr split from lg with a hairline-divided definition list (2fr/3fr inside from sm); a three-column screenshot grid from md (32px column gap, 48px row gap). Breakpoints are Tailwind defaults: sm 640px, md 768px, lg 1024px.
+Content patterns in use: a two-column screenshot grid from md (32px column gap, 48px row gap); Site ou Agenda as two open columns split by a vertical hairline from lg, each a Cormorant title, a one-line summary in bone, and three label/text pairs (O problema, O que muda, Ideal para); a four-step rail from lg (stacked with a vertical rail below lg); the price columns; a 5fr/7fr split from lg for Perguntas frequentes, a hairline-divided list of native disclosure rows; and the proposal form slab in the closing section. Breakpoints are Tailwind defaults: sm 640px, md 768px, lg 1024px.
 
 ### Named Rules
-**The Clear Art Rule.** Art never sits behind text. In Fechamento the sculpture image is a band above the copy on phones (288px, 384px from sm, masked to fade downward) and an absolutely positioned 52% panel on the right on desktop, masked to fade leftward. The hero uses directional void gradients to the same end.
+**The Clear Art Rule.** Art never sits behind text. In the closing form section the sculpture image is a band above the copy on phones (256px, 320px from sm, masked to fade downward) and an absolutely positioned 48% panel on the right on desktop, masked to fade leftward, beside the headline and the form slab. The hero uses directional void gradients to the same end.
 
 ## Elevation & Depth
 
-Flat. There are no drop shadows. Depth comes from three things only: void gradients over the hero canvas, faint radial lime fields behind open sections, and the luminous sculpture itself (screen-blended at 0.7 opacity when shown as a still in Fechamento). The form slab separates from the art by a translucent void fill (0.85 alpha) and a hairline frame, not by elevation.
+Flat. There are no drop shadows. Depth comes from three things only: void gradients over the hero canvas, faint radial lime fields behind open sections, and the luminous sculpture itself (screen-blended at 0.7 opacity when shown as a still beside the proposal form). The form slab separates from the art by a translucent void fill (0.85 alpha) and a hairline frame, not by elevation.
 
 ### Shadow Vocabulary
 - **Signal halo** (`box-shadow: 0 0 0 4px rgb(198 244 50 / 0.18)`): the awakened (third) point on the step rail. A glow ring, not a lift.
@@ -194,7 +194,7 @@ Two shapes only. Frames are square (0px): the form slab, inputs, screenshot fram
 ### Buttons
 Confident and soft-edged, the only round things besides the light points.
 - **Shape:** full pill (9999px).
-- **Primary:** signal fill, void text, 14px semibold, 12px 24px padding, 8px gap to a 16px trailing arrow icon. Used for "Quero a minha proposta" in the form and in Fechamento.
+- **Primary:** signal fill, void text, 14px semibold, 12px 24px padding, 8px gap to a 16px trailing arrow icon. Used for "Solicitar serviço" in the first viewport (a link to the form) and as the form's submit.
 - **Hover / Focus:** fill shifts to signal-hover via a color transition; the in-form arrow nudges 2px right. Focus-visible draws the global 2px signal outline at 3px offset. Disabled while submitting: 0.7 opacity, wait cursor, spinning loader icon.
 - **Outline pill:** the header's "Pedir proposta": transparent, strong-hairline border, bone 14px medium text, 8px 16px padding; on hover the border and text turn signal.
 - **Quiet link:** the WhatsApp secondary action: muted-bone 14px text with a 16px chat icon, brightening to bone on hover. Always sits beside a primary, never alone as the main action.
@@ -215,10 +215,13 @@ The Preços section (after Trabalhos) shows Site, Agenda and Site + Agenda as th
 The live total under the Tipo de Projeto chips in the form slab, read from the price table (ADR 0013). Hidden until a type is ticked. A 1px strong-hairline rule on the left with 14px indent, three lines: "A partir de" plus the Implantação in 14px bone (the value semibold), then the 10x and Pix prices in muted bone; the Mensalidade and prazo in 13px muted bone; the Combinação saving in muted bone and "O valor final vem na sua proposta." in faint bone. No lime: it is information, not an action. It sits in a polite live region that is always rendered (never display:none) so screen readers hear each change, including the first; it does not animate.
 
 ### Navigation
-An absolutely positioned 80px header over the hero: the Cormorant wordmark on the left; on the right, three 14px muted-bone anchor links (Como funciona, Trabalhos, Preços; hidden below md) that brighten to bone on hover, then the outline pill CTA. The footer mirrors it below a hairline: wordmark at 1.875rem with a one-line muted description, and the WhatsApp number in bone turning signal on hover.
+An absolutely positioned 80px header over the hero: the Cormorant wordmark on the left; on the right, 14px muted-bone anchor links in page order (Trabalhos, Como funciona, Preços from md; Dúvidas from lg) that brighten to bone on hover, then the outline pill CTA. The footer mirrors it below a hairline: wordmark at 1.875rem with a one-line muted description, and the WhatsApp number in bone turning signal on hover.
 
 ### Step Rail
-Three steps on a 1px strong-hairline connector (horizontal from md, vertical on phones), each marked by an 11px round point: bone for the first two, signal with the halo for the last. It repeats the sculpture's grammar of points joined by filaments, with the final point awakened.
+Four steps on a 1px strong-hairline connector (horizontal from lg, vertical below), each marked by an 11px round point: bone for the first three, signal with the halo for the last ("Seu projeto no ar"). It repeats the sculpture's grammar of points joined by filaments, with the final point awakened.
+
+### Perguntas Frequentes
+Native `<details>` rows, each under a hairline: the question in Cormorant 1.45rem bone and a 20px plus icon in muted bone that turns 45 degrees (to an x) and brightens when open; the answer in 15px muted bone, max 60ch. No accordion library, no animation of the height; keyboard and screen readers get the native disclosure.
 
 ### Ecos de Luz Canvas
 The signature surface: an interactive GSAP point-graph canvas drawn on void, bone/blue-white filaments and points, with signal lime and deep violet (#1b004b) as its two glow colors, alternating on each click. Violet lives only inside the hero sculpture. The pointer attracts and lights the mesh gently: hovering lights only the points within about 8px of the cursor, easing in over roughly a second, and a press or touch-and-hold grows a slow wave (45px/s on desktop, 28px/s on phones) that stops at a 110px radius (70px on phones) instead of taking over the whole sculpture. Points that wake fade their color in over 1.4s (1.8s on phones) with no elastic pop. Anchored at 82% across on desktop and centered on phones. Under prefers-reduced-motion it is replaced by the still image at the same anchor.
@@ -226,7 +229,7 @@ The signature surface: an interactive GSAP point-graph canvas drawn on void, bon
 ### Motion
 - **Hero word swap:** every word sits in the same grid cell, so the title never changes height; a new word arrives every 1.8s. The leaving word rises 0.32em and blurs out in 320ms; the next one rises in from 0.32em below over 700ms (opacity and blur 600ms) after a 90ms overlap, all on cubic-bezier(0.23, 1, 0.32, 1). The word's slot width eases between word widths over 650ms with cubic-bezier(0.77, 0, 0.175, 1), so nothing jumps. "Conecte" and the word stay on one line; the rest of the sentence wraps below. Reduced motion keeps only a 400ms crossfade.
 - **First viewport:** the copy uses aether-rise (1.1s, cubic-bezier(0.16, 1, 0.3, 1), from 14px down, transparent and 6px blurred).
-- **Section reveals:** each section below the hero (Como funciona, Diferenciais, Trabalhos, Fechamento) is a reveal group, revealed once by an IntersectionObserver when it is 15% into the viewport, never replayed. Items cascade 70ms apart (`--i`). Headings, steps, list rows and work cards rise 16px from transparent over 700ms with the strong ease-out cubic-bezier(0.23, 1, 0.32, 1). The step-rail filament draws itself over 1000ms with cubic-bezier(0.77, 0, 0.175, 1) (scaleX on desktop, scaleY on phones), and the last point awakens from scale 0.6 when the filament reaches it (1000ms delay). Work screenshots open with a clip-path curtain from the bottom (900ms) while the image settles from scale 1.06 (1200ms). The Fechamento art fades in over 1200ms. Content is only hidden once JS marks the page `reveal-ready`, so nothing stays invisible without JS.
+- **Section reveals:** each section below the hero (Trabalhos, Site ou Agenda, Como funciona, Preços, Perguntas frequentes and the form section) is a reveal group, revealed once by an IntersectionObserver when it is 15% into the viewport, never replayed. Items cascade 70ms apart (`--i`). Headings, steps, list rows and work cards rise 16px from transparent over 700ms with the strong ease-out cubic-bezier(0.23, 1, 0.32, 1). The step-rail filament draws itself over 1000ms with cubic-bezier(0.77, 0, 0.175, 1) (scaleX from lg, scaleY below), and the last point awakens from scale 0.6 when the filament reaches it (1000ms delay). Work screenshots open with a clip-path curtain from the bottom (900ms) while the image settles from scale 1.06 (1200ms). The closing section's art fades in over 1200ms. Content is only hidden once JS marks the page `reveal-ready`, so nothing stays invisible without JS.
 - **Feedback:** pressable pills scale to 0.97 on press (160ms ease-out). The form's success message enters in 250ms (8px rise plus 2px blur), its check ring grows from scale 0.9 60ms later, and errors drop in 4px over 200ms.
 - **Reduced motion:** a global block collapses durations to 0.01ms; reveals and form messages keep only a short opacity fade (200-300ms) with no movement, clipping or scaling, and scrolling jumps instead of gliding.
 
