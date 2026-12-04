@@ -55,7 +55,7 @@ const TRABALHOS = [
  * Captura de um trabalho. Com vídeo, toca sem som e em loop só enquanto o card está na tela
  * e só baixa quando chega perto dela. Com "reduzir movimento" ligado, fica a imagem parada.
  */
-function TrabalhoPreview({ trabalho }) {
+function TrabalhoPreview({ trabalho, alt = `Página inicial do site ${trabalho.name}`, mediaClass = 'aspect-[16/10] w-full object-cover object-top' }) {
   const videoRef = useRef(null);
   const [reduceMotion, setReduceMotion] = useState(
     () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
@@ -85,11 +85,11 @@ function TrabalhoPreview({ trabalho }) {
     return () => observer.disconnect();
   }, [reduceMotion]);
 
-  const alt = `Página inicial do site ${trabalho.name}`;
-  const mediaClass = 'aspect-[16/10] w-full object-cover object-top';
 
   if (!trabalho.video || reduceMotion) {
-    return <img src={trabalho.image} alt={alt} width="800" height="500" loading="lazy" className={mediaClass} />;
+    return (
+      <img src={trabalho.image} alt={alt} width={trabalho.width ?? 800} height={trabalho.height ?? 500} loading="lazy" className={mediaClass} />
+    );
   }
 
   return (
@@ -100,8 +100,8 @@ function TrabalhoPreview({ trabalho }) {
       loop
       playsInline
       preload="none"
-      width="800"
-      height="500"
+      width={trabalho.width ?? 800}
+      height={trabalho.height ?? 500}
       aria-label={alt}
       className={mediaClass}
     >
@@ -148,7 +148,20 @@ const SOLUCOES = [
       'Combinar horário por mensagem toma o seu dia, e quem escreve fora do expediente fica esperando resposta.',
     solucao:
       'O cliente escolhe o serviço, o dia e um horário livre pelo celular, a qualquer hora. Você confirma ou cancela cada um num painel só seu.',
-    ideal: 'Barbearias, salões, clínicas, estúdios e espaços de massagem.'
+    ideal: 'Barbearias, salões, clínicas, estúdios e espaços de massagem.',
+    // Uma reserva gravada de verdade no Marcianos, em tela de celular: 2 pessoas, um horário e a confirmação
+    demo: {
+      name: 'Marcianos',
+      image: '/assets/agenda/marcianos-reserva.jpg',
+      width: 540,
+      height: 1168,
+      video: {
+        webm: '/assets/agenda/marcianos-reserva.webm',
+        mp4: '/assets/agenda/marcianos-reserva.mp4'
+      },
+      alt: 'Uma reserva para 2 pessoas sendo feita pelo celular na agenda online do Marcianos, até a confirmação',
+      legenda: 'Uma reserva de verdade na agenda do Marcianos, feita pelo celular.'
+    }
   }
 ];
 
@@ -637,7 +650,14 @@ export default function LandingPage() {
           </h2>
           <div className="mt-14 grid divide-y divide-line border-y border-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
             {SOLUCOES.map((s, i) => (
-              <article key={s.titulo} style={stagger(i + 1)} className="r-up py-10 lg:px-10 lg:first:pl-0 lg:last:pr-0">
+              <article
+                key={s.titulo}
+                style={stagger(i + 1)}
+                className={`r-up py-10 lg:px-10 lg:first:pl-0 lg:last:pr-0 ${
+                  s.demo ? 'sm:grid sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-8 xl:grid-cols-[minmax(0,1fr)_13rem]' : ''
+                }`}
+              >
+                <div>
                 <h3 className="font-display text-[2rem] leading-tight">{s.titulo}</h3>
                 <p className="mt-1 text-[15px] text-bone">{s.resumo}</p>
                 <dl className="mt-8 space-y-6">
@@ -654,6 +674,16 @@ export default function LandingPage() {
                     <dd className="mt-1.5 max-w-[48ch] text-[15px] leading-relaxed text-bone-muted">{s.ideal}</dd>
                   </div>
                 </dl>
+                </div>
+                {/* Ao lado do texto no computador, abaixo dele no celular: a agenda funcionando, do toque à confirmação */}
+                {s.demo && (
+                  <figure className="mt-10 max-w-[15rem] sm:mt-1">
+                    <div className="overflow-hidden border border-line bg-void-raised">
+                      <TrabalhoPreview trabalho={s.demo} alt={s.demo.alt} mediaClass="aspect-[540/1168] w-full object-cover object-top" />
+                    </div>
+                    <figcaption className="mt-3 text-xs leading-relaxed text-bone-faint">{s.demo.legenda}</figcaption>
+                  </figure>
+                )}
               </article>
             ))}
           </div>
