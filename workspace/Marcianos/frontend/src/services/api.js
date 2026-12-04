@@ -64,8 +64,8 @@ const DEFAULT_CONFIG = {
   acessos_pagina_agenda: 0,
   app_name: 'Marcianos',
   description: 'O maior rodízio de mini burgers do universo, com boliche e diversão garantida para toda a família!',
-  address: 'Av. Padre Cacique, 580 - Menino Deus - Porto Alegre/RS',
-  phone: '(51) 99523-9876',
+  address: 'Rua Exemplo, 123 - Centro - Cidade/UF',
+  phone: '(00) 90000-0000',
   phone2: '',
 };
 

@@ -856,7 +856,7 @@
         "operation": "Send Text",
         "session": "={{ $('Dados').item.json.session }}",
         "chatId": "={{ $('Dados').item.json.chatId }}",
-        "text": "=📍 *Localização do Estabelecimento:*\nAv. Padre Cacique, 580 - Menino Deus - Porto Alegre/RS\n\nTe esperamos lá! 🍕🚲",
+        "text": "=📍 *Localização do Estabelecimento:*\nRua Exemplo, 123 - Centro - Cidade/UF\n\nTe esperamos lá! 🍕🚲",
         "requestOptions": {}
       },
       "type": "n8n-nodes-waha.WAHA",
