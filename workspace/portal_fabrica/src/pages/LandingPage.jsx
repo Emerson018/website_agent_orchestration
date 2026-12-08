@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Columns3, Loader2, MessageCircle, Plus, Table } from 'lucide-react';
+import { ArrowRight, CalendarSync, Check, Columns3, CreditCard, Loader2, LockOpen, MessageCircle, Plus, QrCode, Table } from 'lucide-react';
 import { apiFetch, formatBrazilianPhone, isValidBrazilianPhone } from '../lib/api';
 import { WHATSAPP_URL } from '../lib/contact';
 import EcosDeLuzBackdrop from '../components/EcosDeLuzBackdrop';
@@ -429,10 +429,10 @@ function PriceColumn({ column, index, onChoose }) {
 
 // Como você paga (ADR 0013): as condições valem para qualquer escolha.
 const PAGAMENTO = [
-  { titulo: 'Pix', texto: `50% para começar e 50% na entrega, com ${Math.round(DESCONTO_PIX * 100)}% de desconto.` },
-  { titulo: 'Cartão', texto: `Em até ${PARCELAS}x sem juros.` },
-  { titulo: 'Mensalidade', texto: 'Começa 30 dias depois da entrega, no Pix Automático ou no cartão.' },
-  { titulo: 'Sem fidelidade', texto: 'O domínio fica no seu nome e, se você cancelar, recebe os arquivos do projeto.' }
+  { titulo: 'Pix', Icone: QrCode, texto: `50% para começar e 50% na entrega, com ${Math.round(DESCONTO_PIX * 100)}% de desconto.` },
+  { titulo: 'Cartão', Icone: CreditCard, texto: `Em até ${PARCELAS}x sem juros.` },
+  { titulo: 'Mensalidade', Icone: CalendarSync, texto: 'Começa 30 dias depois da entrega, no Pix Automático ou no cartão.' },
+  { titulo: 'Sem fidelidade', Icone: LockOpen, texto: 'O domínio fica no seu nome e, se você cancelar, recebe os arquivos do projeto.' }
 ];
 
 // Total do pedido, calculado na hora enquanto o cliente marca os tipos.
@@ -857,17 +857,22 @@ export default function LandingPage() {
             final vem na sua proposta.
           </p>
 
-          <h3 style={stagger(5)} className="r-up mx-auto mt-20 max-w-[1180px] font-display text-[1.65rem] leading-tight">
-            Como você paga
-          </h3>
-          <dl className="mx-auto mt-6 grid max-w-[1180px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {PAGAMENTO.map((p, i) => (
-              <div key={p.titulo} style={stagger(i + 6)} className="r-up glass-card px-5 py-5">
-                <dt className="font-display text-xl leading-tight">{p.titulo}</dt>
-                <dd className="mt-1 text-[15px] leading-relaxed text-bone-muted">{p.texto}</dd>
-              </div>
-            ))}
-          </dl>
+          {/* Como você paga: grupo de revelação próprio, para animar quando os cards entram na tela (não junto com os preços).
+              Os quatro sobem em sequência e uma luz passa por eles, da esquerda para a direita, acendendo cada um. */}
+          <div data-reveal className="mx-auto mt-20 max-w-[1180px]">
+            <h3 className="r-up font-display text-[1.65rem] leading-tight">Como você paga</h3>
+            <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {PAGAMENTO.map((p, i) => (
+                <div key={p.titulo} style={{ '--n': i + 1 }} className="pay-card glass-card px-5 py-5">
+                  <span aria-hidden className="pay-icon mb-4 grid size-9 place-items-center rounded-full bg-white/[0.1] text-bone">
+                    <p.Icone className="size-[18px]" strokeWidth={1.75} />
+                  </span>
+                  <dt className="font-display text-xl leading-tight">{p.titulo}</dt>
+                  <dd className="mt-1 text-[15px] leading-relaxed text-bone-muted">{p.texto}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 

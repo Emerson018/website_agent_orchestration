@@ -173,6 +173,85 @@
   opacity: 0;
 }
 
+/* Como você paga: os quatro cards sobem em sequência (120ms entre eles). Depois uma luz atravessa
+   cada card pelo topo, um após o outro, como se a mesma luz corresse pela fileira: começar, parcelar,
+   manter, sair quando quiser. Quando a luz passa, o ícone acende e o título vai de apagado a osso.
+   Uma vez por visita. Tempos: card n entra em n×120ms; a luz passa nele em 350ms + n×260ms. */
+.pay-card {
+  --luz: calc(350ms + var(--n, 0) * 260ms);
+  overflow: hidden;
+  transition-property: opacity, transform;
+  transition-duration: 600ms, 800ms;
+  transition-timing-function: var(--ease-out-strong);
+  transition-delay: calc(var(--n, 0) * 120ms);
+}
+.reveal-ready [data-reveal]:not([data-revealed]) .pay-card {
+  opacity: 0;
+  transform: translateY(24px) scale(0.97);
+}
+
+/* A luz: um brilho largo no topo que corre da esquerda para a direita */
+.pay-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 40% 75% at 50% 0%, rgb(255 255 255 / 0.42), transparent 70%);
+  opacity: 0;
+  transform: translateX(-75%);
+}
+.reveal-ready [data-revealed] .pay-card::after {
+  animation: pay-luz 700ms var(--ease-in-out-strong) var(--luz) both;
+}
+@keyframes pay-luz {
+  0% {
+    opacity: 0;
+    transform: translateX(-75%);
+  }
+  30%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(75%);
+  }
+}
+
+/* O ícone acende quando a luz chega: sai de apagado e pequeno para o tamanho certo */
+.pay-icon {
+  transition-property: opacity, transform;
+  transition-duration: 500ms;
+  transition-timing-function: var(--ease-out-strong);
+  transition-delay: calc(var(--luz) + 200ms);
+}
+.reveal-ready [data-reveal]:not([data-revealed]) .pay-icon {
+  opacity: 0.3;
+  transform: scale(0.85);
+}
+.pay-card dt {
+  transition: color 500ms ease calc(var(--luz) + 200ms);
+}
+.reveal-ready [data-reveal]:not([data-revealed]) .pay-card dt {
+  color: var(--color-bone-faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Só esmaecem, sem subir, crescer ou correr luz */
+  .reveal-ready [data-reveal]:not([data-revealed]) :is(.pay-card, .pay-icon) {
+    transform: none;
+  }
+  .pay-card,
+  .pay-icon,
+  .pay-card dt {
+    transition: opacity 300ms ease, color 300ms ease !important;
+  }
+  .reveal-ready [data-revealed] .pay-card::after {
+    animation: none;
+  }
+}
+
 /* Título do hero: palavras que trocam no mesmo lugar ("Seu site / Sua agenda / Seu app").
    Todas as opções ficam empilhadas na mesma célula, então a linha nunca muda de altura.
    A que sai sobe e desfoca rápido; a que entra sobe de baixo, um pouco depois, mais devagar. */
