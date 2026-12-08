@@ -1,11 +1,35 @@
+import { useEffect, useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { WHATSAPP_URL, WHATSAPP_LABEL } from '../lib/contact';
 
+// O cabeçalho acompanha a rolagem: transparente sobre o hero e, depois que a página desce,
+// vira uma faixa de vidro escuro (o mesmo material dos cards) e encolhe de 80px para 64px.
+function useScrolled(limit = 24) {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > limit);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, [limit]);
+  return scrolled;
+}
+
 export default function MainLayout({ children }) {
+  const scrolled = useScrolled();
   return (
     <div className="flex min-h-screen flex-col bg-void text-bone">
-      <header className="absolute inset-x-0 top-0 z-30">
-        <div className="mx-auto flex h-20 max-w-[1400px] items-center justify-between px-5 sm:px-8 lg:px-12">
+      <header
+        className={`fixed inset-x-0 top-0 z-40 border-b transition-[background-color,border-color,backdrop-filter] duration-300 ease-out ${
+          scrolled
+            ? 'border-white/[0.07] bg-void/70 backdrop-blur-xl backdrop-saturate-150'
+            : 'border-transparent bg-transparent'
+        }`}
+      >
+        <div
+          className={`mx-auto flex max-w-[1400px] transition-[height] duration-300 ease-out ${scrolled ? 'h-16' : 'h-20'}`}
+        >
+          <div className="flex w-full items-center justify-between px-5 sm:px-8 lg:px-12">
           <a href="#topo" className="font-display text-[1.75rem] leading-none tracking-[0.02em] text-bone">
             Aether
           </a>
@@ -29,6 +53,7 @@ export default function MainLayout({ children }) {
               Solicitar serviço
             </a>
           </nav>
+          </div>
         </div>
       </header>
 

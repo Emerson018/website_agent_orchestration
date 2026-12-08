@@ -614,7 +614,7 @@ export default function LandingPage() {
       </section>
 
       {/* 2. Trabalhos: a prova vem logo depois da promessa */}
-      <section id="trabalhos" aria-labelledby="titulo-trabalhos" className="scroll-mt-8 border-t border-line">
+      <section id="trabalhos" aria-labelledby="titulo-trabalhos" className="scroll-mt-16 border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2 id="titulo-trabalhos" className="r-up text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
             Alguns sites que já fizemos.
@@ -641,7 +641,7 @@ export default function LandingPage() {
       <section
         id="site-ou-agenda"
         aria-labelledby="titulo-solucoes"
-        className="scroll-mt-8 border-t border-line bg-void bg-[radial-gradient(ellipse_70%_90%_at_8%_0%,rgb(198_244_50/0.07),transparent_70%)]"
+        className="scroll-mt-16 border-t border-line bg-void bg-[radial-gradient(ellipse_70%_90%_at_8%_0%,rgb(198_244_50/0.07),transparent_70%)]"
       >
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2 id="titulo-solucoes" className="r-up max-w-[20ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
@@ -698,7 +698,7 @@ export default function LandingPage() {
       </section>
 
       {/* 4. Como funciona: quatro pontos ligados por um fio; o último acende quando o fio chega */}
-      <section id="como-funciona" aria-labelledby="titulo-como" className="scroll-mt-8 border-t border-line">
+      <section id="como-funciona" aria-labelledby="titulo-como" className="scroll-mt-16 border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2 id="titulo-como" className="r-up max-w-[18ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
             Do seu negócio real ao projeto no ar, em quatro passos.
@@ -722,7 +722,7 @@ export default function LandingPage() {
       </section>
 
       {/* 5. Preços: a palavra gigante fica atrás; os cards de vidro sobem sobre a parte de baixo dela */}
-      <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-8 overflow-hidden border-t border-line">
+      <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-16 overflow-hidden border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
           <h2
             id="titulo-precos"
@@ -757,7 +757,7 @@ export default function LandingPage() {
       </section>
 
       {/* 6. Perguntas frequentes: lista aberta com filetes; cada pergunta abre a resposta no lugar */}
-      <section id="duvidas" aria-labelledby="titulo-duvidas" className="scroll-mt-8 border-t border-line">
+      <section id="duvidas" aria-labelledby="titulo-duvidas" className="scroll-mt-16 border-t border-line">
         <div
           data-reveal
           className="mx-auto grid max-w-[1400px] gap-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:px-12"
