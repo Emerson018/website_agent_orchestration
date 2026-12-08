@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, Check, Loader2, MessageCircle, Plus } from 'lucide-react';
+import { ArrowRight, Check, Columns3, Loader2, MessageCircle, Plus, Table } from 'lucide-react';
 import { apiFetch, formatBrazilianPhone, isValidBrazilianPhone } from '../lib/api';
 import { WHATSAPP_URL } from '../lib/contact';
 import EcosDeLuzBackdrop from '../components/EcosDeLuzBackdrop';
 import RotatingHeadline from '../components/RotatingHeadline';
+import PriceGrid from '../components/PriceGrid';
 // A mesma tabela de preços que o backend usa para gravar o Orçamento (ADR 0013)
 import { DESCONTO_PIX, PARCELAS, quoteProject } from '../../backend/pricing.js';
 
@@ -471,6 +472,8 @@ const joinPt = (items) =>
 export default function LandingPage() {
   const trabalhosRowRef = useRef(null);
   const precosRowRef = useRef(null);
+  // Preços em cards (um por tipo) ou em grade (todos lado a lado, linha por linha)
+  const [modoPrecos, setModoPrecos] = useState('cards');
   useScrollReveal();
 
   // Form State
@@ -799,6 +802,28 @@ export default function LandingPage() {
       {/* 5. Preços: a palavra gigante fica atrás; os cards de vidro sobem sobre a parte de baixo dela */}
       <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-16 overflow-hidden border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
+          {/* Cards ou Grade: a grade mostra os três tipos numa tabela só, para comparar o que cada um tem */}
+          <div className="mb-10 flex justify-center sm:mb-14">
+            <div role="group" aria-label="Como ver os preços" className="glass-card inline-flex gap-1 rounded-full p-1">
+              {[
+                { id: 'cards', rotulo: 'Cards', Icone: Columns3 },
+                { id: 'grade', rotulo: 'Grade', Icone: Table }
+              ].map(({ id, rotulo, Icone }) => (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setModoPrecos(id)}
+                  aria-pressed={modoPrecos === id}
+                  className={`press inline-flex min-h-10 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
+                    modoPrecos === id ? 'bg-bone text-void' : 'text-bone-muted hover:text-bone'
+                  }`}
+                >
+                  <Icone className="size-4" aria-hidden />
+                  {rotulo}
+                </button>
+              ))}
+            </div>
+          </div>
           <h2
             id="titulo-precos"
             aria-label="Valores: quanto custa o seu projeto"
@@ -807,6 +832,12 @@ export default function LandingPage() {
             {/* "Valores" e não "Preços": a palavra não tem descendentes, então o card cobre só a base das letras sem esconder o ç */}
             Valores
           </h2>
+          {modoPrecos === 'grade' ? (
+            <div className="relative mx-auto -mt-1 max-w-[1180px] sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)]">
+              <PriceGrid onChoose={handleChoosePrice} />
+            </div>
+          ) : (
+          <>
           {/* No celular e no tablet os cards deslizam para o lado; do lg em diante, três colunas alinhadas */}
           <ul
             ref={precosRowRef}
@@ -819,6 +850,8 @@ export default function LandingPage() {
             ))}
           </ul>
           <SwipeDots rowRef={precosRowRef} labels={PRICE_COLUMNS.map((c) => c.titulo)} className="-mt-4 lg:hidden" />
+          </>
+          )}
           <p style={stagger(5)} className="r-up mx-auto mt-10 max-w-[60ch] text-center text-[15px] leading-relaxed text-bone-muted">
             Você paga uma vez para criar e uma mensalidade que mantém tudo no ar: hospedagem, domínio e ajustes pequenos. O valor
             final vem na sua proposta.
