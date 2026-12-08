@@ -395,3 +395,17 @@
   color: var(--color-signal);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 0 0 1px rgb(198 244 50 / 0.5);
 }
+
+/* Fileiras que deslizam para o lado no celular (sites e preços): rolagem nativa com encaixe,
+   sem barra visível; os pontos abaixo mostram a posição. */
+.swipe-row {
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.swipe-row::-webkit-scrollbar {
+  display: none;
+}
+.swipe-row:focus-visible {
+  outline-offset: -2px;
+}

@@ -297,13 +297,79 @@ const PRICE_COLUMNS = [
   }
 ];
 
+// Pontos abaixo de uma fileira que desliza para o lado no celular: mostram em qual card você está
+// e levam até ele com um toque. Somem quando a fileira vira grade (className decide o ponto de corte).
+function SwipeDots({ rowRef, labels, className = '' }) {
+  const [active, setActive] = useState(0);
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return undefined;
+    let frame = 0;
+    const update = () => {
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const items = [...row.children];
+        const left = row.getBoundingClientRect().left + parseFloat(getComputedStyle(row).scrollPaddingLeft || 0);
+        let best = 0;
+        let bestDistance = Infinity;
+        items.forEach((item, i) => {
+          const distance = Math.abs(item.getBoundingClientRect().left - left);
+          if (distance < bestDistance) {
+            bestDistance = distance;
+            best = i;
+          }
+        });
+        setActive(best);
+      });
+    };
+    row.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      row.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [rowRef]);
+
+  const goTo = (i) => {
+    const row = rowRef.current;
+    const item = row?.children[i];
+    if (!row || !item) return;
+    const padding = parseFloat(getComputedStyle(row).scrollPaddingLeft || 0);
+    const left = row.scrollLeft + item.getBoundingClientRect().left - row.getBoundingClientRect().left - padding;
+    row.scrollTo({ left, behavior: scrollBehavior() });
+  };
+
+  return (
+    <div className={`mt-6 flex justify-center gap-1 ${className}`}>
+      {labels.map((label, i) => (
+        <button
+          key={label}
+          type="button"
+          onClick={() => goTo(i)}
+          aria-label={`Ver ${label}`}
+          aria-current={i === active ? 'true' : undefined}
+          className="grid size-9 place-items-center"
+        >
+          <span
+            aria-hidden
+            className={`block h-1.5 rounded-full transition-[width,background-color] duration-300 ease-out ${
+              i === active ? 'w-5 bg-bone' : 'w-1.5 bg-bone/30'
+            }`}
+          />
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // Um card de preço (vidro): nome, valor em destaque, filete, o que inclui e a ação que já marca os tipos no formulário.
 function PriceColumn({ column, index, onChoose }) {
   const q = quoteProject({ tipos: column.tipos });
   const combinacao = column.tipos.length > 1;
   const aPartirDe = q.mensalidade_a_partir_de ? 'a partir de ' : '';
   return (
-    <li style={stagger(index + 2)} className="r-up glass-card flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+    <li style={stagger(index + 2)} className="r-up glass-card flex flex-col max-lg:w-[86%] max-lg:max-w-[24rem] max-lg:shrink-0 max-lg:snap-start lg:row-span-3 lg:grid lg:grid-rows-subgrid">
       <div className="px-6 pt-6 pb-7 sm:px-7">
         <p className="flex items-center justify-between gap-3 text-[15px] font-semibold text-bone">
           {column.titulo}
@@ -403,6 +469,8 @@ const joinPt = (items) =>
   items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')} e ${items[items.length - 1]}`;
 
 export default function LandingPage() {
+  const trabalhosRowRef = useRef(null);
+  const precosRowRef = useRef(null);
   useScrollReveal();
 
   // Form State
@@ -619,9 +687,15 @@ export default function LandingPage() {
           <h2 id="titulo-trabalhos" className="r-up text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
             Alguns sites que já fizemos.
           </h2>
-          <ul className="mt-14 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {/* No celular os sites deslizam para o lado (o próximo aparece na borda); do md em diante, grade de duas colunas */}
+          <ul
+            ref={trabalhosRowRef}
+            tabIndex={0}
+            aria-label="Sites que já fizemos: deslize para o lado para ver mais"
+            className="swipe-row mt-14 max-md:-mx-5 max-md:flex max-md:snap-x max-md:snap-mandatory max-md:overflow-x-auto max-md:gap-4 max-md:px-5 max-md:scroll-px-5 sm:max-md:-mx-8 sm:max-md:px-8 sm:max-md:scroll-px-8 md:grid md:grid-cols-2 md:gap-x-8 md:gap-y-12"
+          >
             {TRABALHOS.map((t, i) => (
-              <li key={t.name} style={stagger(i + 1)} className="r-up">
+              <li key={t.name} style={stagger(i + 1)} className="r-up max-md:w-[84%] max-md:shrink-0 max-md:snap-start sm:max-md:w-[70%]">
                 <figure>
                   <div className="r-image overflow-hidden border border-line bg-void-raised">
                     <TrabalhoPreview trabalho={t} />
@@ -634,6 +708,7 @@ export default function LandingPage() {
               </li>
             ))}
           </ul>
+          <SwipeDots rowRef={trabalhosRowRef} labels={TRABALHOS.map((t) => t.name)} className="md:hidden" />
         </div>
       </section>
 
@@ -732,11 +807,18 @@ export default function LandingPage() {
             {/* "Valores" e não "Preços": a palavra não tem descendentes, então o card cobre só a base das letras sem esconder o ç */}
             Valores
           </h2>
-          <ul className="relative mx-auto -mt-1 sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)] grid max-w-[1180px] gap-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0">
+          {/* No celular e no tablet os cards deslizam para o lado; do lg em diante, três colunas alinhadas */}
+          <ul
+            ref={precosRowRef}
+            tabIndex={0}
+            aria-label="Preços: deslize para o lado para comparar"
+            className="swipe-row relative mx-auto -mt-1 max-w-[1180px] sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)] max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:items-stretch max-lg:gap-4 max-lg:px-5 max-lg:pb-10 max-lg:scroll-px-5 sm:max-lg:-mx-8 sm:max-lg:px-8 sm:max-lg:scroll-px-8 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0"
+          >
             {PRICE_COLUMNS.map((column, i) => (
               <PriceColumn key={column.titulo} column={column} index={i} onChoose={handleChoosePrice} />
             ))}
           </ul>
+          <SwipeDots rowRef={precosRowRef} labels={PRICE_COLUMNS.map((c) => c.titulo)} className="-mt-4 lg:hidden" />
           <p style={stagger(5)} className="r-up mx-auto mt-10 max-w-[60ch] text-center text-[15px] leading-relaxed text-bone-muted">
             Você paga uma vez para criar e uma mensalidade que mantém tudo no ar: hospedagem, domínio e ajustes pequenos. O valor
             final vem na sua proposta.
