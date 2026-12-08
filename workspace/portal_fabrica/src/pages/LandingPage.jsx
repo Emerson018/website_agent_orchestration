@@ -297,64 +297,64 @@ const PRICE_COLUMNS = [
   }
 ];
 
-// Uma coluna de preço: texto, o que inclui, valores e a ação que já marca os tipos no formulário.
+// Um card de preço (vidro): nome, valor em destaque, filete, o que inclui e a ação que já marca os tipos no formulário.
 function PriceColumn({ column, index, onChoose }) {
   const q = quoteProject({ tipos: column.tipos });
   const combinacao = column.tipos.length > 1;
   const aPartirDe = q.mensalidade_a_partir_de ? 'a partir de ' : '';
   return (
-    <li style={stagger(index + 2)} className="r-up flex flex-col py-10 lg:px-10 lg:first:pl-0 lg:last:pr-0">
-      {/* O selo usa o ponto aceso da linha de etapas; as outras colunas reservam a mesma altura */}
-      <p className={`flex h-5 items-center gap-2 text-xs font-medium tracking-wide text-bone ${column.recomendada ? '' : 'max-lg:hidden'}`}>
-        {column.recomendada && (
-          <>
-            <span aria-hidden className="size-[7px] rounded-full bg-signal shadow-[0_0_0_4px_rgb(198_244_50/0.18)]" />
-            Recomendada
-          </>
-        )}
-      </p>
-      <h3 className="mt-3 font-display text-[1.65rem] leading-tight">{column.titulo}</h3>
-      <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-bone-muted">{column.texto}</p>
-      <ul className="mt-6 space-y-2 text-sm text-bone-muted">
-        {column.itens(q).map((item) => (
-          <li key={item} className="flex gap-2.5">
-            <Check className="mt-0.5 size-4 shrink-0 text-bone-faint" aria-hidden />
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-auto pt-8">
-        <p className="font-display text-[2.4rem] leading-none text-bone">
-          {!combinacao && <span className="mr-2 font-sans text-sm text-bone-muted">a partir de </span>}
+    <li style={stagger(index + 2)} className="r-up glass-card flex flex-col lg:row-span-3 lg:grid lg:grid-rows-subgrid">
+      <div className="px-6 pt-6 pb-7 sm:px-7">
+        <p className="flex items-center justify-between gap-3 text-[15px] font-semibold text-bone">
+          {column.titulo}
+          {column.recomendada && (
+            <span className="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-bone-muted">
+              <span aria-hidden className="size-[7px] rounded-full bg-signal shadow-[0_0_0_4px_rgb(198_244_50/0.18)]" />
+              Recomendada
+            </span>
+          )}
+        </p>
+        <p className="mt-5 text-xs text-bone-faint">{combinacao ? 'Os dois juntos' : 'A partir de'}</p>
+        <p className="glass-price mt-1 font-sans text-[clamp(2.4rem,4vw,3rem)] font-extrabold leading-none tracking-[-0.03em] whitespace-nowrap">
           {formatBRL(q.implantacao)}
         </p>
-        <p className="mt-2 text-sm text-bone-muted">
+        <p className="mt-3 text-sm text-bone-muted">
           ou {q.parcelas}x de {formatBRL(q.parcela_10x)} sem juros
-          {combinacao && (
-            <>
-              {' '}· <strong className="font-semibold text-bone">você economiza {formatBRL(q.economia)}</strong>
-            </>
-          )}
         </p>
         <p className="mt-1 text-sm text-bone-muted">
           + {aPartirDe}
           {formatBRL(q.mensalidade)}/mês
           {/* O valor por dia só quando a Mensalidade é fixa: na Agenda ela sobe com o número de profissionais */}
           {!combinacao && !q.mensalidade_a_partir_de && <> (menos de {formatBRL(q.mensalidade_por_dia_menos_de)} por dia)</>}
+          <span className="text-bone-faint"> · 1º mês incluso</span>
         </p>
-        <p className="mt-1 text-sm text-bone-faint">1º mês incluso</p>
+        {combinacao && <p className="mt-1 text-sm font-semibold text-bone">Você economiza {formatBRL(q.economia)}</p>}
+      </div>
+      <div aria-hidden className="h-px bg-white/[0.07] shadow-[0_1px_0_rgb(0_0_0/0.5)]" />
+      <div className="flex flex-1 flex-col px-6 pt-7 pb-6 sm:px-7">
+        <p className="text-sm leading-relaxed text-bone-muted">{column.texto}</p>
+        <ul className="mt-6 space-y-3.5 text-[13px] font-medium text-bone/85">
+          {column.itens(q).map((item) => (
+            <li key={item} className="flex items-start gap-3">
+              <span aria-hidden className="grid size-[22px] shrink-0 place-items-center rounded-full bg-white/[0.16] text-bone">
+                <Check className="size-3" strokeWidth={3} />
+              </span>
+              <span className="pt-0.5">{item}</span>
+            </li>
+          ))}
+        </ul>
+        <div className="mt-auto pt-8">
         <button
           type="button"
           onClick={() => onChoose(column.tipos)}
-          className={
-            column.recomendada
-              ? 'press mt-6 inline-flex items-center gap-2 rounded-full bg-signal px-6 py-3 text-sm font-semibold text-void hover:bg-signal-hover'
-              : 'press mt-6 inline-flex items-center gap-2 rounded-full border border-line-strong px-4 py-2 text-sm font-medium text-bone hover:border-signal hover:text-signal'
-          }
+          className={`press inline-flex w-full items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold ${
+            column.recomendada ? 'bg-signal text-void hover:bg-signal-hover' : 'glass-button'
+          }`}
         >
           {column.acao}
           <ArrowRight className="size-4" aria-hidden />
         </button>
+        </div>
       </div>
     </li>
   );
@@ -648,12 +648,12 @@ export default function LandingPage() {
             Site ou Agenda:{' '}
             <span className="block">o que cada um <em className="font-medium italic">resolve</em>.</span>
           </h2>
-          <div className="mt-14 grid divide-y divide-line border-y border-line lg:grid-cols-2 lg:divide-x lg:divide-y-0">
+          <div className="mt-14 grid gap-5 lg:grid-cols-2 lg:gap-6">
             {SOLUCOES.map((s, i) => (
               <article
                 key={s.titulo}
                 style={stagger(i + 1)}
-                className={`r-up py-10 lg:px-10 lg:first:pl-0 lg:last:pr-0 ${
+                className={`r-up glass-card px-6 py-8 sm:px-8 sm:py-9 ${
                   s.demo ? 'sm:grid sm:grid-cols-[minmax(0,1fr)_11rem] sm:gap-8 xl:grid-cols-[minmax(0,1fr)_13rem]' : ''
                 }`}
               >
@@ -678,7 +678,7 @@ export default function LandingPage() {
                 {/* Ao lado do texto no computador, abaixo dele no celular: a agenda funcionando, do toque à confirmação */}
                 {s.demo && (
                   <figure className="mt-10 max-w-[15rem] sm:mt-1">
-                    <div className="overflow-hidden border border-line bg-void-raised">
+                    <div className="overflow-hidden rounded-[14px] border border-white/[0.08] bg-void-raised">
                       <TrabalhoPreview trabalho={s.demo} alt={s.demo.alt} mediaClass="aspect-[540/1168] w-full object-cover object-top" />
                     </div>
                     <figcaption className="mt-3 text-xs leading-relaxed text-bone-faint">{s.demo.legenda}</figcaption>
@@ -721,28 +721,33 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 5. Preços: três colunas abertas separadas por hairlines (sem cards) e as condições de pagamento */}
-      <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-8 border-t border-line">
+      {/* 5. Preços: a palavra gigante fica atrás; os cards de vidro sobem sobre a parte de baixo dela */}
+      <section id="precos" aria-labelledby="titulo-precos" className="scroll-mt-8 overflow-hidden border-t border-line">
         <div data-reveal className="mx-auto max-w-[1400px] px-5 py-24 sm:px-8 sm:py-32 lg:px-12">
-          <h2 id="titulo-precos" className="r-up max-w-[16ch] text-[clamp(2.25rem,4.4vw,3.75rem)] leading-[1.02]">
-            Quanto custa o seu projeto.
+          <h2
+            id="titulo-precos"
+            aria-label="Valores: quanto custa o seu projeto"
+            className="r-up select-none text-center font-sans text-[clamp(4rem,16.5vw,15rem)] font-extrabold leading-[0.8] tracking-[-0.055em] text-bone"
+          >
+            {/* "Valores" e não "Preços": a palavra não tem descendentes, então o card cobre só a base das letras sem esconder o ç */}
+            Valores
           </h2>
-          <p style={stagger(1)} className="r-up mt-5 max-w-[46ch] text-[15px] leading-relaxed text-bone-muted">
-            Você paga uma vez para criar e uma mensalidade que mantém tudo no ar: hospedagem, domínio e ajustes pequenos. O valor
-            final vem na sua proposta.
-          </p>
-          <ul className="mt-14 grid divide-y divide-line border-y border-line lg:grid-cols-3 lg:divide-x lg:divide-y-0">
+          <ul className="relative mx-auto -mt-1 sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)] grid max-w-[1180px] gap-5 lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0">
             {PRICE_COLUMNS.map((column, i) => (
               <PriceColumn key={column.titulo} column={column} index={i} onChoose={handleChoosePrice} />
             ))}
           </ul>
+          <p style={stagger(5)} className="r-up mx-auto mt-10 max-w-[60ch] text-center text-[15px] leading-relaxed text-bone-muted">
+            Você paga uma vez para criar e uma mensalidade que mantém tudo no ar: hospedagem, domínio e ajustes pequenos. O valor
+            final vem na sua proposta.
+          </p>
 
-          <h3 style={stagger(5)} className="r-up mt-16 font-display text-[1.65rem] leading-tight">
+          <h3 style={stagger(5)} className="r-up mx-auto mt-20 max-w-[1180px] font-display text-[1.65rem] leading-tight">
             Como você paga
           </h3>
-          <dl className="mt-6 grid gap-x-8 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mx-auto mt-6 grid max-w-[1180px] gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PAGAMENTO.map((p, i) => (
-              <div key={p.titulo} style={stagger(i + 6)} className="r-up border-t border-line pt-4">
+              <div key={p.titulo} style={stagger(i + 6)} className="r-up glass-card px-5 py-5">
                 <dt className="font-display text-xl leading-tight">{p.titulo}</dt>
                 <dd className="mt-1 text-[15px] leading-relaxed text-bone-muted">{p.texto}</dd>
               </div>
@@ -799,7 +804,7 @@ export default function LandingPage() {
             </h2>
 
             <div style={stagger(2)} className="r-up relative isolate mt-10">
-              <div id="formulario" className="scroll-mt-24 border border-line bg-void/85 p-6 sm:px-7 sm:py-6">
+              <div id="formulario" className="glass-card scroll-mt-24 p-6 sm:px-8 sm:py-7">
                 {submittedData ? (
                   <div role="status" className="aether-enter space-y-5">
                     <span className="aether-pop grid size-10 place-items-center rounded-full border border-signal text-signal">

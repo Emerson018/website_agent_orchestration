@@ -110,7 +110,7 @@ Motion is quiet and lights things up as you arrive. The first-viewport copy rise
 **Key Characteristics:**
 - Near-black ground (primary), bone ink (secondary), one lime tertiary for action, focus and light.
 - Cormorant Garamond display over Plus Jakarta Sans text.
-- Hairline rules instead of cards, glass or shadows; square frames, pill-shaped actions.
+- Hairline rules for open sections; glass cards only where the visitor compares or acts (prices, Site ou Agenda, Como você paga, the form); pill-shaped actions.
 - Lime as a surface only in a faint radial field (7-9% alpha), never as a large solid fill.
 - One reveal per section, once per visit, softened to a plain fade under reduced motion.
 
@@ -183,7 +183,7 @@ Flat. There are no drop shadows. Depth comes from three things only: void gradie
 - **Underline thickener** (`box-shadow: 0 1px 0 0 var(--color-signal)`): doubles a focused input's underline to 2px.
 
 ### Named Rules
-**The Hairline Not Shadow Rule.** Separation is a 1px bone line at 12% or 24% alpha. If a surface seems to need a shadow, give it a hairline frame instead.
+**The Hairline Not Shadow Rule.** Separation between open sections is a 1px bone line at 12% or 24% alpha. The glass cards are the one exception: they float on a soft shadow with a light spot on top.
 
 ## Shapes
 
@@ -200,7 +200,7 @@ Confident and soft-edged, the only round things besides the light points.
 - **Quiet link:** the WhatsApp secondary action: muted-bone 14px text with a 16px chat icon, brightening to bone on hover. Always sits beside a primary, never alone as the main action.
 
 ### Cards / Containers
-There are no cards. The one framed container is the **form slab**: square corners, 1px hairline border, void at 0.85 alpha, 24px padding (28px horizontal from sm). Screenshot frames are square, hairline-bordered, on raised void, 16:10, cropped from the top.
+**Glass card** (`.glass-card` in `index.css`): 22px radius, a 1px white border at 7% alpha, a translucent grey fill (34/34/38 at 62% at the top, settling to 22/22/25 at 92%) with a 22px backdrop blur, and a soft white light spot at the top center, like a lamp above the card. It carries an inset top highlight and a deep, soft drop shadow. Used for the price cards, the two Site ou Agenda cards, the four Como você paga cards and the proposal form. Screenshot frames stay square, hairline-bordered, on raised void, 16:10, cropped from the top; the Agenda demo inside its card gets a 14px radius.
 
 ### Inputs / Fields
 - **Style:** underline only. No box, no radius, no horizontal padding; a strong-hairline bottom border, transparent background, 15px bone text, faint-bone placeholder, signal caret.
@@ -208,8 +208,8 @@ There are no cards. The one framed container is the **form slab**: square corner
 - **Error:** a single message below the fields in 14px signal text (role alert); when the send itself fails it adds an underlined bone "Abrir o WhatsApp" link.
 - **Labels:** 12px medium, 0.025em tracking, muted bone, 6px above the field; optional hints in faint bone.
 
-### Price Columns
-The Preços section (after Trabalhos) shows Site, Agenda and Site + Agenda as three open columns, not cards: a hairline above and below, divided by 1px vertical hairlines from lg and stacked with horizontal hairlines on phones. Each column: Title (Cormorant 1.65rem), body text, an included list with faint-bone check icons, then, pushed to the bottom so prices align, the Implantação in Cormorant 2.4rem bone ("a partir de" in 14px muted sans before it for single types), the 10x line (for the Combinação followed by "você economiza R$ X" in semibold bone), the Mensalidade line (with "menos de R$ X por dia" only when the Mensalidade is fixed, as for the Site), "1º mês incluso" in faint bone, and the action. Only the recommended Combinação gets the primary lime pill and the "Recomendada" marker, an awakened 7px signal point with the signal halo; the others use the outline pill. The marker becomes "Mais escolhida" only when that is true. Below, "Como você paga" is a four-item definition list, each item under its own hairline, its term in Cormorant (The Serif Speaks Rule). Every number comes from the price table; the action ticks those types in the form, scrolls to it and focuses the name field.
+### Price Cards
+The Preços section shows a giant "Valores" in Plus Jakarta Sans 800 (clamp(4rem, 16.5vw, 15rem), line-height 0.8, -0.055em), centered, with the three glass cards rising over the base of the letters (they show through blurred). "Valores" was chosen over "Preços" because it has no descenders, so the card never hides a cedilla; the heading's aria-label reads "Valores: quanto custa o seu projeto". The cards are a subgrid from lg, so the divider lines align. Each card: the type name in 15px semibold (Combinação adds the "Recomendada" point marker on the right); "A partir de" (or "Os dois juntos") in 12px faint bone; the Implantação in 800 sans, 2.4-3rem, -0.03em, as text that fades from bone to 45% bone toward the right (`.glass-price`); the 10x line, the Mensalidade line with "1º mês incluso", and for the Combinação "Você economiza R$ X" in semibold bone. A 1px divider, then the description, the included list with 22px round grey check badges, and a full-width pill: dark (`.glass-button`, lime ring and text on hover) for single types, the lime primary for the Combinação. Below, "Como você paga" is four small glass cards, each term in Cormorant (The Serif Speaks Rule). Every number comes from the price table; the action ticks those types in the form, scrolls to it and focuses the name field.
 
 ### Quote Summary
 The live total under the Tipo de Projeto chips in the form slab, read from the price table (ADR 0013). Hidden until a type is ticked. A 1px strong-hairline rule on the left with 14px indent, three lines: "A partir de" plus the Implantação in 14px bone (the value semibold), then the 10x and Pix prices in muted bone; the Mensalidade and prazo in 13px muted bone; the Combinação saving in muted bone and "O valor final vem na sua proposta." in faint bone. No lime: it is information, not an action. It sits in a polite live region that is always rendered (never display:none) so screen readers hear each change, including the first; it does not animate.
@@ -245,7 +245,7 @@ The signature surface: an interactive GSAP point-graph canvas drawn on void, bon
 - **Do** pair every primary pill with at most one quiet link as the secondary action.
 
 ### Don't:
-- **Don't** use cards, glass panels, or drop shadows to separate content; use hairlines.
+- **Don't** box open sections (Trabalhos, Como funciona, Perguntas frequentes); glass cards are only for prices, Site ou Agenda, Como você paga and the form.
 - **Don't** color headline words, decoration or large surfaces signal lime.
 - **Don't** reintroduce red, or use violet outside the hero sculpture's light.
 - **Don't** round frames, inputs or images; roundness belongs to actions and points.
