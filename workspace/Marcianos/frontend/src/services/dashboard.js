@@ -102,3 +102,32 @@ export function guestProfile(bookings, phone, today = new Date()) {
   if (!key) return null;
   return profileOf(key, bookings.filter((b) => guestKey(b.telefone) === key), toDateKey(today));
 }
+
+export const SUMIDO_DIAS = 60;
+
+/** A seção Clientes: frequentes, sumidos e quem falta (desde sempre), e novos × que voltaram no período. */
+export function guestSections(bookings, range, today = new Date()) {
+  const profiles = guestProfiles(bookings, today);
+  const todayKey = toDateKey(today);
+  const sumidoAte = addDays(todayKey, -SUMIDO_DIAS);
+  const byVisits = (a, b) => b.visitas - a.visitas || (b.ultimaVisita || '').localeCompare(a.ultimaVisita || '');
+
+  let novos = 0;
+  let recorrentes = 0;
+  profiles.forEach((p) => {
+    const visitas = p.reservas.filter((r) => isVisita(r, todayKey));
+    if (!visitas.some((r) => inRange(r.data, range.start, range.end))) return;
+    if (visitas.some((r) => r.data < range.start)) recorrentes += 1;
+    else novos += 1;
+  });
+
+  return {
+    frequentes: profiles.filter((p) => p.visitas >= 2).sort(byVisits),
+    sumidos: profiles
+      .filter((p) => p.visitas >= 2 && p.ultimaVisita < sumidoAte)
+      .sort((a, b) => b.visitas - a.visitas || a.ultimaVisita.localeCompare(b.ultimaVisita)),
+    faltosos: profiles.filter((p) => p.faltas >= 2).sort((a, b) => b.faltas - a.faltas),
+    novos,
+    recorrentes,
+  };
+}

@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS } from './agenda.js';
-import { guestKey, guestProfile, periodRange, summary } from './dashboard.js';
+import { guestKey, guestProfile, guestSections, periodRange, summary } from './dashboard.js';
 
 const TODAY = new Date('2099-03-15T12:00:00');
 
@@ -85,4 +85,42 @@ test('a ficha soma Visitas, faltas e cancelamentos da pessoa e usa o nome mais r
   assert.equal(p.primeiraVisita, '2099-01-10');
   assert.equal(p.ultimaVisita, '2099-02-10');
   assert.deepEqual(p.reservas.map((r) => r.data), ['2099-03-20', '2099-03-05', '2099-03-01', '2099-02-10', '2099-01-10']);
+});
+
+const visitsOf = (tel, nome, datas, status = STATUS.CHEGOU) => datas.map((d) => b(d, 2, status, { telefone: tel, nome }));
+
+test('frequentes são quem tem 2 Visitas ou mais, de quem vem mais para quem vem menos', () => {
+  const bookings = [
+    ...visitsOf('51911110001', 'Ana', ['2099-03-01', '2099-03-08', '2099-03-10']),
+    ...visitsOf('51911110002', 'Bia', ['2099-03-02', '2099-03-09']),
+    ...visitsOf('51911110003', 'Caio', ['2099-03-03']),
+  ];
+  const s = guestSections(bookings, periodRange('30d', TODAY), TODAY);
+  assert.deepEqual(s.frequentes.map((g) => g.nome), ['Ana', 'Bia']);
+});
+
+test('sumidos vieram 2 vezes ou mais e não voltam há mais de 60 dias', () => {
+  const bookings = [
+    ...visitsOf('51911110001', 'Ana', ['2098-11-01', '2098-12-01']), // última há 104 dias
+    ...visitsOf('51911110002', 'Bia', ['2098-12-01', '2099-02-01']), // última há 42 dias
+    ...visitsOf('51911110003', 'Caio', ['2098-10-01']), // só 1 Visita
+  ];
+  const s = guestSections(bookings, periodRange('30d', TODAY), TODAY);
+  assert.deepEqual(s.sumidos.map((g) => g.nome), ['Ana']);
+});
+
+test('quem falta tem 2 ou mais "Não veio"', () => {
+  const bookings = [...visitsOf('51911110001', 'Ana', ['2099-01-01', '2099-02-01'], STATUS.NAO_VEIO), ...visitsOf('51911110002', 'Bia', ['2099-01-01'], STATUS.NAO_VEIO)];
+  assert.deepEqual(guestSections(bookings, periodRange('30d', TODAY), TODAY).faltosos.map((g) => g.nome), ['Ana']);
+});
+
+test('no período, novos fizeram a primeira Visita nele e os que voltaram já tinham vindo antes', () => {
+  const bookings = [
+    ...visitsOf('51911110001', 'Ana', ['2099-01-05', '2099-03-10']), // voltou
+    ...visitsOf('51911110002', 'Bia', ['2099-03-02', '2099-03-12']), // nova (duas vezes no período)
+    ...visitsOf('51911110003', 'Caio', ['2099-01-01']), // não veio no período
+  ];
+  const s = guestSections(bookings, periodRange('30d', TODAY), TODAY);
+  assert.equal(s.novos, 1);
+  assert.equal(s.recorrentes, 1);
 });

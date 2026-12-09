@@ -1,14 +1,16 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { periodRange, summary } from '../../../services/dashboard';
+import { guestSections, periodRange, summary } from '../../../services/dashboard';
+import ClientesSection from './ClientesSection';
 import { PERIODS, formatDelta, formatPct } from './format';
 
 /** Dashboard do dono: quem reserva e como o salão se enche, no vidro de ardósia. */
-export default function DashboardView({ bookings, config }) {
+export default function DashboardView({ bookings, config, onGuest }) {
   const [preset, setPreset] = useState('30d');
   const period = PERIODS.find((p) => p.id === preset);
   const range = useMemo(() => periodRange(preset, new Date()), [preset]);
   const band = useMemo(() => summary(bookings, range, new Date()), [bookings, range]);
+  const clientes = useMemo(() => guestSections(bookings, range, new Date()), [bookings, range]);
 
   return (
     <section aria-labelledby="dashboard-title" className="glass-root pb-6">
@@ -51,6 +53,8 @@ export default function DashboardView({ bookings, config }) {
         />
         <Figure i={3} label="Pré-reservas esperando" value={band.preEsperando} tone="amarelo" note={band.preEsperando ? 'para você confirmar' : 'nenhuma para confirmar'} />
       </div>
+
+      <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} />
     </section>
   );
 }
