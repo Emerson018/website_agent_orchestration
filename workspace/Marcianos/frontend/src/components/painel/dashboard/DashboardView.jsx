@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { guestSections, nextDays, periodRange, summary, visitsToBookings } from '../../../services/dashboard';
+import { guestSections, nextDays, occupancy, periodRange, summary, visitsToBookings } from '../../../services/dashboard';
+import OcupacaoSection from './OcupacaoSection';
 import NextDaysChart from './NextDaysChart';
 import ClientesSection from './ClientesSection';
 import { PERIODS, formatDelta, formatPct } from './format';
@@ -13,6 +14,7 @@ export default function DashboardView({ bookings, config, onGuest }) {
   const band = useMemo(() => summary(bookings, range, new Date()), [bookings, range]);
   const proximos = useMemo(() => nextDays(bookings, config, new Date()), [bookings, config]);
   const conversao = useMemo(() => visitsToBookings(config?.acessos_pagina_diarios, bookings, range), [config, bookings, range]);
+  const ocupacao = useMemo(() => occupancy(bookings, range), [bookings, range]);
   const clientes = useMemo(() => guestSections(bookings, range, new Date()), [bookings, range]);
 
   return (
@@ -60,6 +62,8 @@ export default function DashboardView({ bookings, config, onGuest }) {
       <NextDaysChart days={proximos} />
 
       <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} extra={<Conversao data={conversao} />} />
+
+      <OcupacaoSection data={ocupacao} />
     </section>
   );
 }

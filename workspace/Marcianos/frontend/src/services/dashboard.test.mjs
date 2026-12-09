@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS } from './agenda.js';
-import { addDailyVisit, guestKey, guestProfile, guestSections, nextDays, periodRange, summary, visitsToBookings } from './dashboard.js';
+import { addDailyVisit, occupancy, guestKey, guestProfile, guestSections, nextDays, periodRange, summary, visitsToBookings } from './dashboard.js';
 
 const TODAY = new Date('2099-03-15T12:00:00');
 
@@ -156,4 +156,22 @@ test('visitas → reservas compara as visitas do período com as reservas feitas
 
 test('com menos de 7 dias contados no período, visitas → reservas não aparece', () => {
   assert.equal(visitsToBookings({ '2099-03-15': 5 }, [], periodRange('7d', TODAY)), null);
+});
+
+test('a ocupação cruza dia da semana × horário com as mesas do período, e aponta os mais cheios', () => {
+  const range = periodRange('30d', TODAY);
+  const bookings = [
+    b('2099-03-13', 2, C, { horario: '20:00' }), // sexta
+    b('2099-03-06', 4, STATUS.CHEGOU, { horario: '20:00' }), // sexta
+    b('2099-03-14', 2, C, { horario: '19:00' }), // sábado
+    b('2099-03-14', 2, STATUS.CANCELADA, { horario: '19:00' }), // cancelada não ocupa
+    b('2099-01-01', 2, C, { horario: '19:00' }), // fora do período
+  ];
+  const o = occupancy(bookings, range);
+  assert.deepEqual(o.horarios, ['19:00', '20:00']);
+  assert.equal(o.cells[5]['20:00'], 2);
+  assert.equal(o.cells[6]['19:00'], 1);
+  assert.equal(o.max, 2);
+  assert.deepEqual(o.topDias[0], { weekday: 5, reservas: 2, pessoas: 6 });
+  assert.deepEqual(o.topHorarios[0], { horario: '20:00', reservas: 2, pessoas: 6 });
 });

@@ -177,3 +177,33 @@ export function visitsToBookings(counts, bookings, range) {
   const reservas = bookings.filter((b) => b.criadoEm && inRange(toDateKey(new Date(b.criadoEm)), range.start, range.end)).length;
   return { dias: dias.length, visitas, reservas, taxa: visitas ? reservas / visitas : null };
 }
+
+/** Ocupação do período: reservas que ocupam lugar por dia da semana × horário, e os dias e horários mais cheios. */
+export function occupancy(bookings, range) {
+  const own = bookings.filter((b) => inRange(b.data, range.start, range.end) && ocupaLugar(b.status));
+  const horarios = [...new Set(own.map((b) => b.horario))].sort();
+  const cells = Array.from({ length: 7 }, () => ({}));
+  const dias = Array.from({ length: 7 }, (_, weekday) => ({ weekday, reservas: 0, pessoas: 0 }));
+  const porHorario = new Map();
+  let max = 0;
+  own.forEach((b) => {
+    const weekday = fromDateKey(b.data).getDay();
+    const pessoas = Number(b.pessoas) || 0;
+    cells[weekday][b.horario] = (cells[weekday][b.horario] || 0) + 1;
+    max = Math.max(max, cells[weekday][b.horario]);
+    dias[weekday].reservas += 1;
+    dias[weekday].pessoas += pessoas;
+    const h = porHorario.get(b.horario) || { horario: b.horario, reservas: 0, pessoas: 0 };
+    h.reservas += 1;
+    h.pessoas += pessoas;
+    porHorario.set(b.horario, h);
+  });
+  const byBusy = (a, b) => b.reservas - a.reservas || b.pessoas - a.pessoas;
+  return {
+    horarios,
+    cells,
+    max,
+    topDias: dias.filter((d) => d.reservas).sort(byBusy),
+    topHorarios: [...porHorario.values()].sort(byBusy),
+  };
+}
