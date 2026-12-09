@@ -161,7 +161,7 @@ const SOLUCOES = [
         mp4: '/assets/agenda/marcianos-reserva.mp4'
       },
       alt: 'Uma reserva para 2 pessoas sendo feita pelo celular na agenda online do Marcianos, até a confirmação',
-      legenda: 'Uma reserva de verdade na agenda do Marcianos, feita pelo celular.'
+      legenda: 'Sua agenda com seu painel de métricas'
     }
   }
 ];
