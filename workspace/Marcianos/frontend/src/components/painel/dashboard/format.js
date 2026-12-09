@@ -12,9 +12,10 @@ export function formatDelta(d) {
   return `${d > 0 ? '+' : '−'}${pct.format(Math.abs(d))}`;
 }
 
+// "aos"/"nos": a comparação com o período anterior, de mesmo tamanho
 export const PERIODS = [
-  { id: '7d', label: '7 dias', previous: 'os 7 dias antes' },
-  { id: '30d', label: '30 dias', previous: 'os 30 dias antes' },
-  { id: '90d', label: '90 dias', previous: 'os 90 dias antes' },
-  { id: 'mes', label: 'Este mês', previous: 'os mesmos dias antes' },
+  { id: '7d', label: '7 dias', aos: 'aos 7 dias anteriores', nos: 'nos 7 dias anteriores' },
+  { id: '30d', label: '30 dias', aos: 'aos 30 dias anteriores', nos: 'nos 30 dias anteriores' },
+  { id: '90d', label: '90 dias', aos: 'aos 90 dias anteriores', nos: 'nos 90 dias anteriores' },
+  { id: 'mes', label: 'Este mês', aos: 'ao mesmo número de dias antes', nos: 'no mesmo número de dias antes' },
 ];

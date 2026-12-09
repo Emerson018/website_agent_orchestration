@@ -207,3 +207,19 @@ export function occupancy(bookings, range) {
     topHorarios: [...porHorario.values()].sort(byBusy),
   };
 }
+
+const average = (list) => (list.length ? list.reduce((s, n) => s + n, 0) / list.length : null);
+
+/** Números pequenos do período: tamanho médio do grupo e antecedência média (sem as canceladas) e taxa de cancelamento. */
+export function smallStats(bookings, range) {
+  const all = bookings.filter((b) => inRange(b.data, range.start, range.end));
+  const kept = all.filter((b) => b.status !== STATUS.CANCELADA);
+  const leads = kept
+    .filter((b) => b.criadoEm)
+    .map((b) => Math.max(0, Math.round((fromDateKey(b.data) - fromDateKey(toDateKey(new Date(b.criadoEm)))) / DAY_MS)));
+  return {
+    grupoMedio: average(kept.map((b) => Number(b.pessoas) || 0)),
+    antecedenciaMedia: average(leads),
+    cancelamento: all.length ? (all.length - kept.length) / all.length : null,
+  };
+}

@@ -1,10 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { guestSections, nextDays, occupancy, periodRange, summary, visitsToBookings } from '../../../services/dashboard';
+import { guestSections, nextDays, occupancy, periodRange, smallStats, summary, visitsToBookings } from '../../../services/dashboard';
 import OcupacaoSection from './OcupacaoSection';
 import NextDaysChart from './NextDaysChart';
 import ClientesSection from './ClientesSection';
-import { PERIODS, formatDelta, formatPct } from './format';
+import { PERIODS, formatDelta, formatNum, formatPct } from './format';
 
 /** Dashboard do dono: quem reserva e como o salão se enche, no vidro de ardósia. */
 export default function DashboardView({ bookings, config, onGuest }) {
@@ -15,6 +15,7 @@ export default function DashboardView({ bookings, config, onGuest }) {
   const proximos = useMemo(() => nextDays(bookings, config, new Date()), [bookings, config]);
   const conversao = useMemo(() => visitsToBookings(config?.acessos_pagina_diarios, bookings, range), [config, bookings, range]);
   const ocupacao = useMemo(() => occupancy(bookings, range), [bookings, range]);
+  const pequenos = useMemo(() => smallStats(bookings, range), [bookings, range]);
   const clientes = useMemo(() => guestSections(bookings, range, new Date()), [bookings, range]);
 
   return (
@@ -44,14 +45,14 @@ export default function DashboardView({ bookings, config, onGuest }) {
       </div>
 
       <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-        <Figure i={0} label="Reservas" value={band.reservas.value} delta={band.reservas.delta} previous={period.previous} />
-        <Figure i={1} label="Pessoas" value={band.pessoas.value} delta={band.pessoas.delta} previous={period.previous} />
+        <Figure i={0} label="Reservas" value={band.reservas.value} delta={band.reservas.delta} previous={period} />
+        <Figure i={1} label="Pessoas" value={band.pessoas.value} delta={band.pessoas.delta} previous={period} />
         <Figure
           i={2}
           label="Não comparecimento"
           value={formatPct(band.naoComparecimento.value)}
           delta={band.naoComparecimento.delta}
-          previous={period.previous}
+          previous={period}
           tone="vermelho"
           lowerIsBetter
           empty={band.naoComparecimento.value === null ? 'Sem visitas no período' : null}
@@ -64,6 +65,21 @@ export default function DashboardView({ bookings, config, onGuest }) {
       <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} extra={<Conversao data={conversao} />} />
 
       <OcupacaoSection data={ocupacao} />
+
+      <section aria-labelledby="pequenos-title" className="mt-10">
+        <h3 id="pequenos-title" className="text-[20px] font-semibold text-ardosia-950">
+          Mais números do período
+        </h3>
+        <dl className="mt-4 grid gap-4 sm:grid-cols-3">
+          <Small label="Tamanho médio do grupo" value={pequenos.grupoMedio === null ? null : `${formatNum(pequenos.grupoMedio)} pessoas`} hint="Sem contar as canceladas" />
+          <Small
+            label="Antecedência média"
+            value={pequenos.antecedenciaMedia === null ? null : pequenos.antecedenciaMedia < 0.5 ? 'no mesmo dia' : `${formatNum(pequenos.antecedenciaMedia)} ${Math.round(pequenos.antecedenciaMedia) === 1 ? 'dia' : 'dias'}`}
+            hint="Entre fazer a reserva e o dia dela"
+          />
+          <Small label="Cancelamentos" value={pequenos.cancelamento === null ? null : formatPct(pequenos.cancelamento)} hint="Das reservas do período" />
+        </dl>
+      </section>
     </section>
   );
 }
@@ -92,10 +108,10 @@ function Figure({ i, label, value, delta, previous, tone, lowerIsBetter = false,
               <Icon className="size-3.5" aria-hidden />
               {text}
             </span>
-            <span>{text === 'igual' ? `a ${previous}` : `que ${previous}`}</span>
+            <span>{text === 'igual' ? previous.aos : `em relação ${previous.aos}`}</span>
           </span>
         ) : (
-          `Sem reservas em ${previous} para comparar`
+          `Sem reservas ${previous.nos} para comparar`
         )}
       </p>
     </div>
@@ -118,6 +134,16 @@ function Conversao({ data }) {
       ) : (
         <p className="mt-4 text-[15px] text-ardosia-800">A contagem por dia começou agora. O número aparece quando houver 7 dias contados no período.</p>
       )}
+    </div>
+  );
+}
+
+function Small({ label, value, hint }) {
+  return (
+    <div className="glass-panel p-5">
+      <dt className="text-[14px] font-medium text-ardosia-800">{label}</dt>
+      <dd className="mt-2 text-[26px] font-semibold leading-tight tabular-nums text-ardosia-950">{value ?? '—'}</dd>
+      <dd className="mt-1 text-[13px] text-ardosia-800">{value === null ? 'Sem reservas no período' : hint}</dd>
     </div>
   );
 }

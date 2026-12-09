@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS } from './agenda.js';
-import { addDailyVisit, occupancy, guestKey, guestProfile, guestSections, nextDays, periodRange, summary, visitsToBookings } from './dashboard.js';
+import { addDailyVisit, occupancy, smallStats, guestKey, guestProfile, guestSections, nextDays, periodRange, summary, visitsToBookings } from './dashboard.js';
 
 const TODAY = new Date('2099-03-15T12:00:00');
 
@@ -174,4 +174,19 @@ test('a ocupação cruza dia da semana × horário com as mesas do período, e a
   assert.equal(o.max, 2);
   assert.deepEqual(o.topDias[0], { weekday: 5, reservas: 2, pessoas: 6 });
   assert.deepEqual(o.topHorarios[0], { horario: '20:00', reservas: 2, pessoas: 6 });
+});
+
+test('números pequenos: grupo médio, antecedência média e taxa de cancelamento do período', () => {
+  const range = periodRange('30d', TODAY);
+  const bookings = [
+    b('2099-03-10', 2, C, { criadoEm: '2099-03-08T20:00:00' }), // 2 dias antes
+    b('2099-03-12', 6, STATUS.CHEGOU, { criadoEm: '2099-03-06T10:00:00' }), // 6 dias antes
+    b('2099-03-13', 4, STATUS.CANCELADA, { criadoEm: '2099-03-12T10:00:00' }),
+    b('2099-01-10', 9, C), // fora do período
+  ];
+  assert.deepEqual(smallStats(bookings, range), { grupoMedio: 4, antecedenciaMedia: 4, cancelamento: 1 / 3 });
+});
+
+test('sem reservas no período, os números pequenos ficam vazios', () => {
+  assert.deepEqual(smallStats([], periodRange('7d', TODAY)), { grupoMedio: null, antecedenciaMedia: null, cancelamento: null });
 });
