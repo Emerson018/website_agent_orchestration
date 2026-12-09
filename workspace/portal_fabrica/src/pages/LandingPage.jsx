@@ -148,7 +148,7 @@ const SOLUCOES = [
     problema:
       'Marcar horário por mensagem toma o seu tempo e deixa o cliente esperando.',
     solucao:
-      'O cliente escolhe o serviço, o dia e um horário livre pelo celular, a qualquer hora. Você confirma ou cancela cada um num painel só seu.',
+      'O cliente marca pelo celular, a qualquer hora, e você confirma num painel só seu.',
     ideal: 'Barbearias, salões, clínicas, estúdios e espaços de massagem.',
     // Uma reserva gravada de verdade no Marcianos, em tela de celular: 2 pessoas, um horário e a confirmação
     demo: {
