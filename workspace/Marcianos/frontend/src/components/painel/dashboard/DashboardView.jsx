@@ -1,0 +1,90 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
+import { periodRange, summary } from '../../../services/dashboard';
+import { PERIODS, formatDelta, formatPct } from './format';
+
+/** Dashboard do dono: quem reserva e como o salão se enche, no vidro de ardósia. */
+export default function DashboardView({ bookings, config }) {
+  const [preset, setPreset] = useState('30d');
+  const period = PERIODS.find((p) => p.id === preset);
+  const range = useMemo(() => periodRange(preset, new Date()), [preset]);
+  const band = useMemo(() => summary(bookings, range, new Date()), [bookings, range]);
+
+  return (
+    <section aria-labelledby="dashboard-title" className="glass-root pb-6">
+      <div className="glass-backdrop" aria-hidden>
+        <span />
+        <span />
+        <span />
+        <span />
+        <span />
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <h2 id="dashboard-title" className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 sm:text-[30px]">
+            Dashboard
+          </h2>
+          <p className="mt-1 text-[15px] text-ardosia-800">Quem reserva no {config?.app_name || 'restaurante'} e como o salão se enche.</p>
+        </div>
+        <div role="radiogroup" aria-label="Período" className="glass-track inline-flex gap-1">
+          {PERIODS.map((p) => (
+            <button key={p.id} type="button" role="radio" aria-checked={preset === p.id} onClick={() => setPreset(p.id)} className="panel-btn min-h-9 px-3 text-[13px] sm:px-4">
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <Figure i={0} label="Reservas" value={band.reservas.value} delta={band.reservas.delta} previous={period.previous} />
+        <Figure i={1} label="Pessoas" value={band.pessoas.value} delta={band.pessoas.delta} previous={period.previous} />
+        <Figure
+          i={2}
+          label="Não comparecimento"
+          value={formatPct(band.naoComparecimento.value)}
+          delta={band.naoComparecimento.delta}
+          previous={period.previous}
+          tone="vermelho"
+          lowerIsBetter
+          empty={band.naoComparecimento.value === null ? 'Sem visitas no período' : null}
+        />
+        <Figure i={3} label="Pré-reservas esperando" value={band.preEsperando} tone="amarelo" note={band.preEsperando ? 'para você confirmar' : 'nenhuma para confirmar'} />
+      </div>
+    </section>
+  );
+}
+
+const TONE_TEXT = { vermelho: 'text-tone-vermelho', amarelo: 'text-tone-amarelo-ink' };
+
+/** Um número da faixa: rótulo, valor grande e a variação em relação ao período anterior. */
+function Figure({ i, label, value, delta, previous, tone, lowerIsBetter = false, note, empty }) {
+  const text = formatDelta(delta);
+  const better = delta === null || delta === undefined || Math.abs(delta) < 0.005 ? null : (delta < 0) === lowerIsBetter;
+  const Icon = text === 'igual' ? Minus : delta > 0 ? ArrowUpRight : ArrowDownRight;
+  return (
+    <div className="glass-panel mo-rise flex min-h-[148px] flex-col p-4 sm:p-5" style={{ '--i': i }}>
+      <p className="text-[14px] font-medium text-ardosia-800">{label}</p>
+      <p key={String(value)} className={`mo-swap mt-2 text-[34px] font-semibold leading-none tracking-[-0.02em] tabular-nums sm:text-[40px] ${tone ? TONE_TEXT[tone] : 'text-ardosia-950'}`}>
+        {value}
+      </p>
+      <p className="mt-auto pt-3 text-[13px] leading-snug text-ardosia-800">
+        {empty ? (
+          empty
+        ) : note ? (
+          note
+        ) : text ? (
+          <span className="inline-flex flex-wrap items-center gap-x-1">
+            <span className={`inline-flex items-center gap-0.5 font-bold ${better === null ? 'text-ardosia-950' : better ? 'text-tone-verde' : 'text-tone-vermelho'}`}>
+              <Icon className="size-3.5" aria-hidden />
+              {text}
+            </span>
+            <span>{text === 'igual' ? `a ${previous}` : `que ${previous}`}</span>
+          </span>
+        ) : (
+          `Sem reservas em ${previous} para comparar`
+        )}
+      </p>
+    </div>
+  );
+}

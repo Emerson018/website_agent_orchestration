@@ -354,6 +354,14 @@ The panel reuses every part above and adds only what a tool needs.
 - **Exception cell:** each hour of an exception day is a sunk well with the time, a "Padrão / Alterado / Fechado" caption, and a mini stepper between round keys. Returning to the default count clears the exception.
 - **Today:** in the week view, today's column carries a 2px Pressed Slate ring with a 4px offset.
 
+### Dashboard Glass
+The Dashboard tab is the panel's one moment of glass. Everything else stays slate relief.
+- **Backdrop** (`.glass-backdrop`): five large slate shapes (Pressed Slate, Relief Shadow, Night Key, Unlit Slate), blurred 60px and still, with edges that fade out instead of ending. Only slate: status hues stay in the data.
+- **Panel** (`.glass-panel`): 26px corners, ground at 0.52 alpha with a 24px backdrop blur, a white top-left inner edge, a faint slate bottom-right edge and a soft drop. Text stays Deep Ink and Pressed Slate.
+- **Track** (`.glass-track`): the period picker. A frosted sunk track whose chosen key is Night Key with a soft drop.
+- **Figures:** label (14px 500, Pressed Slate), value (40px 600, 34px on phones, tabular), and below it the change against the previous period. The arrow and percentage are Sage when better and Brick when worse (lower is better for no-shows). Não comparecimento sets its value in Brick and Pré-reservas esperando in Ochre ink.
+- **Fallback:** without backdrop-filter, or with reduced transparency asked for, the backdrop hides and panels become raised slate cards.
+
 ### Groove
 The only divider: a 4px full-round channel cut into the surface with the Groove shadow. Used above the footer.
 

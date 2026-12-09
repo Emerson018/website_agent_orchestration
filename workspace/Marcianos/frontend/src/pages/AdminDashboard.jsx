@@ -6,6 +6,7 @@ import HojeView from '../components/painel/HojeView';
 import SemanaView from '../components/painel/SemanaView';
 import ConfigView from '../components/painel/ConfigView';
 import HistoricoView from '../components/painel/HistoricoView';
+import DashboardView from '../components/painel/dashboard/DashboardView';
 import ReservaDialog from '../components/painel/ReservaDialog';
 import logo from '../logo.png';
 
@@ -132,12 +133,7 @@ function AdminDashboard() {
           <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={-1}>
             {tab === 'hoje' && <HojeView bookings={bookings} config={config} onStatus={changeStatus} onOpen={setSelected} />}
             {tab === 'semana' && <SemanaView bookings={bookings} config={config} onOpen={setSelected} />}
-            {tab === 'dashboard' && (
-              <div className="panel-well px-6 py-10 text-center">
-                <p className="text-[17px] font-semibold text-ardosia-950">O dashboard ainda está sendo desenhado.</p>
-                <p className="mt-1 text-[15px] text-ardosia-800">Aqui vão aparecer os números das reservas do restaurante.</p>
-              </div>
-            )}
+            {tab === 'dashboard' && <DashboardView bookings={bookings} config={config} />}
             {tab === 'config' && <ConfigView config={config} usingDb={usingDb} onSave={saveConfig} onDirtyChange={handleDirty} />}
             {tab === 'historico' && <HistoricoView logs={logs} />}
           </div>
