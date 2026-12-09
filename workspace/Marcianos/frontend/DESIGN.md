@@ -339,6 +339,9 @@ A raised card that reveals once from top to bottom (620ms clip, 10px drop; a 300
 
 ### Owner's Panel
 The panel reuses every part above and adds only what a tool needs.
+- **Tap relief** (booking page): every guest key and the confirm button play a full press on tap (`.neu-tap`, 340ms: down to 94% with the pressed shadow, then back), so even a quick touch shows the key sinking. Under reduced motion only the shadow presses.
+- **Tab thumb** (`.panel-tabs-thumb`): in the panel tabs the Pressed Slate fill is one sunk piece that slides to the chosen tab (360ms, iOS-like curve) while the labels swap colour; it jumps under reduced motion.
+- **Decision keys:** Confirmar is filled Sage (`.panel-btn-confirm`) and Cancelar Brick (`.panel-btn-danger`), with Ground text. Every other row action stays slate.
 - **Panel key** (`.panel-btn`): a 40px key with 14px corners, 14px semibold label. It works like a key: raised at rest, sinks when held, and is filled with Pressed Slate when chosen (`aria-pressed` or `aria-selected`). Filters, weekdays, view tabs and every row action are panel keys.
 - **Panel key primary** (`.panel-btn-primary`): the Night Key fill for the one next step on a row (Confirmar, Chegou). Destructive actions are ordinary keys whose words carry the weight.
 - **Night filters** (`.panel-filter`): the three filters that sort tonight's bookings carry the panel's status tones so they read apart at a glance: Ativas sage green, Pré-reservas ochre, Canceladas e não vieram brick. At rest the label and count take the tone on the ground; chosen, the whole key fills with it (sage and brick carry ground text, ochre carries Deep Ink). Todas stays slate. The count is a plain number, no badge.

@@ -1,4 +1,4 @@
-import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ExternalLink, Loader2, LogOut, TriangleAlert, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { usePainel } from '../components/painel/usePainel';
@@ -34,6 +34,19 @@ function AdminDashboard() {
   const [pendingTab, setPendingTab] = useState(null);
   const leaveRef = useRef(null);
   const tabRefs = useRef({});
+  const tabListRef = useRef(null);
+  // A peça escura das abas desliza até a aba escolhida (em vez de pular de uma para outra)
+  const [thumb, setThumb] = useState(null);
+  useLayoutEffect(() => {
+    const place = () => {
+      const el = tabRefs.current[tab];
+      if (el) setThumb((prev) => ({ x: el.offsetLeft, w: el.offsetWidth, moved: prev !== null }));
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    if (tabListRef.current) ro.observe(tabListRef.current);
+    return () => ro.disconnect();
+  }, [tab]);
 
   useEffect(() => {
     document.title = 'Painel de reservas · Marcianos';
@@ -92,7 +105,15 @@ function AdminDashboard() {
         </div>
 
         <nav className="mx-auto max-w-[1240px] px-5 pb-2 sm:px-8" aria-label="Seções do painel">
-          <div role="tablist" aria-label="Seções do painel" className="panel-tabs scroll-row flex gap-0.5 overflow-x-auto sm:inline-flex sm:gap-1">
+          <div ref={tabListRef} role="tablist" aria-label="Seções do painel" data-sliding={thumb ? '' : undefined} className="panel-tabs scroll-row relative flex gap-0.5 overflow-x-auto sm:inline-flex sm:gap-1">
+            {thumb && (
+              <span
+                className="panel-tabs-thumb"
+                data-moved={thumb.moved ? '' : undefined}
+                style={{ transform: `translateX(${thumb.x}px)`, width: thumb.w }}
+                aria-hidden
+              />
+            )}
             {TABS.map((t, i) => (
               <React.Fragment key={t.id}>
               {t.startsGroup && <span className="panel-tabs-divider" aria-hidden />}

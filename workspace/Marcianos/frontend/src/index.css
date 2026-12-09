@@ -189,6 +189,12 @@ body {
     transform: scale(0.98);
   }
 
+  /* Toque em relevo (BookingPage): afunda fundo e volta à posição de antes, ~340ms */
+  .neu-key.neu-tap,
+  .neu-primary.neu-tap {
+    animation: neu-tap 340ms var(--ease-out-strong);
+  }
+
   .neu-primary:disabled {
     cursor: wait;
     opacity: 0.85;
@@ -363,10 +369,28 @@ body {
     box-shadow: var(--neu-press);
   }
 
-  /* soft e danger: teclas comuns com o texto em tinta; o que pesa é a palavra, não uma cor */
-  .panel-btn-soft,
-  .panel-btn-danger {
+  .panel-btn-soft {
     color: var(--color-ardosia-950);
+  }
+
+  /* Confirmar em Sálvia e Cancelar em Tijolo: as duas decisões sobre uma reserva, nas cores do status */
+  .panel-btn-confirm,
+  .panel-btn-danger {
+    color: var(--color-ardosia-200);
+    box-shadow: -4px -4px 10px rgb(255 255 255 / 0.55), 4px 4px 11px rgb(74 92 106 / 0.55);
+  }
+
+  .panel-btn-confirm { background: var(--color-tone-verde); }
+  .panel-btn-danger { background: var(--color-tone-vermelho); }
+
+  @media (hover: hover) and (pointer: fine) {
+    .panel-btn-confirm:not(:disabled):hover { background: #284e40; color: var(--color-ardosia-200); }
+    .panel-btn-danger:not(:disabled):hover { background: #6e2c2c; color: var(--color-ardosia-200); }
+  }
+
+  .panel-btn-confirm:not(:disabled):active,
+  .panel-btn-danger:not(:disabled):active {
+    box-shadow: var(--neu-press);
   }
 
   /* Abas: um trilho afundado com as teclas dentro */
@@ -397,6 +421,36 @@ body {
   .panel-tabs .panel-btn[aria-checked='true'] {
     background: var(--color-ardosia-800);
     box-shadow: var(--neu-press);
+  }
+
+  /* Abas do painel: a peça afundada desliza por baixo até a aba escolhida.
+     A aba em si fica transparente e só troca a cor do texto, junto com a peça. */
+  .panel-tabs-thumb {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    border-radius: 14px;
+    background: var(--color-ardosia-800);
+    box-shadow: var(--neu-press);
+    pointer-events: none;
+  }
+
+  .panel-tabs-thumb[data-moved] {
+    transition:
+      transform 360ms cubic-bezier(0.32, 0.72, 0, 1),
+      width 360ms cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  .panel-tabs[data-sliding] .panel-btn {
+    position: relative;
+    z-index: 1;
+    transition: color 240ms var(--ease-out-strong);
+  }
+
+  .panel-tabs[data-sliding] .panel-btn[aria-selected='true'] {
+    background: transparent;
+    box-shadow: none;
   }
 
   @media (hover: hover) and (pointer: fine) {
@@ -768,6 +822,13 @@ body {
   .panel-toast {
     animation: pass-fade 200ms ease both;
   }
+  .neu-key.neu-tap,
+  .neu-primary.neu-tap {
+    animation-name: neu-tap-still;
+  }
+  .panel-tabs-thumb[data-moved] {
+    transition: none;
+  }
   .neu-key:not(:disabled):active,
   .neu-primary:not(:disabled):active,
   .panel-btn:not(:disabled):active,
@@ -783,6 +844,19 @@ body {
   .mo-swap {
     animation: pass-fade 200ms ease both;
     animation-delay: 0ms;
+  }
+}
+
+@keyframes neu-tap {
+  35% {
+    transform: scale(0.94) translateY(1px);
+    box-shadow: var(--neu-press);
+  }
+}
+
+@keyframes neu-tap-still {
+  35% {
+    box-shadow: var(--neu-press);
   }
 }
 

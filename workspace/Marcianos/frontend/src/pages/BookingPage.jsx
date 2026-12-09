@@ -5,6 +5,19 @@ import { getAgendaConfig } from '../services/api';
 import { telLink } from '../services/agenda';
 import aiConfig from '../../ai_config.json';
 
+/** Toque em relevo: a tecla afunda e volta, inteira, mesmo num toque rápido (o :active some antes de dar para ver). */
+function tapKey(event) {
+  const key = event.target.closest?.('.neu-key, .neu-primary');
+  if (!key || key.disabled) return;
+  key.classList.remove('neu-tap');
+  void key.offsetWidth; // reinicia a animação em toques seguidos
+  key.classList.add('neu-tap');
+}
+
+function endTap(event) {
+  if (event.animationName === 'neu-tap') event.target.classList.remove('neu-tap');
+}
+
 /** Página pública de reserva: o widget, e embaixo o essencial para chegar ao Marcianos. */
 function BookingPage() {
   const [info, setInfo] = useState({
@@ -21,7 +34,7 @@ function BookingPage() {
   }, []);
 
   return (
-    <div className="neu-root min-h-dvh">
+    <div className="neu-root min-h-dvh" onPointerDown={tapKey} onAnimationEnd={endTap}>
       <main>
         <ReservaWidget />
       </main>

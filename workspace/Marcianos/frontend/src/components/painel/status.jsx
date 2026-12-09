@@ -17,7 +17,7 @@ export function actionsFor(booking) {
   switch (booking.status) {
     case STATUS.PRE_RESERVA:
       return [
-        { status: STATUS.CONFIRMADA, label: 'Confirmar', tone: 'primary' },
+        { status: STATUS.CONFIRMADA, label: 'Confirmar', tone: 'confirm' },
         { status: STATUS.CANCELADA, label: 'Cancelar', tone: 'danger' },
       ];
     case STATUS.CONFIRMADA:
@@ -44,6 +44,7 @@ export function actionsFor(booking) {
 
 export const toneClass = {
   primary: 'panel-btn-primary',
+  confirm: 'panel-btn-confirm',
   soft: 'panel-btn-soft',
   ghost: '',
   danger: 'panel-btn-danger',
