@@ -8,6 +8,7 @@ import ConfigView from '../components/painel/ConfigView';
 import HistoricoView from '../components/painel/HistoricoView';
 import DashboardView from '../components/painel/dashboard/DashboardView';
 import ReservaDialog from '../components/painel/ReservaDialog';
+import GuestDialog from '../components/painel/GuestDialog';
 import logo from '../logo.png';
 
 // Duas famílias: o serviço (Hoje, Semana, Dashboard) e a gestão (Configurações, Histórico), separadas por um sulco
@@ -27,6 +28,7 @@ function AdminDashboard() {
 
   const [tab, setTab] = useState('hoje');
   const [selected, setSelected] = useState(null);
+  const [guestPhone, setGuestPhone] = useState(null);
   const [configDirty, setConfigDirty] = useState(false);
   const [pendingTab, setPendingTab] = useState(null);
   const leaveRef = useRef(null);
@@ -133,14 +135,23 @@ function AdminDashboard() {
           <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={-1}>
             {tab === 'hoje' && <HojeView bookings={bookings} config={config} onStatus={changeStatus} onOpen={setSelected} />}
             {tab === 'semana' && <SemanaView bookings={bookings} config={config} onOpen={setSelected} />}
-            {tab === 'dashboard' && <DashboardView bookings={bookings} config={config} />}
+            {tab === 'dashboard' && <DashboardView bookings={bookings} config={config} onGuest={setGuestPhone} />}
             {tab === 'config' && <ConfigView config={config} usingDb={usingDb} onSave={saveConfig} onDirtyChange={handleDirty} />}
             {tab === 'historico' && <HistoricoView logs={logs} />}
           </div>
         )}
       </main>
 
-      <ReservaDialog booking={selectedBooking} onClose={() => setSelected(null)} onStatus={changeStatus} />
+      <ReservaDialog booking={selectedBooking} onClose={() => setSelected(null)} onStatus={changeStatus} onGuest={setGuestPhone} />
+      <GuestDialog
+        bookings={bookings}
+        phone={guestPhone}
+        onClose={() => setGuestPhone(null)}
+        onOpenBooking={(b) => {
+          setGuestPhone(null);
+          setSelected(b);
+        }}
+      />
 
       <dialog ref={leaveRef} className="panel-dialog m-auto" aria-labelledby="leave-title" onClose={() => setPendingTab(null)}>
         <div className="p-6">

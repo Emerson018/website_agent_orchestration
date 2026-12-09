@@ -56,3 +56,49 @@ export function summary(bookings, range, today = new Date()) {
     preEsperando: bookings.filter((b) => b.status === STATUS.PRE_RESERVA && b.data >= todayKey).length,
   };
 }
+
+/** Chave do Cliente da Reserva: o WhatsApp só com dígitos, sem o DDI do Brasil. Null quando não há número. */
+export function guestKey(phone) {
+  let digits = String(phone || '').replace(/\D/g, '');
+  if (digits.length > 11 && digits.startsWith('55')) digits = digits.slice(2);
+  return digits.length >= 8 ? digits : null;
+}
+
+const byNewest = (a, b) => (b.data + b.horario).localeCompare(a.data + a.horario);
+
+function profileOf(key, own, todayKey) {
+  const reservas = [...own].sort(byNewest);
+  const visitas = reservas.filter((r) => isVisita(r, todayKey));
+  return {
+    key,
+    nome: reservas.find((r) => r.nome)?.nome || '',
+    telefone: reservas.find((r) => r.telefone)?.telefone || '',
+    visitas: visitas.length,
+    faltas: reservas.filter((r) => r.status === STATUS.NAO_VEIO).length,
+    cancelamentos: reservas.filter((r) => r.status === STATUS.CANCELADA).length,
+    mediaPessoas: visitas.length ? visitas.reduce((s, r) => s + (Number(r.pessoas) || 0), 0) / visitas.length : null,
+    primeiraVisita: visitas.length ? visitas[visitas.length - 1].data : null,
+    ultimaVisita: visitas.length ? visitas[0].data : null,
+    reservas,
+  };
+}
+
+/** Todas as fichas, uma por Cliente da Reserva. Reservas sem WhatsApp ficam de fora. */
+export function guestProfiles(bookings, today = new Date()) {
+  const todayKey = toDateKey(today);
+  const groups = new Map();
+  bookings.forEach((b) => {
+    const key = guestKey(b.telefone);
+    if (!key) return;
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(b);
+  });
+  return [...groups].map(([key, own]) => profileOf(key, own, todayKey));
+}
+
+/** A ficha de uma pessoa a partir do WhatsApp de qualquer reserva dela. */
+export function guestProfile(bookings, phone, today = new Date()) {
+  const key = guestKey(phone);
+  if (!key) return null;
+  return profileOf(key, bookings.filter((b) => guestKey(b.telefone) === key), toDateKey(today));
+}

@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
-import { MessageCircle, Phone, X } from 'lucide-react';
+import { MessageCircle, Phone, UserRound, X } from 'lucide-react';
 import { longDateLabel, pessoasLabel, shortDateLabel, telLink, whatsappLink } from '../../services/agenda';
 import { StatusPill, actionsFor, toneClass } from './status';
 
 /** Detalhes de uma reserva, com todas as mudanças de status. Usa o <dialog> nativo: Esc fecha e o foco fica preso. */
-export default function ReservaDialog({ booking, onClose, onStatus }) {
+export default function ReservaDialog({ booking, onClose, onStatus, onGuest }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -67,8 +67,21 @@ export default function ReservaDialog({ booking, onClose, onStatus }) {
             )}
           </dl>
 
-          {(wa || tel) && (
+          {(wa || tel || onGuest) && (
             <div className="mt-5 flex flex-wrap gap-3">
+              {onGuest && booking.telefone && (
+                <button
+                  type="button"
+                  className="panel-btn"
+                  onClick={() => {
+                    const phone = booking.telefone;
+                    ref.current.close();
+                    onGuest(phone);
+                  }}
+                >
+                  <UserRound className="size-4" aria-hidden /> Ver cliente
+                </button>
+              )}
               {wa && (
                 <a href={wa} target="_blank" rel="noreferrer" className="panel-btn panel-btn-soft">
                   <MessageCircle className="size-4" aria-hidden /> Conversar no WhatsApp
