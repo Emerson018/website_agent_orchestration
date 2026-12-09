@@ -146,7 +146,7 @@ const SOLUCOES = [
     titulo: 'Agenda',
     resumo: 'Para quem trabalha com horário marcado.',
     problema:
-      'Combinar horário por mensagem toma o seu dia, e quem escreve fora do expediente fica esperando resposta.',
+      'Marcar horário por mensagem toma o seu tempo e deixa o cliente esperando.',
     solucao:
       'O cliente escolhe o serviço, o dia e um horário livre pelo celular, a qualquer hora. Você confirma ou cancela cada um num painel só seu.',
     ideal: 'Barbearias, salões, clínicas, estúdios e espaços de massagem.',
