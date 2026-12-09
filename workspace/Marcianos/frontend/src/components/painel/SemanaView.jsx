@@ -3,12 +3,12 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { STATUS, dayMonth, ocupaLugar, pessoasLabel, toDateKey, weekdayLong } from '../../services/agenda';
 import { StatusPill } from './status';
 
-const DOT = {
-  [STATUS.CONFIRMADA]: 'bg-st-confirmada-ink',
-  [STATUS.PRE_RESERVA]: 'bg-st-pre-ink',
-  [STATUS.CHEGOU]: 'bg-st-chegou-ink',
-  [STATUS.NAO_VEIO]: 'bg-st-naoveio-ink',
-  [STATUS.CANCELADA]: 'bg-st-cancelada-ink',
+// Cada reserva da semana leva o tom do seu status; chegou fica na ardósia
+const TONE = {
+  [STATUS.CONFIRMADA]: 'verde',
+  [STATUS.PRE_RESERVA]: 'amarelo',
+  [STATUS.NAO_VEIO]: 'vermelho',
+  [STATUS.CANCELADA]: 'vermelho',
 };
 
 function mondayOf(date) {
@@ -45,13 +45,13 @@ export default function SemanaView({ bookings, config, onOpen }) {
     <section aria-labelledby="semana-title" className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <button type="button" className="panel-btn panel-btn-ghost size-10 px-0" onClick={() => shiftWeek(-1)} aria-label="Semana anterior">
+          <button type="button" className="panel-btn size-10 px-0" onClick={() => shiftWeek(-1)} aria-label="Semana anterior">
             <ChevronLeft className="size-5" aria-hidden />
           </button>
-          <h2 id="semana-title" className="text-xl font-bold tracking-[-0.01em] sm:text-2xl">
+          <h2 id="semana-title" className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 sm:text-[30px]">
             Semana de {dayMonth(days[0])} a {dayMonth(days[6])}
           </h2>
-          <button type="button" className="panel-btn panel-btn-ghost size-10 px-0" onClick={() => shiftWeek(1)} aria-label="Próxima semana">
+          <button type="button" className="panel-btn size-10 px-0" onClick={() => shiftWeek(1)} aria-label="Próxima semana">
             <ChevronRight className="size-5" aria-hidden />
           </button>
         </div>
@@ -62,7 +62,7 @@ export default function SemanaView({ bookings, config, onOpen }) {
         )}
       </div>
 
-      <ol className="grid gap-3 lg:grid-cols-7 lg:gap-2">
+      <ol className="grid gap-4 lg:grid-cols-7 lg:gap-3">
         {days.map((d) => {
           const key = toDateKey(d);
           const open = (config.dias_funcionamento || []).includes(d.getDay());
@@ -72,41 +72,40 @@ export default function SemanaView({ bookings, config, onOpen }) {
           return (
             <li
               key={key}
-              className={`flex min-w-0 flex-col rounded-[18px] border p-3 ${
-                isToday ? 'border-mint-strong bg-panel-sheet' : open ? 'border-panel-line bg-panel-sheet' : 'border-panel-line bg-panel-sunken/60'
-              }`}
+              aria-current={isToday ? 'date' : undefined}
+              className={`flex min-w-0 flex-col p-3 ${open || items.length > 0 ? 'neu-card rounded-[22px]' : 'panel-well'} ${isToday ? 'ring-2 ring-ardosia-800 ring-offset-4 ring-offset-ardosia-200' : ''}`}
             >
               <div className="flex items-baseline justify-between gap-2 lg:flex-col lg:items-start lg:gap-0">
-                <h3 className="text-[15px] font-bold">
-                  {weekdayLong(d)} <span className="font-normal text-panel-ink-soft">{dayMonth(d)}</span>
+                <h3 className="text-[15px] font-semibold text-ardosia-950">
+                  {weekdayLong(d)} <span className="font-normal text-ardosia-800">{dayMonth(d)}</span>
                 </h3>
-                <p className="text-[13px] text-panel-ink-soft">
+                <p className="text-[13px] text-ardosia-800">
                   {!open && items.length === 0 ? 'Fechado' : items.length === 0 ? 'Sem reservas' : pessoasLabel(people)}
                 </p>
               </div>
               {items.length > 0 && (
-                <ul className="mt-3 space-y-1.5">
+                <ul className="mt-3 space-y-2">
                   {items.map((b) => (
                     <li key={b.id}>
                       <button
                         type="button"
                         onClick={() => onOpen(b)}
-                        className="block w-full min-w-0 rounded-xl bg-panel-bg px-2.5 py-2 text-left text-[13px] hover:bg-mint-soft"
+                        data-tone={TONE[b.status]}
+                        className="panel-week-item block w-full min-w-0 rounded-[14px] px-2.5 py-2 text-left text-[13px]"
                       >
                         {/* Horário e pessoas numa linha, o nome inteiro na de baixo: a coluna estreita não corta o nome */}
                         <span className="flex items-center gap-2">
-                          <span className={`size-2 shrink-0 rounded-full ${DOT[b.status]}`} aria-hidden />
                           <span className="font-semibold">{b.horario}</span>
-                          <span className="ml-auto shrink-0 text-panel-ink-soft">{pessoasLabel(b.pessoas)}</span>
+                          <span className="ml-auto shrink-0 opacity-85">{pessoasLabel(b.pessoas)}</span>
                         </span>
-                        <span className={`mt-0.5 block break-words pl-4 ${b.status === STATUS.CANCELADA ? 'line-through' : ''}`}>
+                        <span className={`mt-0.5 block break-words ${b.status === STATUS.CANCELADA ? 'line-through' : ''}`}>
                           {b.nome || 'Nome não informado'}
                         </span>
-                        {/* Status com palavra, não só cor; "Confirmada" é o normal e fica só no ponto e no leitor de tela */}
+                        {/* Status com palavra, não só cor; "Confirmada" é o normal e fica só na cor e no leitor de tela */}
                         {b.status === STATUS.CONFIRMADA ? (
                           <span className="sr-only">, {b.status}</span>
                         ) : (
-                          <StatusPill status={b.status} className="ml-4 mt-1.5 px-2 py-0.5 text-[12px]" />
+                          <StatusPill status={b.status} className="mt-1.5 px-2 py-0.5 text-[12px]" />
                         )}
                       </button>
                     </li>
@@ -118,10 +117,10 @@ export default function SemanaView({ bookings, config, onOpen }) {
         })}
       </ol>
 
-      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-panel-ink-soft" aria-label="Legenda das cores">
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ardosia-800" aria-label="Legenda das cores">
         {Object.values(STATUS).map((s) => (
           <li key={s} className="flex items-center gap-1.5">
-            <span className={`size-2 rounded-full ${DOT[s]}`} aria-hidden /> {s}
+            <span data-status={s} className="st-swatch" aria-hidden /> {s}
           </li>
         ))}
       </ul>

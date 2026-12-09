@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ExternalLink, Loader2, LogOut, X } from 'lucide-react';
+import { ExternalLink, Loader2, LogOut, TriangleAlert, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { usePainel } from '../components/painel/usePainel';
 import HojeView from '../components/painel/HojeView';
@@ -9,10 +9,12 @@ import HistoricoView from '../components/painel/HistoricoView';
 import ReservaDialog from '../components/painel/ReservaDialog';
 import logo from '../logo.png';
 
+// Duas famílias: o serviço (Hoje, Semana, Dashboard) e a gestão (Configurações, Histórico), separadas por um sulco
 const TABS = [
   { id: 'hoje', label: 'Hoje' },
   { id: 'semana', label: 'Semana' },
-  { id: 'config', label: 'Configurações' },
+  { id: 'dashboard', label: 'Dashboard' },
+  { id: 'config', label: 'Configurações', startsGroup: true },
   { id: 'historico', label: 'Histórico' },
 ];
 
@@ -59,37 +61,38 @@ function AdminDashboard() {
   const handleDirty = useCallback((d) => setConfigDirty(d), []);
 
   return (
-    <div className="panel-root min-h-dvh font-sans">
+    <div className="neu-root panel-root min-h-dvh">
       {isDevSession && (
-        <p className="bg-st-pre-bg px-4 py-2 text-center text-sm font-medium text-st-pre-ink">
+        <p className="bg-ardosia-900 px-4 py-2 text-center text-sm font-medium text-ardosia-200">
           Modo de desenvolvimento: você entrou sem senha. No site publicado, o painel pede e-mail e senha.
         </p>
       )}
 
-      <header className="border-b border-panel-line bg-panel-bg">
-        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header>
+        <div className="mx-auto flex max-w-[1240px] items-center justify-between gap-3 px-5 pb-4 pt-5 sm:px-8">
           <div className="flex min-w-0 items-center gap-3">
-            <img src={logo} alt="" width="40" height="40" className="size-10 rounded-xl object-cover" />
+            <img src={logo} alt="" width="44" height="44" className="size-11 rounded-[14px] object-cover shadow-[var(--neu-raise-sm)]" />
             <div className="min-w-0">
-              <p className="font-display text-[15px] font-bold uppercase leading-tight tracking-[0.06em]">{config?.app_name || 'Marcianos'}</p>
-              <p className="truncate text-[13px] text-panel-ink-soft">Painel de reservas</p>
+              <p className="text-[17px] font-semibold leading-tight text-ardosia-950">{config?.app_name || 'Marcianos'}</p>
+              <p className="truncate text-[14px] text-ardosia-800">Painel de reservas</p>
             </div>
           </div>
-          <div className="flex items-center gap-2">
-            <a href="/" target="_blank" rel="noreferrer" className="panel-btn panel-btn-ghost hidden sm:inline-flex">
+          <div className="flex items-center gap-3">
+            <a href="/" target="_blank" rel="noreferrer" className="panel-btn hidden sm:inline-flex">
               <ExternalLink className="size-4" aria-hidden /> Página de reserva
             </a>
-            <button type="button" className="panel-btn panel-btn-ghost" onClick={logout}>
+            <button type="button" className="panel-btn" onClick={logout}>
               <LogOut className="size-4" aria-hidden /> Sair
             </button>
           </div>
         </div>
 
-        <nav className="mx-auto max-w-[1240px] px-4 pb-3 sm:px-6" aria-label="Seções do painel">
-          <div role="tablist" aria-label="Seções do painel" className="scroll-row -mx-1 flex gap-1 overflow-x-auto rounded-full bg-panel-sunken p-1 sm:inline-flex">
+        <nav className="mx-auto max-w-[1240px] px-5 pb-2 sm:px-8" aria-label="Seções do painel">
+          <div role="tablist" aria-label="Seções do painel" className="panel-tabs scroll-row flex gap-0.5 overflow-x-auto sm:inline-flex sm:gap-1">
             {TABS.map((t, i) => (
+              <React.Fragment key={t.id}>
+              {t.startsGroup && <span className="panel-tabs-divider" aria-hidden />}
               <button
-                key={t.id}
                 ref={(el) => (tabRefs.current[t.id] = el)}
                 type="button"
                 role="tab"
@@ -99,30 +102,29 @@ function AdminDashboard() {
                 tabIndex={tab === t.id ? 0 : -1}
                 onClick={() => goTo(t.id)}
                 onKeyDown={(e) => onTabKey(e, i)}
-                className={`relative min-h-10 shrink-0 rounded-full px-3 text-[14px] font-semibold transition-colors sm:px-4 sm:text-[15px] ${
-                  tab === t.id ? 'bg-mint text-mint-deep' : 'text-panel-ink-soft hover:text-panel-ink'
-                }`}
+                className="panel-btn relative shrink-0 px-2.5 sm:px-5 sm:text-[15px]"
               >
                 {t.label}
                 {t.id === 'config' && configDirty && (
-                  <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-st-pre-ink" aria-label="(alterações não salvas)" />
+                  <span className="absolute right-1.5 top-1.5 size-2 rounded-full bg-current" aria-label="(alterações não salvas)" />
                 )}
               </button>
+              </React.Fragment>
             ))}
           </div>
         </nav>
       </header>
 
-      <main className="mx-auto max-w-[1240px] px-4 py-6 sm:px-6">
+      <main className="mx-auto max-w-[1240px] px-5 pb-10 pt-6 sm:px-8">
         {loading ? (
-          <p className="flex items-center gap-2 text-[15px] text-panel-ink-soft" role="status">
+          <p className="flex items-center gap-2 text-[15px] text-ardosia-800" role="status">
             <Loader2 className="size-4 animate-spin" aria-hidden /> Carregando as reservas…
           </p>
         ) : loadError || !config ? (
-          <div role="alert" className="rounded-[20px] bg-st-naoveio-bg p-5 text-st-naoveio-ink">
-            <p className="font-semibold">Não foi possível carregar as reservas.</p>
-            <p className="mt-1 text-[15px]">Confira a internet e tente de novo.</p>
-            <button type="button" className="panel-btn panel-btn-ghost mt-3" onClick={reload}>
+          <div role="alert" className="neu-card mo-drop p-5 sm:p-6">
+            <p className="flex items-center gap-2 text-[17px] font-semibold"><TriangleAlert className="size-5 shrink-0" aria-hidden />Não foi possível carregar as reservas.</p>
+            <p className="mt-1 text-[15px] text-ardosia-800">Confira a internet e tente de novo.</p>
+            <button type="button" className="panel-btn mt-4" onClick={reload}>
               Tentar de novo
             </button>
           </div>
@@ -130,6 +132,12 @@ function AdminDashboard() {
           <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={-1}>
             {tab === 'hoje' && <HojeView bookings={bookings} config={config} onStatus={changeStatus} onOpen={setSelected} />}
             {tab === 'semana' && <SemanaView bookings={bookings} config={config} onOpen={setSelected} />}
+            {tab === 'dashboard' && (
+              <div className="panel-well px-6 py-10 text-center">
+                <p className="text-[17px] font-semibold text-ardosia-950">O dashboard ainda está sendo desenhado.</p>
+                <p className="mt-1 text-[15px] text-ardosia-800">Aqui vão aparecer os números das reservas do restaurante.</p>
+              </div>
+            )}
             {tab === 'config' && <ConfigView config={config} usingDb={usingDb} onSave={saveConfig} onDirtyChange={handleDirty} />}
             {tab === 'historico' && <HistoricoView logs={logs} />}
           </div>
@@ -140,12 +148,12 @@ function AdminDashboard() {
 
       <dialog ref={leaveRef} className="panel-dialog m-auto" aria-labelledby="leave-title" onClose={() => setPendingTab(null)}>
         <div className="p-6">
-          <h2 id="leave-title" className="text-xl font-bold">
+          <h2 id="leave-title" className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">
             Sair sem salvar?
           </h2>
-          <p className="mt-2 text-[15px] text-panel-ink-soft">As alterações nas configurações ainda não foram salvas e vão se perder.</p>
-          <div className="mt-6 flex flex-wrap justify-end gap-2">
-            <button type="button" className="panel-btn panel-btn-ghost" onClick={() => leaveRef.current.close()}>
+          <p className="mt-2 text-[15px] text-ardosia-800">As alterações nas configurações ainda não foram salvas e vão se perder.</p>
+          <div className="mt-6 flex flex-wrap justify-end gap-3">
+            <button type="button" className="panel-btn" onClick={() => leaveRef.current.close()}>
               Continuar editando
             </button>
             <button
@@ -170,15 +178,14 @@ function AdminDashboard() {
           <div
             key={t.id}
             role={t.tone === 'error' ? 'alert' : 'status'}
-            className={`panel-toast pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-2xl px-4 py-3 shadow-[0_14px_34px_-14px_rgb(29_40_38/0.5)] ${
-              t.tone === 'error' ? 'bg-st-naoveio-ink text-white' : 'bg-panel-ink text-white'
-            } ${tab === 'config' && configDirty ? 'mb-20' : ''}`}
+            className={`panel-toast panel-plate pointer-events-auto flex w-full max-w-[520px] items-center gap-3 px-4 py-3 ${tab === 'config' && configDirty ? 'mb-20' : ''}`}
           >
-            <p className="min-w-0 flex-1 text-[15px]">{t.message}</p>
+            {t.tone === 'error' && <TriangleAlert className="size-5 shrink-0" aria-hidden />}
+            <p className={`min-w-0 flex-1 text-[15px] ${t.tone === 'error' ? 'font-semibold' : ''}`}>{t.message}</p>
             {t.action && (
               <button
                 type="button"
-                className="panel-btn bg-mint text-mint-deep"
+                className="panel-btn"
                 onClick={() => {
                   t.action.run();
                   dismissToast(t.id);
@@ -187,7 +194,7 @@ function AdminDashboard() {
                 {t.action.label}
               </button>
             )}
-            <button type="button" className="grid size-9 place-items-center rounded-full hover:bg-white/10" onClick={() => dismissToast(t.id)} aria-label="Fechar aviso">
+            <button type="button" className="grid size-9 place-items-center rounded-[12px] transition-colors hover:bg-ardosia-800" onClick={() => dismissToast(t.id)} aria-label="Fechar aviso">
               <X className="size-4" aria-hidden />
             </button>
           </div>

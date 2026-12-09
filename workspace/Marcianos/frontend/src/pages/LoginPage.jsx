@@ -1,6 +1,6 @@
 import React, { useEffect, useId, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { Loader2 } from 'lucide-react';
+import { Loader2, TriangleAlert } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import logo from '../logo.png';
 
@@ -39,23 +39,23 @@ function LoginPage() {
   };
 
   return (
-    <div className="panel-root grid min-h-dvh place-items-center px-4 py-10">
+    <div className="neu-root panel-root grid min-h-dvh place-items-center px-4 py-10">
       <main className="w-full max-w-[400px]">
-        <div className="mb-6 flex items-center gap-3">
-          <img src={logo} alt="" width="48" height="48" className="size-12 rounded-2xl object-cover" />
+        <div className="mb-8 flex items-center gap-3">
+          <img src={logo} alt="" width="48" height="48" className="size-12 rounded-[14px] object-cover shadow-[var(--neu-raise-sm)]" />
           <div>
-            <p className="font-display text-[15px] font-bold uppercase tracking-[0.06em]">Marcianos</p>
-            <p className="text-sm text-panel-ink-soft">Painel de reservas</p>
+            <p className="text-[17px] font-semibold leading-tight text-ardosia-950">Marcianos</p>
+            <p className="text-[14px] text-ardosia-800">Painel de reservas</p>
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="rounded-[24px] border border-panel-line bg-panel-sheet p-6">
-          <h1 className="text-2xl font-bold tracking-[-0.01em]">Entrar no painel</h1>
-          <p className="mt-1 text-[15px] text-panel-ink-soft">Entre com o e-mail e a senha do dono do Marcianos.</p>
+        <form onSubmit={handleSubmit} noValidate className="neu-card p-6 sm:p-7">
+          <h1 className="text-[30px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950">Entrar no painel</h1>
+          <p className="mt-1 text-[15px] text-ardosia-800">Entre com o e-mail e a senha do dono do Marcianos.</p>
 
-          <div className="mt-6 space-y-4">
+          <div className="mt-6 space-y-5">
             <div>
-              <label htmlFor={`${uid}-email`} className="mb-1.5 block text-sm font-semibold">
+              <label htmlFor={`${uid}-email`} className="mb-2 block text-[14px] font-medium text-ardosia-950">
                 E-mail
               </label>
               <input
@@ -64,13 +64,13 @@ function LoginPage() {
                 autoComplete="username"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="panel-field"
+                className="neu-field"
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? `${uid}-error` : undefined}
               />
             </div>
             <div>
-              <label htmlFor={`${uid}-password`} className="mb-1.5 block text-sm font-semibold">
+              <label htmlFor={`${uid}-password`} className="mb-2 block text-[14px] font-medium text-ardosia-950">
                 Senha
               </label>
               <input
@@ -79,7 +79,7 @@ function LoginPage() {
                 autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="panel-field"
+                className="neu-field"
                 aria-invalid={Boolean(error)}
                 aria-describedby={error ? `${uid}-error` : undefined}
               />
@@ -87,21 +87,22 @@ function LoginPage() {
           </div>
 
           {error && (
-            <p id={`${uid}-error`} role="alert" className="mt-4 rounded-xl bg-st-naoveio-bg px-3 py-2 text-sm font-medium text-st-naoveio-ink">
+            <p id={`${uid}-error`} role="alert" className="mo-drop mt-4 flex items-start gap-2 text-sm font-semibold text-ardosia-950">
+              <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden />
               {error}
             </p>
           )}
 
-          <button type="submit" disabled={sending} className="panel-btn panel-btn-primary mt-6 h-12 w-full text-[15px]">
+          <button type="submit" disabled={sending} className="neu-primary mt-7 h-14 w-full text-[16px] font-semibold">
             {sending && <Loader2 className="size-4 animate-spin" aria-hidden />}
             {sending ? 'Entrando…' : 'Entrar'}
           </button>
         </form>
 
         {import.meta.env.DEV && (
-          <div className="mt-4 rounded-2xl border border-dashed border-panel-line-strong p-4 text-sm text-panel-ink-soft">
+          <div className="panel-well mt-8 p-5 text-sm text-ardosia-800">
             <p>
-              <strong className="text-panel-ink">Só no computador de desenvolvimento:</strong> entre sem senha para testar o painel. Este botão não
+              <strong className="font-semibold text-ardosia-950">Só no computador de desenvolvimento:</strong> entre sem senha para testar o painel. Este botão não
               existe no site publicado.
             </p>
             <button
@@ -110,7 +111,7 @@ function LoginPage() {
                 loginDev();
                 navigate(target, { replace: true });
               }}
-              className="panel-btn panel-btn-ghost mt-3"
+              className="panel-btn mt-4"
             >
               Entrar em modo de desenvolvimento
             </button>

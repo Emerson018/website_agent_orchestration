@@ -153,8 +153,16 @@ _Avoid_: Flashy animations, page effects
 ### Scheduling & Client Applications
 
 **Booking**:
-A customer appointment for a specific date, time slot, and service (`agendamentos_base`), progressing through `Confirmado`, `Em andamento`, `Finalizado`, and `Cancelado`.
-_Avoid_: Reservation, event, order
+A table or appointment a Cliente da Reserva books at an establishment for one date, time slot and party size. Its status is one of: Confirmada (booked and holding a place), Pré-reserva (a group of 6 or more, waiting for the owner to confirm), Chegou (the party arrived), Não veio (the party did not show up) or Cancelada (never deleted; it stays in the history and can be reactivated).
+_Avoid_: Reservation, event, order, appointment
+
+**Cliente da Reserva (Guest)**:
+The person who books at an establishment, recognised by their WhatsApp number: two Bookings with the same number are the same person, whatever names they typed. Distinct from the Aether client, which is the business itself. Owner-facing screens may simply say "Clientes".
+_Avoid_: Client (alone), customer, user
+
+**Visita (Visit)**:
+A past Booking of a Cliente da Reserva that counts as having come: status Chegou, or Confirmada with its date already passed (owners do not always mark arrivals). Não veio, Cancelada and an unconfirmed Pré-reserva are not Visitas.
+_Avoid_: Check-in, attendance
 
 **Schedule Configuration**:
 The operating rules of an establishment (`configuracao_agenda`), defining active weekdays, bookable time slots, and per-slot capacity (`vagas_padrao`).

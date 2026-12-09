@@ -12,28 +12,28 @@ export default function ReservaRow({ booking, onStatus, onOpen }) {
   const tel = telLink(booking.telefone);
 
   return (
-    <li className={`flex flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:gap-4 ${closed ? 'opacity-70' : ''}`}>
+    <li className={`flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 ${closed ? 'opacity-75' : ''}`}>
       <button
         type="button"
         onClick={() => onOpen(booking)}
-        className="min-w-0 flex-1 rounded-lg text-left"
+        className="min-w-0 flex-1 rounded-[14px] text-left"
         aria-label={`Ver detalhes da reserva de ${booking.nome || 'cliente sem nome'}`}
       >
         <span className="flex flex-wrap items-center gap-2">
           {booking.nome ? (
-            <span className={`text-[16px] font-semibold ${booking.status === STATUS.CANCELADA ? 'line-through' : ''}`}>{booking.nome}</span>
+            <span className={`text-[16px] font-semibold text-ardosia-950 ${booking.status === STATUS.CANCELADA ? 'line-through' : ''}`}>{booking.nome}</span>
           ) : (
-            <span className="inline-flex items-center gap-1.5 text-[16px] font-semibold text-st-pre-ink">
+            <span className="inline-flex items-center gap-1.5 text-[16px] font-bold text-ardosia-950">
               <TriangleAlert className="size-4" aria-hidden /> Nome não informado
             </span>
           )}
           <StatusPill status={booking.status} />
         </span>
-        <span className="mt-1 block text-[14px] text-panel-ink-soft">
+        <span className="mt-1 block text-[14px] text-ardosia-800">
           {pessoasLabel(booking.pessoas)}
           {booking.telefone ? ` · ${booking.telefone}` : ' · telefone não informado'}
         </span>
-        {booking.observacoes && <span className="mt-1 block text-[14px] text-panel-ink">“{booking.observacoes}”</span>}
+        {booking.observacoes && <span className="mt-1 block text-[14px] text-ardosia-950">“{booking.observacoes}”</span>}
       </button>
 
       <div className="flex flex-wrap items-center gap-2">
@@ -43,17 +43,17 @@ export default function ReservaRow({ booking, onStatus, onOpen }) {
           </button>
         )}
         {wa && (
-          <a href={wa} target="_blank" rel="noreferrer" className="panel-btn panel-btn-ghost" aria-label={`WhatsApp de ${booking.nome || 'cliente'}`}>
+          <a href={wa} target="_blank" rel="noreferrer" className="panel-btn" aria-label={`WhatsApp de ${booking.nome || 'cliente'}`}>
             <MessageCircle className="size-4" aria-hidden />
             <span className="hidden sm:inline">WhatsApp</span>
           </a>
         )}
         {tel && (
-          <a href={tel} className="panel-btn panel-btn-ghost px-3" aria-label={`Ligar para ${booking.nome || 'cliente'}`}>
+          <a href={tel} className="panel-btn px-3" aria-label={`Ligar para ${booking.nome || 'cliente'}`}>
             <Phone className="size-4" aria-hidden />
           </a>
         )}
-        <button type="button" className="panel-btn panel-btn-ghost" onClick={() => onOpen(booking)}>
+        <button type="button" className="panel-btn" onClick={() => onOpen(booking)}>
           Mais
         </button>
       </div>

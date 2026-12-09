@@ -1,5 +1,5 @@
 import { supabase } from '../lib/supabase';
-import { GRUPO_GRANDE, STATUS, normalizeStatus } from './agenda';
+import { GRUPO_GRANDE, MAX_NOME, MAX_OBSERVACAO, STATUS, normalizeStatus } from './agenda';
 
 // O app usa as tabelas do Supabase quando existem; senão guarda tudo no navegador (modo local).
 let useDatabase = true;
@@ -175,7 +175,13 @@ export async function getOcupacao() {
  * Cria a reserva. Grupos a partir de GRUPO_GRANDE pessoas viram pré-reserva.
  * @param {{name: string, phone: string, guests: number, date: string, time: string, notes?: string}} input
  */
-export async function createAgendamento(input) {
+export async function createAgendamento(rawInput) {
+  // O limite vale mesmo se o campo for burlado no navegador
+  const input = {
+    ...rawInput,
+    name: String(rawInput.name || '').trim().slice(0, MAX_NOME),
+    notes: String(rawInput.notes || '').trim().slice(0, MAX_OBSERVACAO),
+  };
   await checkDb();
   const pessoas = Number(input.guests) || 1;
   const status = pessoas >= GRUPO_GRANDE ? STATUS.PRE_RESERVA : STATUS.CONFIRMADA;

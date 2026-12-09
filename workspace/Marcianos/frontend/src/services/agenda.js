@@ -15,6 +15,10 @@ export const GRUPO_GRANDE = 6;
 /** Maior grupo que o widget aceita reservar sozinho. */
 export const MAX_PESSOAS = 20;
 
+/** Tamanho máximo do nome da reserva e da observação do cliente. */
+export const MAX_NOME = 20;
+export const MAX_OBSERVACAO = 100;
+
 // Valores antigos do banco e do modo local, traduzidos para o vocabulário novo
 const LEGACY_STATUS = {
   Agendado: STATUS.CONFIRMADA,

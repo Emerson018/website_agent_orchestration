@@ -3,6 +3,8 @@ import { CircleAlert, Loader2, Minus, Plus, TriangleAlert } from 'lucide-react';
 import { createAgendamento, getAgendaConfig, getOcupacao, trackPageAccess } from '../../services/api';
 import {
   GRUPO_GRANDE,
+  MAX_NOME,
+  MAX_OBSERVACAO,
   MAX_PESSOAS,
   STATUS,
   dayMonth,
@@ -409,17 +411,20 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                   id={ids.name}
                   type="text"
                   autoComplete="name"
-                  maxLength={60}
+                  maxLength={MAX_NOME}
                   value={name}
                   onChange={(e) => {
                     setName(e.target.value);
                     if (errors.name) setErrors((x) => ({ ...x, name: undefined }));
                   }}
                   aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? ids.nameError : undefined}
+                  aria-describedby={errors.name ? `${ids.nameError} ${ids.name}-count` : `${ids.name}-count`}
                   placeholder="Como devemos chamar você"
                   className="neu-field"
                 />
+                <p id={`${ids.name}-count`} className="mt-1.5 text-right text-xs tabular-nums text-ardosia-800">
+                  {name.length}/{MAX_NOME}
+                </p>
                 <FieldError id={ids.nameError} message={errors.name} />
               </div>
               <div>
@@ -467,14 +472,14 @@ export default function ReservaWidget({ headingLevel = 'h1' }) {
                       <textarea
                         id={ids.notes}
                         rows={2}
-                        maxLength={200}
+                        maxLength={MAX_OBSERVACAO}
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Aniversário, alergia, cadeirinha para criança…"
                         className="neu-field resize-none"
                       />
-                      <p className="mt-1.5 text-right text-xs text-ardosia-800" aria-hidden>
-                        {notes.length}/200
+                      <p className="mt-1.5 text-right text-xs tabular-nums text-ardosia-800" aria-hidden>
+                        {notes.length}/{MAX_OBSERVACAO}
                       </p>
                     </div>
                   )}

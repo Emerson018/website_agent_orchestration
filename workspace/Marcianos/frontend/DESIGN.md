@@ -1,6 +1,6 @@
 ---
 name: Marcianos Reservas
-description: Public table booking for Marcianos, Porto Alegre, where every choice is a slate control moulded from the page itself.
+description: Table booking for Marcianos, Porto Alegre (the public booking page and the owner's panel), where every choice is a slate control moulded from the page itself.
 colors:
   ardosia-ground: "#ccd0cf"
   ardosia-ink: "#06141b"
@@ -9,6 +9,10 @@ colors:
   ardosia-shadow: "#4a5c6a"
   ardosia-unlit: "#9ba8ab"
   highlight-white: "#ffffff"
+  tone-verde: "#2f5a4a"
+  tone-amarelo: "#c9a54a"
+  tone-amarelo-ink: "#6b5212"
+  tone-vermelho: "#7e3434"
 typography:
   display:
     fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
@@ -26,6 +30,12 @@ typography:
   headline-confirmation:
     fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
     fontSize: "36px"
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: "-0.02em"
+  headline-panel:
+    fontFamily: "Nunito Variable, Nunito, ui-rounded, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "24px"
     fontWeight: 600
     lineHeight: 1.25
     letterSpacing: "-0.02em"
@@ -84,6 +94,7 @@ typography:
     fontWeight: 500
     lineHeight: 1.33
 rounded:
+  key-small: "14px"
   field: "16px"
   key: "18px"
   well: "22px"
@@ -162,6 +173,22 @@ components:
     textColor: "{colors.ardosia-ground}"
     typography: "{typography.display}"
     padding: "24px 24px 20px"
+  panel-key:
+    backgroundColor: "{colors.ardosia-ground}"
+    textColor: "{colors.ardosia-pressed}"
+    typography: "{typography.label}"
+    rounded: "{rounded.key-small}"
+    padding: "0 16px"
+    height: "40px"
+  panel-key-primary:
+    backgroundColor: "{colors.ardosia-key-dark}"
+    textColor: "{colors.ardosia-ground}"
+    rounded: "{rounded.key-small}"
+    height: "40px"
+  panel-plate:
+    backgroundColor: "{colors.ardosia-key-dark}"
+    textColor: "{colors.ardosia-ground}"
+    rounded: "{rounded.well}"
   status-chip:
     backgroundColor: "{colors.ardosia-pressed}"
     textColor: "{colors.ardosia-ground}"
@@ -182,7 +209,7 @@ Density is relaxed and tactile. Controls are large enough to press with a thumb 
 
 The world refuses flat bordered boxes and generic pill-shaped action buttons. Edges come from light and shadow, dividers are grooves cut into the surface, and the primary action is a dark key from the same keyboard.
 
-The owner's admin panel shares the stylesheet but is a separate world (warm paper, mint action colour, Exo 2 and Nunito); nothing here applies to it, and none of its tokens belong to this system.
+The owner's panel (`/login`, `/admin`) lives in the same world. It is the same slate sheet, keys, wells and Nunito, tuned for a tool: smaller 40px keys with 14px corners, tighter rows, tabular figures everywhere, and status told by slate tone plus the word, never by hue.
 
 **Key Characteristics:**
 - One ground (#CCD0CF); every control is extruded from it or sunk into it.
@@ -206,8 +233,11 @@ Six cool slate tones from near-black ink to the pale ground, plus white used onl
 - **Unlit Slate** (`ardosia-unlit`): unlit availability dots and the OFF switch track. Decorative only (1.57:1); never text.
 - **Highlight White** (`highlight-white`): only inside relief shadows, at 0.4 to 0.75 alpha, as the top-left light. Never a fill.
 
+### Panel Status Tones
+Three muted hues pulled toward the slate's cool, grey temperature, used only by the owner's panel (night filters, week bookings, history icons): **Sage** (`tone-verde`, #2F5A4A; 4.9:1 as text on the ground, 4.9:1 under ground text), **Ochre** (`tone-amarelo`, #C9A54A, as a fill under Deep Ink at 7.9:1; as text it darkens to `tone-amarelo-ink` #6B5212, 4.7:1) and **Brick** (`tone-vermelho`, #7E3434; 5.5:1 either way).
+
 ### Named Rules
-**The Six Tones Rule.** The slate ramp plus white highlights is the whole palette. No accent hue, no status green or red: errors are Deep Ink with an alert icon and weight.
+**The Six Tones Rule.** The slate ramp plus white highlights is the whole palette. No accent hue: errors are Deep Ink with an alert icon and weight. The one exception is the panel's three status tones: its night filters, week bookings and history icons.
 
 **The Pressed Fill Rule.** Anything chosen is pressed in and filled with Pressed Slate. Shadow change alone never signals state.
 
@@ -222,6 +252,7 @@ Six cool slate tones from near-black ink to the pale ground, plus white used onl
 - **Display** (600, 52px, line-height 1, -0.02em, tabular): the booked time in the confirmation's dark band.
 - **Headline** (600, 38px from the sm breakpoint, line-height 1.25, -0.02em): the page title. Drops to **Headline Compact** (30px) on narrow screens.
 - **Headline Confirmation** (600, 36px from sm, 30px below): the confirmation greeting.
+- **Headline Panel** (600, 24px, 30px from sm): the panel's view titles (the day, the week, Configurações, Histórico) and dialog titles.
 - **Dial Numeral** (700, 32px, line-height 1, tabular): the group size on the 6+ knob.
 - **Key Numeral Large** (600, 20px): people keys from sm, and the date on day cards.
 - **Key Numeral** (600, 18px, tabular): time keys, and people keys on narrow screens.
@@ -282,6 +313,7 @@ Every choice is a key of one keyboard.
 The one dark key: Night Key fill, ground label, 18px corners, a raise slightly deeper than other keys (shadow alpha 0.55), 48px tall with 20px sides on mobile and 56px with 32px sides from sm. Hover fills Pressed Slate; active presses in and scales to 0.98; while sending it shows a spinner at 0.85 opacity with a wait cursor. Never a pill.
 
 ### Inputs / Fields
+- **Limits:** the guest's name takes at most 20 characters and the note at most 100. Each field shows a live counter ("12/20"), and the limit is enforced again before saving.
 - **Style:** sunk into the ground (Sink), no border, 16px corners, 14px 16px padding, 16px Deep Ink text, Pressed Slate caret, placeholder Pressed Slate at 0.85.
 - **Focus:** the sink stays and a 2px Pressed Slate ring is added outside it.
 - **Error:** a 2px Deep Ink ring, plus a 14px semibold Deep Ink message with an alert icon below.
@@ -305,8 +337,28 @@ For 6 or more guests: a 168px knob whose raised 112px face shows the count in Di
 ### Confirmation Card
 A raised card that reveals once from top to bottom (620ms clip, 10px drop; a 300ms fade under reduced motion). Its top band is Night Key with the date line and the time in Display, and a status chip sunk into the band (Pressed Slate fill, inset shadow, 13px semibold). Below, a two-column definition list on the ground.
 
+### Owner's Panel
+The panel reuses every part above and adds only what a tool needs.
+- **Panel key** (`.panel-btn`): a 40px key with 14px corners, 14px semibold label. It works like a key: raised at rest, sinks when held, and is filled with Pressed Slate when chosen (`aria-pressed` or `aria-selected`). Filters, weekdays, view tabs and every row action are panel keys.
+- **Panel key primary** (`.panel-btn-primary`): the Night Key fill for the one next step on a row (Confirmar, Chegou). Destructive actions are ordinary keys whose words carry the weight.
+- **Night filters** (`.panel-filter`): the three filters that sort tonight's bookings carry the panel's status tones so they read apart at a glance: Ativas sage green, Pré-reservas ochre, Canceladas e não vieram brick. At rest the label and count take the tone on the ground; chosen, the whole key fills with it (sage and brick carry ground text, ochre carries Deep Ink). Todas stays slate. The count is a plain number, no badge.
+- **Tabs** (`.panel-tabs`): a sunk track holding flat keys; the open view is the pressed fill.
+- **Cards and rows:** each time slot, settings group and history day is one raised card (26px). Rows inside it are separated by a carved line (a slate shadow over a white highlight, `.panel-rows`), never a flat border.
+- **Wells** (`.panel-well`): empty states, the dialog's detail list and the development note are sunk wells (22px).
+- **Plate** (`.panel-plate`): toasts and the unsaved-changes bar are a Night Key plate with a soft drop. Its action is a ground key; a secondary action is a quiet outlined key.
+- **Status:** the pill always carries the word. Confirmada is the pressed fill, Chegou is Deep Ink, Pré-reserva stands raised in bold ink (it still needs the owner), Não veio is sunk, Cancelada is sunk and struck through. In the week view each booking is a raised key filled with its status tone (Sage for Confirmada, Ochre for Pré-reserva, Brick for Não veio and Cancelada; Chegou stays on the ground), its pill drawn as an outline in the key's text colour, and the legend shows the same swatches. In Histórico each icon disc takes the same tones; new bookings, arrivals and settings changes stay slate.
+- **Dialog:** a raised card on a Deep Ink backdrop at 0.4, with a soft drop and a thin top-left highlight (no white glow on the dark backdrop).
+- **Switch:** settings toggles use the Switch above, with `role="switch"`.
+- **Hours grid:** opening hours are chosen like the guest's time keys. A segmented control (15 min, 30 min, 1 hora) sets the grid. Keys are grouped by shift (Almoço from 11:00, Tarde from 15:00, Noite from 18:00) in an auto-fill grid of 76px minimum. A pressed key is an open hour. Each shift shows "N de M" and an "Abrir todos" or "Fechar todos" link. An hour off the grid still appears in its shift, and the "Outro horário" field adds one.
+- **Amount picker:** seats per hour and booking range are a 104px raised disc with the value in Dial Numeral over its unit, flanked by round minus and plus keys, with preset keys below (pressed when the value matches).
+- **Exception cell:** each hour of an exception day is a sunk well with the time, a "Padrão / Alterado / Fechado" caption, and a mini stepper between round keys. Returning to the default count clears the exception.
+- **Today:** in the week view, today's column carries a 2px Pressed Slate ring with a 4px offset.
+
 ### Groove
 The only divider: a 4px full-round channel cut into the surface with the Groove shadow. Used above the footer.
+
+### Caret
+The text caret shows only where typing is possible (fields, selects). Everywhere else in both surfaces it is transparent, so clicking a word never leaves a blinking bar, even with the browser's caret browsing on. Buttons, tabs and switches do not select their own text on click or tap.
 
 ### Focus
 Every focusable element in this world gets a 2px Deep Ink outline at a 3px offset; fields use their ring instead.
@@ -329,4 +381,4 @@ Every focusable element in this world gets a 2px Deep Ink outline at a 3px offse
 - **Don't** add a hue outside the six slate tones, or use white as a fill.
 - **Don't** set text in Relief Shadow (#4A5C6A) at small sizes or in Unlit Slate (#9BA8AB) at all.
 - **Don't** introduce a second typeface or uppercase tracked labels.
-- **Don't** let the admin panel's tokens (paper, mint, status colours, Exo 2) leak into this world, or this world's into the panel.
+- **Don't** bring back a second world for the owner's panel: no paper surface, no mint, no Exo 2, and no hue beyond the three panel status tones.

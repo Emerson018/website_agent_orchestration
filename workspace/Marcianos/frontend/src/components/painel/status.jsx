@@ -1,18 +1,12 @@
 import React from 'react';
 import { GRUPO_GRANDE, STATUS } from '../../services/agenda';
 
-const PILL = {
-  [STATUS.CONFIRMADA]: 'bg-st-confirmada-bg text-st-confirmada-ink',
-  [STATUS.PRE_RESERVA]: 'bg-st-pre-bg text-st-pre-ink',
-  [STATUS.CHEGOU]: 'bg-st-chegou-bg text-st-chegou-ink',
-  [STATUS.NAO_VEIO]: 'bg-st-naoveio-bg text-st-naoveio-ink',
-  [STATUS.CANCELADA]: 'bg-st-cancelada-bg text-st-cancelada-ink',
-};
-
-/** Status sempre com cor e com a palavra: nunca só a cor. */
+/** Status sempre com a palavra. O tom vem da ardósia (.st-pill): confirmada afundada e cheia,
+ *  chegou na tinta escura, pré-reserva em relevo, não veio e cancelada cavadas na superfície. */
 export function StatusPill({ status, className = '' }) {
+  const known = Object.values(STATUS).includes(status) ? status : STATUS.CONFIRMADA;
   return (
-    <span className={`inline-flex items-center rounded-full px-2.5 py-1 text-[13px] font-semibold leading-none ${PILL[status] || PILL[STATUS.CONFIRMADA]} ${className}`}>
+    <span data-status={known} className={`st-pill ${className}`}>
       {status}
     </span>
   );
@@ -51,6 +45,6 @@ export function actionsFor(booking) {
 export const toneClass = {
   primary: 'panel-btn-primary',
   soft: 'panel-btn-soft',
-  ghost: 'panel-btn-ghost',
+  ghost: '',
   danger: 'panel-btn-danger',
 };

@@ -8,8 +8,8 @@ function ProtectedRoute({ children }) {
 
   if (loading) {
     return (
-      <div className="panel-root grid min-h-dvh place-items-center" role="status">
-        <p className="text-sm text-panel-ink-soft">Verificando o acesso…</p>
+      <div className="neu-root panel-root grid min-h-dvh place-items-center" role="status">
+        <p className="text-[15px] text-ardosia-800">Verificando o acesso…</p>
       </div>
     );
   }

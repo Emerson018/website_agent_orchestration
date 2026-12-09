@@ -32,59 +32,60 @@ export default function ReservaDialog({ booking, onClose, onStatus }) {
         <div className="p-6">
           <div className="flex items-start justify-between gap-4">
             <div className="min-w-0">
-              <h2 id="reserva-dialog-title" className="text-xl font-bold tracking-[-0.01em]">
+              <h2 id="reserva-dialog-title" className="text-[24px] font-semibold leading-tight tracking-[-0.02em]">
                 {booking.nome || 'Nome não informado'}
               </h2>
-              <p className="mt-1 text-[15px] text-panel-ink-soft">
+              <p className="mt-1 text-[15px] text-ardosia-800">
                 {longDateLabel(booking.data)} às {booking.horario}
               </p>
             </div>
-            <button type="button" onClick={() => ref.current.close()} className="panel-btn panel-btn-ghost size-10 shrink-0 px-0" aria-label="Fechar">
+            <button type="button" onClick={() => ref.current.close()} className="panel-btn size-10 shrink-0 px-0" aria-label="Fechar">
               <X className="size-5" aria-hidden />
             </button>
           </div>
 
-          <dl className="mt-5 grid grid-cols-2 gap-4 rounded-2xl bg-panel-bg p-4 text-[15px]">
+          <dl className="panel-well mt-5 grid grid-cols-2 gap-4 p-5 text-[15px]">
             <div>
-              <dt className="text-[13px] text-panel-ink-soft">Status</dt>
+              <dt className="text-[13px] text-ardosia-800">Status</dt>
               <dd className="mt-1">
                 <StatusPill status={booking.status} />
               </dd>
             </div>
             <div>
-              <dt className="text-[13px] text-panel-ink-soft">Pessoas</dt>
-              <dd className="mt-1 font-semibold">{pessoasLabel(booking.pessoas)}</dd>
+              <dt className="text-[13px] text-ardosia-800">Pessoas</dt>
+              <dd className="mt-1 text-[17px] font-semibold">{pessoasLabel(booking.pessoas)}</dd>
             </div>
             <div className="col-span-2">
-              <dt className="text-[13px] text-panel-ink-soft">WhatsApp</dt>
-              <dd className="mt-1 font-semibold">{booking.telefone || 'Não informado'}</dd>
+              <dt className="text-[13px] text-ardosia-800">WhatsApp</dt>
+              <dd className="mt-1 text-[17px] font-semibold">{booking.telefone || 'Não informado'}</dd>
             </div>
             {booking.observacoes && (
               <div className="col-span-2">
-                <dt className="text-[13px] text-panel-ink-soft">Observação</dt>
+                <dt className="text-[13px] text-ardosia-800">Observação</dt>
                 <dd className="mt-1">{booking.observacoes}</dd>
               </div>
             )}
           </dl>
 
           {(wa || tel) && (
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-5 flex flex-wrap gap-3">
               {wa && (
                 <a href={wa} target="_blank" rel="noreferrer" className="panel-btn panel-btn-soft">
                   <MessageCircle className="size-4" aria-hidden /> Conversar no WhatsApp
                 </a>
               )}
               {tel && (
-                <a href={tel} className="panel-btn panel-btn-ghost">
+                <a href={tel} className="panel-btn">
                   <Phone className="size-4" aria-hidden /> Ligar
                 </a>
               )}
             </div>
           )}
 
-          <div className="mt-6 border-t border-panel-line pt-5">
-            <p className="text-sm font-semibold">Mudar status</p>
-            <div className="mt-3 flex flex-wrap gap-2">
+          <span className="neu-groove mt-6" aria-hidden />
+          <div className="pt-5">
+            <p className="text-[15px] font-semibold">Mudar status</p>
+            <div className="mt-3 flex flex-wrap gap-3">
               {actionsFor(booking).map((action) => (
                 <button
                   key={action.status + action.label}
@@ -99,7 +100,7 @@ export default function ReservaDialog({ booking, onClose, onStatus }) {
                 </button>
               ))}
             </div>
-            <p className="mt-3 text-[13px] text-panel-ink-soft">Cancelar não apaga a reserva: ela continua no histórico e pode ser reativada.</p>
+            <p className="mt-3 text-[13px] text-ardosia-800">Cancelar não apaga a reserva: ela continua no histórico e pode ser reativada.</p>
           </div>
         </div>
       )}

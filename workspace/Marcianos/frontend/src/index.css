@@ -1,14 +1,10 @@
 @import "tailwindcss";
 @config "../tailwind.config.js";
 
-/* Dois mundos:
-   - Agendamento (público): ardósia em relevo suave. Todo controle é moldado da própria superfície
-     #CCD0CF: sobe com luz em cima à esquerda e sombra embaixo à direita, e afunda quando escolhido.
-     Só os seis tons da paleta (#06141B → #CCD0CF) e o brilho branco do relevo.
-   - Painel (dono): fundo claro quente, menta como cor de ação, sombra só no que flutua. */
+/* Um mundo só, na página de reserva e no painel do dono: ardósia em relevo suave. Todo controle é
+   moldado da própria superfície #CCD0CF: sobe com luz em cima à esquerda e sombra embaixo à direita,
+   e afunda quando escolhido. Só os seis tons da paleta (#06141B → #CCD0CF) e o brilho branco do relevo. */
 @theme {
-  --font-display: "Exo 2 Variable", "Exo 2", ui-sans-serif, system-ui, sans-serif;
-  --font-panel: "Nunito Variable", "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
   --font-reserva: "Nunito Variable", "Nunito", ui-rounded, ui-sans-serif, system-ui, sans-serif;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
@@ -19,28 +15,12 @@
   --color-ardosia-400: #9ba8ab;
   --color-ardosia-200: #ccd0cf;
 
-  --color-panel-bg: #f4f2ec;
-  --color-panel-sheet: #fffefb;
-  --color-panel-sunken: #ece9e1;
-  --color-panel-line: #e2ddd1;
-  --color-panel-line-strong: #cfc8b8;
-  --color-panel-ink: #1d2826;
-  --color-panel-ink-soft: #56625e;
-  --color-mint: #bfebdd;
-  --color-mint-soft: #e3f6ef;
-  --color-mint-strong: #0f6b52;
-  --color-mint-deep: #0a5440;
+  /* Tons de status do painel: verde, amarelo e vermelho apagados, na temperatura fria da ardósia */
+  --color-tone-verde: #2f5a4a;
+  --color-tone-amarelo: #c9a54a;
+  --color-tone-amarelo-ink: #6b5212;
+  --color-tone-vermelho: #7e3434;
 
-  --color-st-confirmada-bg: #d7f3e8;
-  --color-st-confirmada-ink: #0f6b52;
-  --color-st-pre-bg: #fbefc7;
-  --color-st-pre-ink: #6f4b00;
-  --color-st-chegou-bg: #dce8fb;
-  --color-st-chegou-ink: #1d4f91;
-  --color-st-naoveio-bg: #f9deda;
-  --color-st-naoveio-ink: #962a1d;
-  --color-st-cancelada-bg: #ebe8e1;
-  --color-st-cancelada-ink: #57564f;
 
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -57,10 +37,6 @@ body,
 /* O fundo atrás da página (rolagem elástica, bordas) acompanha o mundo da tela */
 html {
   background-color: var(--color-ardosia-200);
-}
-
-html:has(.panel-root) {
-  background-color: var(--color-panel-bg);
 }
 
 body {
@@ -88,9 +64,23 @@ body {
   color: var(--color-ardosia-200);
 }
 
+/* O traço de digitação só aparece onde dá para escrever: em textos, títulos e botões ele some
+   (inclusive com a navegação por cursor do navegador ligada, F7). */
+.neu-root {
+  caret-color: transparent;
+}
+
 .neu-root input,
-.neu-root textarea {
+.neu-root textarea,
+.neu-root select,
+.neu-root [contenteditable='true'] {
   caret-color: var(--color-ardosia-800);
+}
+
+/* Botões e links não selecionam o próprio texto ao clicar ou tocar */
+.neu-root :is(button, [role='tab'], [role='switch'], [role='radio'], summary) {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .neu-root :focus-visible {
@@ -307,98 +297,273 @@ body {
     background: var(--color-ardosia-200);
   }
 
-  .panel-field {
-    width: 100%;
-    border-radius: 12px;
-    border: 1px solid var(--color-panel-line-strong);
-    background: var(--color-panel-sheet);
-    color: var(--color-panel-ink);
-    font-size: 16px;
-    padding: 10px 12px;
-  }
-
-  .panel-field:focus-visible {
-    outline: none;
-    border-color: var(--color-mint-strong);
-    box-shadow: 0 0 0 3px rgb(15 107 82 / 0.18);
-  }
-
+  /* ---- Painel do dono: o mesmo teclado de ardósia, em tamanho de ferramenta ----
+     panel-btn é uma tecla pequena (40px, cantos de 14px): sobe da superfície e, quando escolhida
+     (aria-pressed, aria-selected), afunda com o preenchimento #253745. primary é a tecla escura. */
   .panel-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 6px;
     min-height: 40px;
-    border-radius: 999px;
+    border: 0;
+    border-radius: 14px;
     padding: 0 16px;
+    background: var(--color-ardosia-200);
+    color: var(--color-ardosia-800);
+    box-shadow: var(--neu-raise-sm);
     font-size: 14px;
     font-weight: 600;
     transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      color 150ms ease,
+      box-shadow 180ms var(--ease-out-strong),
+      background-color 180ms var(--ease-out-strong),
+      color 180ms var(--ease-out-strong),
       transform 160ms var(--ease-out-strong);
   }
 
+  @media (hover: hover) and (pointer: fine) {
+    .panel-btn:not(:disabled):not([aria-pressed='true']):not([aria-selected='true']):not([aria-checked='true']):hover {
+      box-shadow: var(--neu-raise);
+      color: var(--color-ardosia-950);
+    }
+    .panel-btn-primary:not(:disabled):hover {
+      background: var(--color-ardosia-800);
+      color: var(--color-ardosia-200);
+    }
+  }
+
   .panel-btn:not(:disabled):active {
-    transform: scale(0.97);
+    box-shadow: var(--neu-sink);
+    transform: scale(0.98);
   }
 
   .panel-btn:disabled {
-    opacity: 0.55;
     cursor: not-allowed;
+    background: transparent;
+    box-shadow: var(--neu-sink);
+    opacity: 0.7;
   }
 
+  .panel-btn[aria-pressed='true'],
+  .panel-btn[aria-selected='true'],
+  .panel-btn[aria-checked='true'] {
+    background: var(--color-ardosia-800);
+    color: var(--color-ardosia-200);
+    box-shadow: var(--neu-press);
+  }
+
+  /* A ação principal: a tecla escura, a mesma do "Confirmar reserva" */
   .panel-btn-primary {
-    background: var(--color-mint-strong);
-    color: #ffffff;
+    background: var(--color-ardosia-900);
+    color: var(--color-ardosia-200);
+    box-shadow: -4px -4px 10px rgb(255 255 255 / 0.55), 4px 4px 11px rgb(74 92 106 / 0.55);
   }
 
-  .panel-btn-soft {
-    background: var(--color-mint);
-    color: var(--color-mint-deep);
+  .panel-btn-primary:not(:disabled):active {
+    box-shadow: var(--neu-press);
   }
 
-  .panel-btn-ghost {
-    background: var(--color-panel-sheet);
-    border: 1px solid var(--color-panel-line-strong);
-    color: var(--color-panel-ink);
-  }
-
+  /* soft e danger: teclas comuns com o texto em tinta; o que pesa é a palavra, não uma cor */
+  .panel-btn-soft,
   .panel-btn-danger {
-    background: var(--color-st-naoveio-bg);
-    color: var(--color-st-naoveio-ink);
+    color: var(--color-ardosia-950);
+  }
+
+  /* Abas: um trilho afundado com as teclas dentro */
+  .panel-tabs {
+    border-radius: 22px;
+    background: var(--color-ardosia-200);
+    box-shadow: var(--neu-sink);
+    padding: 6px;
+  }
+
+  /* Sulco vertical entre as famílias de abas */
+  .panel-tabs-divider {
+    align-self: center;
+    flex-shrink: 0;
+    width: 4px;
+    height: 24px;
+    margin: 0 6px;
+    border-radius: 999px;
+    box-shadow: inset 1px 1px 2px rgb(74 92 106 / 0.6), inset -1px -1px 1px rgb(255 255 255 / 0.75);
+  }
+
+  .panel-tabs .panel-btn {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  .panel-tabs .panel-btn[aria-selected='true'],
+  .panel-tabs .panel-btn[aria-checked='true'] {
+    background: var(--color-ardosia-800);
+    box-shadow: var(--neu-press);
   }
 
   @media (hover: hover) and (pointer: fine) {
-    .panel-btn-primary:not(:disabled):hover {
-      background: var(--color-mint-deep);
+    .panel-tabs .panel-btn:not(:disabled):not([aria-selected='true']):not([aria-checked='true']):hover {
+      box-shadow: none;
     }
-    .panel-btn-soft:not(:disabled):hover {
-      background: #a9e3cf;
+  }
+
+  /* Reserva na coluna de um dia (semana): uma tecla baixa, que sobe mais ao passar o mouse */
+  .panel-week-item {
+    background: var(--color-ardosia-200);
+    box-shadow: var(--neu-raise-sm);
+    transition: box-shadow 180ms var(--ease-out-strong), transform 160ms var(--ease-out-strong);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .panel-week-item:hover {
+      box-shadow: var(--neu-raise);
     }
-    .panel-btn-ghost:not(:disabled):hover {
-      border-color: var(--color-mint-strong);
+  }
+
+  .panel-week-item:active {
+    box-shadow: var(--neu-sink);
+    transform: scale(0.98);
+  }
+
+  /* Filtros da noite: verde (ativas), amarelo (pré-reservas) e vermelho (canceladas), apagados e puxados
+     para a ardósia para morar na mesma paleta. Em repouso a palavra leva o tom; escolhido, o botão inteiro.
+     Todas fica na ardósia. Contrastes: texto em repouso >= 4.7:1 no fundo; texto no preenchimento >= 4.9:1. */
+  .panel-filter[data-tone='ativas'] { --filter-text: var(--color-tone-verde); --filter-fill: var(--color-tone-verde); --filter-on: var(--color-ardosia-200); }
+  .panel-filter[data-tone='pre'] { --filter-text: var(--color-tone-amarelo-ink); --filter-fill: var(--color-tone-amarelo); --filter-on: var(--color-ardosia-950); }
+  .panel-filter[data-tone='encerradas'] { --filter-text: var(--color-tone-vermelho); --filter-fill: var(--color-tone-vermelho); --filter-on: var(--color-ardosia-200); }
+  .panel-filter[data-tone='todas'] { --filter-text: var(--color-ardosia-800); --filter-fill: var(--color-ardosia-800); --filter-on: var(--color-ardosia-200); }
+
+  .panel-filter {
+    color: var(--filter-text);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .panel-filter:not(:disabled):not([aria-pressed='true']):hover {
+      color: var(--filter-text);
+    }
+  }
+  .panel-filter[aria-pressed='true'] {
+    background: var(--filter-fill);
+    color: var(--filter-on);
+  }
+  .panel-filter-count {
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0.85;
+  }
+
+  /* Ficha de horário (configurações): uma tecla baixa com o botão de remover dentro */
+  .panel-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    border-radius: 14px;
+    background: var(--color-ardosia-200);
+    box-shadow: var(--neu-raise-sm);
+    color: var(--color-ardosia-950);
+  }
+
+  /* Poço: o vazio cavado na superfície (lista vazia, observações, avisos do sistema) */
+  .panel-well {
+    border-radius: 22px;
+    background: var(--color-ardosia-200);
+    box-shadow: var(--neu-sink);
+  }
+
+  /* Linhas dentro de um cartão: separadas por um sulco fino, sombra em cima e brilho embaixo */
+  .panel-rows > * + * {
+    box-shadow: inset 0 1px 0 rgb(74 92 106 / 0.32), inset 0 2px 0 rgb(255 255 255 / 0.55);
+  }
+
+  /* Placa escura dos avisos e da barra de salvar: a mesma tinta da tecla principal */
+  .panel-plate {
+    border-radius: 22px;
+    background: var(--color-ardosia-900);
+    color: var(--color-ardosia-200);
+    box-shadow: 6px 10px 28px -8px rgb(6 20 27 / 0.55);
+  }
+
+  .panel-plate .panel-btn {
+    background: var(--color-ardosia-200);
+    color: var(--color-ardosia-950);
+    box-shadow: none;
+  }
+
+  .panel-plate .panel-btn-quiet {
+    background: transparent;
+    color: var(--color-ardosia-200);
+    box-shadow: inset 0 0 0 1.5px rgb(204 208 207 / 0.35);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .panel-plate .panel-btn:not(:disabled):hover {
+      background: #ffffff;
+      box-shadow: none;
+    }
+    .panel-plate .panel-btn-quiet:not(:disabled):hover {
+      background: var(--color-ardosia-800);
+      color: var(--color-ardosia-200);
+      box-shadow: inset 0 0 0 1.5px rgb(204 208 207 / 0.35);
     }
   }
 
   .panel-dialog {
     border: 0;
     padding: 0;
-    border-radius: 24px;
-    background: var(--color-panel-sheet);
-    color: var(--color-panel-ink);
-    box-shadow: 0 24px 60px -20px rgb(29 40 38 / 0.35);
+    border-radius: 26px;
+    background: var(--color-ardosia-200);
+    color: var(--color-ardosia-950);
+    box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.6), 10px 18px 44px -10px rgb(6 20 27 / 0.5);
     width: min(560px, calc(100vw - 24px));
     max-height: calc(100dvh - 24px);
   }
 
   .panel-dialog::backdrop {
-    background: rgb(29 40 38 / 0.32);
+    background: rgb(6 20 27 / 0.4);
   }
 
   .panel-dialog[open] {
     animation: dialog-in 220ms var(--ease-out-strong) both;
+  }
+
+  /* Pílula de status: só os tons da ardósia, sempre com a palavra */
+  .st-pill {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+  }
+  .st-pill[data-status='Confirmada'] { background: var(--color-ardosia-800); color: var(--color-ardosia-200); box-shadow: var(--neu-press); }
+  .st-pill[data-status='Chegou'] { background: var(--color-ardosia-950); color: var(--color-ardosia-200); }
+  .st-pill[data-status='Pré-reserva'] { background: var(--color-ardosia-200); color: var(--color-ardosia-950); box-shadow: var(--neu-raise-sm); font-weight: 700; }
+  .st-pill[data-status='Não veio'] { background: var(--color-ardosia-200); color: var(--color-ardosia-800); box-shadow: var(--neu-sink); }
+  .st-pill[data-status='Cancelada'] { color: var(--color-ardosia-800); box-shadow: var(--neu-sink); text-decoration: line-through; }
+
+  /* Amostra da legenda da semana: o mesmo tom do cartão de cada reserva */
+  .st-swatch {
+    display: block;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+    border-radius: 4px;
+  }
+  .st-swatch[data-status='Confirmada'] { background: var(--color-tone-verde); }
+  .st-swatch[data-status='Pré-reserva'] { background: var(--color-tone-amarelo); }
+  .st-swatch[data-status='Chegou'] { background: var(--color-ardosia-200); box-shadow: var(--neu-raise-sm); }
+  .st-swatch[data-status='Não veio'],
+  .st-swatch[data-status='Cancelada'] { background: var(--color-tone-vermelho); }
+
+  /* Reserva na semana com tom: a tecla continua em relevo, preenchida com a cor do status */
+  .panel-week-item[data-tone='verde'] { background: var(--color-tone-verde); color: var(--color-ardosia-200); }
+  .panel-week-item[data-tone='amarelo'] { background: var(--color-tone-amarelo); color: var(--color-ardosia-950); }
+  .panel-week-item[data-tone='vermelho'] { background: var(--color-tone-vermelho); color: var(--color-ardosia-200); }
+  .panel-week-item:not([data-tone]) { color: var(--color-ardosia-950); }
+  /* A pílula dentro do cartão colorido vira um contorno na cor do texto */
+  .panel-week-item[data-tone] .st-pill {
+    background: transparent;
+    color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor;
+    text-decoration: none;
   }
 }
 
@@ -419,64 +584,22 @@ body {
   }
 }
 
-/* ---------- Painel do dono ---------- */
-
+/* ---------- Painel do dono ----------
+   Mesmo mundo da página de reserva (.neu-root): a ardósia, a Nunito e o relevo. Aqui só o que é
+   próprio de uma ferramenta: números tabulares e as partes nativas dos campos de data e hora. */
 .panel-root {
-  background-color: var(--color-panel-bg);
-  color: var(--color-panel-ink);
-  color-scheme: light;
-  scrollbar-color: var(--color-panel-line-strong) var(--color-panel-bg);
   font-variant-numeric: tabular-nums;
-}
-
-/* Títulos, horários e a linha de resumo do painel falam com a Nunito; o resto segue no texto do sistema */
-.panel-root :is(h1, h2, h3),
-.panel-voice {
-  font-family: var(--font-panel);
-  letter-spacing: -0.005em;
-}
-
-/* Partes nativas dos campos no tom do painel: texto de exemplo, data e hora */
-.panel-root input::placeholder,
-.panel-root textarea::placeholder {
-  color: var(--color-panel-ink-soft);
-}
-
-.panel-root input[type='date'],
-.panel-root input[type='time'] {
-  font-variant-numeric: tabular-nums;
-  accent-color: var(--color-mint-strong);
-}
-
-.panel-root input[type='date']::-webkit-datetime-edit-fields-wrapper,
-.panel-root input[type='time']::-webkit-datetime-edit-fields-wrapper {
-  color: var(--color-panel-ink);
 }
 
 .panel-root input[type='date']::-webkit-calendar-picker-indicator,
 .panel-root input[type='time']::-webkit-calendar-picker-indicator {
   cursor: pointer;
-  /* O ícone do sistema vira o verde do painel (o filtro tingiria qualquer fundo junto) */
-  filter: invert(27%) sepia(52%) saturate(640%) hue-rotate(118deg) brightness(92%);
+  opacity: 0.75;
 }
 
-.panel-root ::selection {
-  background: var(--color-mint);
-  color: var(--color-panel-ink);
-}
-
-.panel-root input,
-.panel-root textarea,
 .panel-root select {
-  caret-color: var(--color-mint-strong);
+  accent-color: var(--color-ardosia-800);
 }
-
-.panel-root :focus-visible {
-  outline: 2px solid var(--color-mint-strong);
-  outline-offset: 2px;
-}
-
-/* Janela de detalhes (.panel-dialog, na camada de componentes): a única sombra de verdade do painel, junto com menus e avisos */
 
 /* ---------- Movimento do agendamento ----------
    Só entradas e trocas, nunca ao digitar. Curva forte de saída, tudo abaixo de 250ms.
@@ -539,7 +662,8 @@ body {
   }
   .neu-key:not(:disabled):active,
   .neu-primary:not(:disabled):active,
-  .panel-btn:not(:disabled):active {
+  .panel-btn:not(:disabled):active,
+  .panel-week-item:active {
     transform: none;
   }
   .neu-switch::after {
