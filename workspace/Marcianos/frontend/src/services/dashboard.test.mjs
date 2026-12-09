@@ -190,3 +190,8 @@ test('números pequenos: grupo médio, antecedência média e taxa de cancelamen
 test('sem reservas no período, os números pequenos ficam vazios', () => {
   assert.deepEqual(smallStats([], periodRange('7d', TODAY)), { grupoMedio: null, antecedenciaMedia: null, cancelamento: null });
 });
+
+test('dias sem visita depois que a contagem começou contam como dias contados (zero visitas)', () => {
+  const counts = { '2099-03-09': 4, '2099-03-12': 6, '2099-03-15': 2 }; // contagem começou em 09/03
+  assert.deepEqual(visitsToBookings(counts, [], periodRange('7d', TODAY)), { dias: 7, visitas: 12, reservas: 0, taxa: 0 });
+});

@@ -171,11 +171,15 @@ export function addDailyVisit(counts, dateKey) {
 
 /** Visitas à página no período contra reservas feitas nele. Null com menos de 7 dias contados. */
 export function visitsToBookings(counts, bookings, range) {
-  const dias = Object.keys(counts || {}).filter((k) => inRange(k, range.start, range.end));
-  if (dias.length < VISITAS_DIAS_MINIMOS) return null;
-  const visitas = dias.reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
+  // A contagem vale a partir do primeiro dia registrado: depois dele, um dia sem registro teve zero visitas
+  const keys = Object.keys(counts || {}).sort();
+  if (!keys.length) return null;
+  const from = keys[0] > range.start ? keys[0] : range.start;
+  const dias = from > range.end ? 0 : Math.round((fromDateKey(range.end) - fromDateKey(from)) / DAY_MS) + 1;
+  if (dias < VISITAS_DIAS_MINIMOS) return null;
+  const visitas = keys.filter((k) => inRange(k, from, range.end)).reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
   const reservas = bookings.filter((b) => b.criadoEm && inRange(toDateKey(new Date(b.criadoEm)), range.start, range.end)).length;
-  return { dias: dias.length, visitas, reservas, taxa: visitas ? reservas / visitas : null };
+  return { dias, visitas, reservas, taxa: visitas ? reservas / visitas : null };
 }
 
 /** Ocupação do período: reservas que ocupam lugar por dia da semana × horário, e os dias e horários mais cheios. */

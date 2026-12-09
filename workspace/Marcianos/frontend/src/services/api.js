@@ -265,6 +265,9 @@ export function subscribeAgendamentos(onChange) {
 
 // ---------- Configuração ----------
 
+// Contadores da página de reservas: só a própria página escreve neles
+const CONTADORES = ['acessos_pagina_agenda', 'acessos_pagina_diarios'];
+
 export async function getAgendaConfig() {
   await checkDb();
   const local = { ...DEFAULT_CONFIG, ...readLocal(MOCK_CONFIG, {}) };
@@ -288,11 +291,10 @@ export async function saveAgendaConfig(configs) {
     if (error) throw error;
     return { success: true };
   }
-  localStorage.setItem(MOCK_CONFIG, JSON.stringify({ ...readLocal(MOCK_CONFIG, {}), ...configs }));
+  const editaveis = Object.fromEntries(Object.entries(configs).filter(([chave]) => !CONTADORES.includes(chave)));
+  localStorage.setItem(MOCK_CONFIG, JSON.stringify({ ...readLocal(MOCK_CONFIG, {}), ...editaveis }));
   return { success: true };
 }
-
-const CONTADORES = ['acessos_pagina_agenda', 'acessos_pagina_diarios'];
 
 /** Conta uma visita à página de reservas: o total de sempre e o do dia (para o Dashboard). */
 export async function trackPageAccess() {

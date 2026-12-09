@@ -157,6 +157,7 @@ function AdminDashboard() {
       <GuestDialog
         bookings={bookings}
         phone={guestPhone}
+        appName={config?.app_name || 'Marcianos'}
         onClose={() => setGuestPhone(null)}
         onOpenBooking={(b) => {
           setGuestPhone(null);

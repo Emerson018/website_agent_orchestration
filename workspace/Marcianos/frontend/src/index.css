@@ -702,6 +702,11 @@ body {
   }
   .glass-panel { box-shadow: var(--neu-raise); }
   .glass-track { box-shadow: var(--neu-sink); }
+  .glass-dialog::backdrop {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: rgb(6 20 27 / 0.55);
+  }
 }
 
 /* ---------- Movimento do agendamento ----------

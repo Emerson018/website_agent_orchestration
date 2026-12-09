@@ -3,9 +3,10 @@ import { Bar, BarChart, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from 
 import { fromDateKey, dayMonth, weekdayShort } from '../../../services/agenda';
 import { formatPct } from './format';
 
-const INK = '#06141b';
-const PRESSED = '#253745';
-const NIGHT = '#11212d';
+// Os tons da ardósia (index.css), para o SVG do gráfico
+const INK = 'var(--color-ardosia-950)';
+const PRESSED = 'var(--color-ardosia-800)';
+const NIGHT = 'var(--color-ardosia-900)';
 
 /** Próximos 7 dias: uma barra por dia com quanto da capacidade já está reservado. */
 export default function NextDaysChart({ days }) {
@@ -66,7 +67,7 @@ function DayTick({ x, y, payload, index, data }) {
   const d = data[index];
   return (
     <g transform={`translate(${x},${y})`}>
-      <text dy={14} textAnchor="middle" fill={d.today ? INK : PRESSED} fontSize={13} fontWeight={d.today ? 700 : 500} fontFamily="inherit">
+      <text dy={14} textAnchor="middle" fill={d.today ? INK : PRESSED} fontSize={13} fontWeight={d.today ? 600 : 500} fontFamily="inherit">
         {payload.value}
       </text>
       <text dy={31} textAnchor="middle" fill={PRESSED} fontSize={12} fontFamily="inherit">
@@ -80,7 +81,7 @@ function BarLabel({ x, y, width, index, data }) {
   const d = data[index];
   if (!d.open) return null;
   return (
-    <text x={x + width / 2} y={y - 8} textAnchor="middle" fill={INK} fontSize={13} fontWeight={700} fontFamily="inherit" style={{ fontVariantNumeric: 'tabular-nums' }}>
+    <text x={x + width / 2} y={y - 8} textAnchor="middle" fill={INK} fontSize={13} fontWeight={600} fontFamily="inherit" style={{ fontVariantNumeric: 'tabular-nums' }}>
       {d.reservas}
     </text>
   );

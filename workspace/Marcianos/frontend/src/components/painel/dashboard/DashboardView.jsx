@@ -104,7 +104,7 @@ function Figure({ i, label, value, delta, previous, tone, lowerIsBetter = false,
           note
         ) : text ? (
           <span className="inline-flex flex-wrap items-center gap-x-1">
-            <span className={`inline-flex items-center gap-0.5 font-bold ${better === null ? 'text-ardosia-950' : better ? 'text-tone-verde' : 'text-tone-vermelho'}`}>
+            <span className={`inline-flex items-center gap-0.5 font-semibold ${better === null ? 'text-ardosia-950' : better ? 'text-tone-verde' : 'text-tone-vermelho'}`}>
               <Icon className="size-3.5" aria-hidden />
               {text}
             </span>

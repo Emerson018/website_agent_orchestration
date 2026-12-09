@@ -6,7 +6,7 @@ import { StatusPill } from './status';
 import { formatNum } from './dashboard/format';
 
 /** Ficha do Cliente da Reserva: quem é, quantas vezes veio e todas as reservas, numa janela de vidro. */
-export default function GuestDialog({ bookings, phone, onClose, onOpenBooking }) {
+export default function GuestDialog({ bookings, phone, appName = 'Marcianos', onClose, onOpenBooking }) {
   const ref = useRef(null);
   const profile = useMemo(() => (phone ? guestProfile(bookings, phone, new Date()) : null), [bookings, phone]);
 
@@ -17,7 +17,7 @@ export default function GuestDialog({ bookings, phone, onClose, onOpenBooking })
     if (!profile && dialog.open) dialog.close();
   }, [profile]);
 
-  const wa = profile && whatsappLink(profile.telefone, `Olá, ${profile.nome?.split(' ')[0] || ''}! Aqui é do Marcianos.`);
+  const wa = profile && whatsappLink(profile.telefone, `Olá, ${profile.nome?.split(' ')[0] || ''}! Aqui é do ${appName}.`);
 
   return (
     <dialog

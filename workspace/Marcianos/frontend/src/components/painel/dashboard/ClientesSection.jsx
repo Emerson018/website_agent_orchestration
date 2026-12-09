@@ -6,6 +6,7 @@ import { formatNum, formatPct } from './format';
 
 /** Seção Clientes: quem vem sempre, quem sumiu (para chamar de volta), novos × que voltaram e quem falta. */
 export default function ClientesSection({ sections, appName, onGuest, extra = null }) {
+  const [todosFaltosos, setTodosFaltosos] = useState(false);
   const totalPeriodo = sections.novos + sections.recorrentes;
   return (
     <section aria-labelledby="clientes-title" className="mt-10">
@@ -68,17 +69,22 @@ export default function ClientesSection({ sections, appName, onGuest, extra = nu
             <p className="mt-4 text-[15px] text-ardosia-800">Ninguém faltou duas vezes.</p>
           ) : (
             <ul className="mt-3 space-y-1">
-              {sections.faltosos.slice(0, 5).map((g) => (
+              {(todosFaltosos ? sections.faltosos : sections.faltosos.slice(0, PAGE)).map((g) => (
                 <li key={g.key} className="flex items-center justify-between gap-3">
                   <button type="button" className="min-w-0 truncate py-1 text-left text-[15px] font-semibold text-ardosia-950 underline-offset-4 hover:underline" onClick={() => onGuest(g.telefone)}>
                     {g.nome || g.telefone}
                   </button>
-                  <span className="shrink-0 text-[14px] font-bold tabular-nums text-tone-vermelho">
+                  <span className="shrink-0 text-[14px] font-semibold tabular-nums text-tone-vermelho">
                     {g.faltas} {g.faltas === 1 ? 'falta' : 'faltas'}
                   </span>
                 </li>
               ))}
             </ul>
+          )}
+          {sections.faltosos.length > PAGE && (
+            <button type="button" className="mt-3 text-[14px] font-semibold text-ardosia-950 underline underline-offset-4" onClick={() => setTodosFaltosos((v) => !v)} aria-expanded={todosFaltosos}>
+              {todosFaltosos ? 'Mostrar menos' : `Ver todos (${sections.faltosos.length})`}
+            </button>
           )}
         </div>
 
@@ -97,7 +103,7 @@ function GuestList({ title, hint, empty, guests, onGuest, message, highlight = f
     <div className="glass-panel p-5">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-[17px] font-semibold text-ardosia-950">{title}</p>
-        {guests.length > 0 && <p className={`text-[14px] tabular-nums ${highlight ? 'font-bold text-tone-vermelho' : 'text-ardosia-800'}`}>{guests.length}</p>}
+        {guests.length > 0 && <p className={`text-[14px] tabular-nums ${highlight ? 'font-semibold text-tone-vermelho' : 'text-ardosia-800'}`}>{guests.length}</p>}
       </div>
       <p className="mt-1 text-[13px] text-ardosia-800">{hint}</p>
       {guests.length === 0 ? (

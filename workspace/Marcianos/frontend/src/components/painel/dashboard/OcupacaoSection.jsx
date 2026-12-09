@@ -65,7 +65,7 @@ function Heatmap({ data, rows, cols, cell, rowName, colName }) {
                 <td
                   key={c.key}
                   title={`${rowName(r.key)}, ${colName(c.key)}: ${n} ${n === 1 ? 'reserva' : 'reservas'}`}
-                  className={`h-9 rounded-[10px] sm:min-w-9 text-center font-bold tabular-nums ${level > 0.55 ? 'text-ardosia-200' : 'text-ardosia-950'}`}
+                  className={`h-9 rounded-[10px] sm:min-w-9 text-center font-semibold tabular-nums ${level > 0.55 ? 'text-ardosia-200' : 'text-ardosia-950'}`}
                   style={{ background: n ? `rgb(17 33 45 / ${0.1 + level * 0.85})` : 'rgb(155 168 171 / 0.25)' }}
                 >
                   {n || ''}
@@ -88,7 +88,7 @@ function TopList({ title, items }) {
         {items.map((it, i) => (
           <li key={it.key} className="flex items-baseline justify-between gap-3">
             <span className="text-[15px] text-ardosia-950">
-              <span className="mr-2 font-bold tabular-nums text-ardosia-800">{i + 1}.</span>
+              <span className="mr-2 font-semibold tabular-nums text-ardosia-800">{i + 1}.</span>
               {it.label}
             </span>
             <span className="text-[13px] tabular-nums text-ardosia-800">
