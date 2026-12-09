@@ -1,5 +1,6 @@
 import { supabase } from '../lib/supabase';
-import { GRUPO_GRANDE, MAX_NOME, MAX_OBSERVACAO, STATUS, normalizeStatus } from './agenda';
+import { GRUPO_GRANDE, MAX_NOME, MAX_OBSERVACAO, STATUS, normalizeStatus, toDateKey } from './agenda';
+import { addDailyVisit } from './dashboard';
 
 // O app usa as tabelas do Supabase quando existem; senão guarda tudo no navegador (modo local).
 let useDatabase = true;
@@ -281,7 +282,7 @@ export async function saveAgendaConfig(configs) {
   await checkDb();
   if (useDatabase) {
     const rows = Object.entries(configs)
-      .filter(([chave]) => chave !== 'acessos_pagina_agenda') // o contador não é editado aqui
+      .filter(([chave]) => !CONTADORES.includes(chave)) // os contadores não são editados aqui
       .map(([chave, valor]) => ({ chave, valor }));
     const { error } = await supabase.from('configuracao_agenda').upsert(rows, { onConflict: 'chave' });
     if (error) throw error;
@@ -291,17 +292,27 @@ export async function saveAgendaConfig(configs) {
   return { success: true };
 }
 
-/** Conta uma visita à página de reservas. */
+const CONTADORES = ['acessos_pagina_agenda', 'acessos_pagina_diarios'];
+
+/** Conta uma visita à página de reservas: o total de sempre e o do dia (para o Dashboard). */
 export async function trackPageAccess() {
   await checkDb();
+  const hoje = toDateKey(new Date());
   try {
     if (useDatabase) {
-      const { data } = await supabase.from('configuracao_agenda').select('valor').eq('chave', 'acessos_pagina_agenda').maybeSingle();
-      const next = (parseInt(data?.valor, 10) || 0) + 1;
-      await supabase.from('configuracao_agenda').upsert({ chave: 'acessos_pagina_agenda', valor: next }, { onConflict: 'chave' });
+      const { data } = await supabase.from('configuracao_agenda').select('chave, valor').in('chave', CONTADORES);
+      const atual = Object.fromEntries((data || []).map((row) => [row.chave, row.valor]));
+      const total = (parseInt(atual.acessos_pagina_agenda, 10) || 0) + 1;
+      const diarios = addDailyVisit(typeof atual.acessos_pagina_diarios === 'object' ? atual.acessos_pagina_diarios : {}, hoje);
+      // Separados: se um falhar, o outro contador continua valendo
+      await supabase.from('configuracao_agenda').upsert({ chave: 'acessos_pagina_agenda', valor: total }, { onConflict: 'chave' });
+      await supabase.from('configuracao_agenda').upsert({ chave: 'acessos_pagina_diarios', valor: diarios }, { onConflict: 'chave' });
     } else {
       const cfg = readLocal(MOCK_CONFIG, {});
-      localStorage.setItem(MOCK_CONFIG, JSON.stringify({ ...cfg, acessos_pagina_agenda: (cfg.acessos_pagina_agenda || 0) + 1 }));
+      localStorage.setItem(
+        MOCK_CONFIG,
+        JSON.stringify({ ...cfg, acessos_pagina_agenda: (cfg.acessos_pagina_agenda || 0) + 1, acessos_pagina_diarios: addDailyVisit(cfg.acessos_pagina_diarios, hoje) })
+      );
     }
   } catch (err) {
     console.error('[API] Erro ao contar o acesso:', err);

@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { guestSections, nextDays, periodRange, summary } from '../../../services/dashboard';
+import { guestSections, nextDays, periodRange, summary, visitsToBookings } from '../../../services/dashboard';
 import NextDaysChart from './NextDaysChart';
 import ClientesSection from './ClientesSection';
 import { PERIODS, formatDelta, formatPct } from './format';
@@ -12,6 +12,7 @@ export default function DashboardView({ bookings, config, onGuest }) {
   const range = useMemo(() => periodRange(preset, new Date()), [preset]);
   const band = useMemo(() => summary(bookings, range, new Date()), [bookings, range]);
   const proximos = useMemo(() => nextDays(bookings, config, new Date()), [bookings, config]);
+  const conversao = useMemo(() => visitsToBookings(config?.acessos_pagina_diarios, bookings, range), [config, bookings, range]);
   const clientes = useMemo(() => guestSections(bookings, range, new Date()), [bookings, range]);
 
   return (
@@ -58,7 +59,7 @@ export default function DashboardView({ bookings, config, onGuest }) {
 
       <NextDaysChart days={proximos} />
 
-      <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} />
+      <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} extra={<Conversao data={conversao} />} />
     </section>
   );
 }
@@ -93,6 +94,26 @@ function Figure({ i, label, value, delta, previous, tone, lowerIsBetter = false,
           `Sem reservas em ${previous} para comparar`
         )}
       </p>
+    </div>
+  );
+}
+
+/** Visitas à página de reservas que viraram reserva. Só aparece com dias suficientes contados. */
+function Conversao({ data }) {
+  return (
+    <div className="glass-panel p-5">
+      <p className="text-[15px] font-semibold text-ardosia-950">Visitas que viram reserva</p>
+      <p className="mt-1 text-[13px] text-ardosia-800">Quem abriu a página de reservas no período e quantas reservas foram feitas nele.</p>
+      {data ? (
+        <>
+          <p className="mt-4 text-[32px] font-semibold leading-none tabular-nums text-ardosia-950">{formatPct(data.taxa)}</p>
+          <p className="mt-2 text-[13px] text-ardosia-800">
+            {data.reservas} {data.reservas === 1 ? 'reserva' : 'reservas'} de {data.visitas} {data.visitas === 1 ? 'visita' : 'visitas'}
+          </p>
+        </>
+      ) : (
+        <p className="mt-4 text-[15px] text-ardosia-800">A contagem por dia começou agora. O número aparece quando houver 7 dias contados no período.</p>
+      )}
     </div>
   );
 }

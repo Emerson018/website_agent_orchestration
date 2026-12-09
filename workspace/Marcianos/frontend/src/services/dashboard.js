@@ -154,3 +154,26 @@ export function nextDays(bookings, config, today = new Date(), count = 7) {
     };
   });
 }
+
+export const VISITAS_DIAS_GUARDADOS = 400;
+export const VISITAS_DIAS_MINIMOS = 7;
+
+/** Soma uma visita à página no dia e descarta os dias mais antigos que o limite guardado. */
+export function addDailyVisit(counts, dateKey) {
+  const desde = addDays(dateKey, -(VISITAS_DIAS_GUARDADOS - 1));
+  const next = {};
+  Object.entries(counts || {}).forEach(([k, n]) => {
+    if (k >= desde) next[k] = Number(n) || 0;
+  });
+  next[dateKey] = (next[dateKey] || 0) + 1;
+  return next;
+}
+
+/** Visitas à página no período contra reservas feitas nele. Null com menos de 7 dias contados. */
+export function visitsToBookings(counts, bookings, range) {
+  const dias = Object.keys(counts || {}).filter((k) => inRange(k, range.start, range.end));
+  if (dias.length < VISITAS_DIAS_MINIMOS) return null;
+  const visitas = dias.reduce((sum, k) => sum + (Number(counts[k]) || 0), 0);
+  const reservas = bookings.filter((b) => b.criadoEm && inRange(toDateKey(new Date(b.criadoEm)), range.start, range.end)).length;
+  return { dias: dias.length, visitas, reservas, taxa: visitas ? reservas / visitas : null };
+}

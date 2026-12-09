@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS } from './agenda.js';
-import { guestKey, guestProfile, guestSections, nextDays, periodRange, summary } from './dashboard.js';
+import { addDailyVisit, guestKey, guestProfile, guestSections, nextDays, periodRange, summary, visitsToBookings } from './dashboard.js';
 
 const TODAY = new Date('2099-03-15T12:00:00');
 
@@ -136,4 +136,24 @@ test('os próximos 7 dias começam hoje e mostram reservas sobre a capacidade de
   assert.equal(days[2].capacidade, 5); // 20:00 fechado por exceção
   assert.equal(days[2].reservas, 1); // pré-reserva ocupa lugar
   assert.equal(days[6].dateKey, '2099-03-21');
+});
+
+test('cada visita à página soma 1 no dia, e o registro guarda só os últimos 400 dias', () => {
+  const counts = addDailyVisit(addDailyVisit({ '2097-01-01': 9, '2099-03-14': 2 }, '2099-03-15'), '2099-03-15');
+  assert.deepEqual(counts, { '2099-03-14': 2, '2099-03-15': 2 });
+});
+
+test('visitas → reservas compara as visitas do período com as reservas feitas nele', () => {
+  const range = periodRange('7d', TODAY);
+  const visits = { '2099-03-09': 10, '2099-03-10': 10, '2099-03-11': 10, '2099-03-12': 10, '2099-03-13': 10, '2099-03-14': 10, '2099-03-15': 20, '2099-03-01': 99 };
+  const bookings = [
+    b('2099-03-20', 2, C, { criadoEm: '2099-03-12T20:00:00' }),
+    b('2099-03-21', 2, STATUS.CANCELADA, { criadoEm: '2099-03-13T20:00:00' }), // foi feita no período, conta
+    b('2099-03-12', 2, C, { criadoEm: '2099-03-01T20:00:00' }), // feita antes do período
+  ];
+  assert.deepEqual(visitsToBookings(visits, bookings, range), { dias: 7, visitas: 80, reservas: 2, taxa: 2 / 80 });
+});
+
+test('com menos de 7 dias contados no período, visitas → reservas não aparece', () => {
+  assert.equal(visitsToBookings({ '2099-03-15': 5 }, [], periodRange('7d', TODAY)), null);
 });
