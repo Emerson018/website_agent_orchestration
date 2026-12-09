@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { fromDateKey, dayMonth, weekdayShort } from '../../../services/agenda';
 import { formatPct } from './format';
 
@@ -18,6 +18,8 @@ export default function NextDaysChart({ days }) {
     };
   });
   const anyOpen = data.some((d) => d.open);
+  // Dia em foco (mouse, teclado ou toque): ganha o cartão com os detalhes e os outros recuam
+  const [active, setActive] = useState(null);
 
   return (
     <section aria-labelledby="proximos-title" className="glass-panel mt-4 p-5 sm:p-6">
@@ -31,20 +33,52 @@ export default function NextDaysChart({ days }) {
       {!anyOpen ? (
         <p className="mt-4 text-[15px] text-ardosia-800">O restaurante não abre nos próximos 7 dias.</p>
       ) : (
-        <ul className="mt-5 grid grid-cols-7 gap-1 sm:gap-3">
-          {data.map((d) => {
+        <ul className="mt-5 grid grid-cols-7 gap-1 sm:gap-3" onMouseLeave={() => setActive(null)}>
+          {data.map((d, i) => {
             const fill = d.ocupacao ? Math.max(8, d.ocupacao * H) : 0; // um traço visível quando há pouca reserva
             const detail = d.open ? `${d.reservas} de ${d.capacidade} mesas (${formatPct(d.ocupacao)}), ${d.pessoas} ${d.pessoas === 1 ? 'pessoa' : 'pessoas'}` : 'fechado';
             return (
-              <li key={d.dateKey} className="flex flex-col items-center" title={`${d.label} ${d.date}: ${detail}`}>
+              <li
+                key={d.dateKey}
+                tabIndex={0}
+                aria-label={`${d.label === 'hoje' ? 'Hoje' : d.label}, ${d.date}: ${detail}`}
+                data-active={active === i ? '' : undefined}
+                data-dimmed={active !== null && active !== i ? '' : undefined}
+                onMouseEnter={() => setActive(i)}
+                onFocus={() => setActive(i)}
+                onBlur={() => setActive(null)}
+                onClick={() => setActive((cur) => (cur === i ? null : i))}
+                className="chart-day relative flex cursor-default flex-col items-center rounded-[16px] outline-none"
+              >
+                {active === i && (
+                  <div
+                    role="presentation"
+                    className={`chart-tip pointer-events-none absolute bottom-[calc(100%+6px)] z-10 w-max max-w-[180px] px-3 py-2 text-left text-[13px] text-ardosia-950 ${i === 0 ? 'left-0' : i === data.length - 1 ? 'right-0' : 'left-1/2 -translate-x-1/2'}`}
+                  >
+                    <p className="font-semibold">
+                      {d.label === 'hoje' ? 'Hoje' : d.label}, {d.date}
+                    </p>
+                    {d.open ? (
+                      <>
+                        <p className="mt-0.5 tabular-nums text-ardosia-800">
+                          {d.reservas} de {d.capacidade} mesas · {formatPct(d.ocupacao)}
+                        </p>
+                        <p className="tabular-nums text-ardosia-800">
+                          {d.pessoas} {d.pessoas === 1 ? 'pessoa' : 'pessoas'}
+                        </p>
+                      </>
+                    ) : (
+                      <p className="mt-0.5 text-ardosia-800">Fechado</p>
+                    )}
+                  </div>
+                )}
                 <span className="h-5 text-[13px] font-semibold tabular-nums text-ardosia-950">{d.open ? d.reservas : ''}</span>
-                <svg viewBox={`0 0 ${W} ${H}`} className="mt-1 h-[150px] w-full max-w-[56px] overflow-hidden rounded-[12px]" preserveAspectRatio="none" aria-hidden>
+                <svg viewBox={`0 0 ${W} ${H}`} className="chart-bar mt-1 h-[150px] w-full max-w-[56px] overflow-hidden rounded-[12px]" preserveAspectRatio="none" aria-hidden>
                   <rect x="0" y="0" width={W} height={H} className="fill-ardosia-400/35" />
                   {fill > 0 && <rect x="0" y={H - fill} width={W} height={fill} className={d.today ? 'fill-ardosia-900' : 'fill-ardosia-800'} />}
                 </svg>
                 <span className={`mt-2 text-[13px] ${d.today ? 'font-semibold text-ardosia-950' : 'font-medium text-ardosia-800'}`}>{d.label}</span>
                 <span className="text-[12px] tabular-nums text-ardosia-800">{d.open ? d.date : 'fechado'}</span>
-                <span className="sr-only">{detail}</span>
               </li>
             );
           })}

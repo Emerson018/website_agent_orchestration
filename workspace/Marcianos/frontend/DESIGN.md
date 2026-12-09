@@ -360,14 +360,15 @@ The panel reuses every part above and adds only what a tool needs.
 
 ### Dashboard Glass
 The Dashboard tab is the panel's one moment of glass. Everything else stays slate relief.
-- **Backdrop** (`.glass-backdrop`): five large slate shapes (Pressed Slate, Relief Shadow, Night Key, Unlit Slate), blurred 60px and still, with edges that fade out instead of ending. Only slate: status hues stay in the data.
+- **No backdrop:** the frosted panels sit straight on the slate ground. There are no dark shapes behind them.
 - **Panel** (`.glass-panel`): 26px corners, ground at 0.52 alpha with a 24px backdrop blur, a white top-left inner edge, a faint slate bottom-right edge and a soft drop. Text stays Deep Ink and Pressed Slate.
 - **Track** (`.glass-track`): the period picker. A frosted sunk track whose chosen key is Night Key with a soft drop.
 - **Figures:** label (14px 500, Pressed Slate), value (40px 600, 34px on phones, tabular), and below it the change against the previous period. The arrow and percentage are Sage when better and Brick when worse (lower is better for no-shows). Não comparecimento sets its value in Brick and Pré-reservas esperando in Ochre ink.
 - **Period keys:** inside the track the keys are compact (36px, 13px label) so the four presets fit on a phone; the track itself is the 44px target row.
 - **Glass dialog** (`.glass-dialog`): the guest card. A panel dialog at 0.72 alpha with a 28px blur over a lightly blurred Deep Ink scrim.
 - **Data marks:** the chart and heatmap use only slate tokens (Pressed Slate bars, Night Key for today, Deep Ink cells at rising alpha). Weight stays at 600 for numbers in the Dashboard; 700 remains the dial's.
-- **Fallback:** without backdrop-filter, or with reduced transparency asked for, the backdrop hides and panels become raised slate cards.
+- **Chart hover:** in Próximos 7 dias the day under the mouse, keyboard focus or tap lifts its bar 4px and shows a solid slate card (date, tables over capacity with %, people). The other days fade to 45%.
+- **Fallback:** without backdrop-filter, or with reduced transparency asked for, panels become raised slate cards.
 
 ### Groove
 The only divider: a 4px full-round channel cut into the surface with the Groove shadow. Used above the footer.

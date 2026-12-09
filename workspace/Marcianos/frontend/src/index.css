@@ -666,38 +666,13 @@ body {
 
 
 /* ---------- Dashboard: vidro de ardósia ----------
-   Só nesta aba. Painéis foscos e translúcidos sobre formas grandes de ardósia, desfocadas e paradas.
-   As formas são só ardósia: verde, amarelo e vermelho ficam nos dados, para cor continuar sendo status.
+   Só nesta aba. Painéis foscos e translúcidos direto sobre o chão de ardósia, sem formas escuras atrás.
+   Verde, amarelo e vermelho ficam nos dados, para cor continuar sendo status.
    Sem desfoque (aparelho sem suporte ou "reduzir transparência"), os painéis voltam a ser ardósia em relevo. */
 .glass-root {
   position: relative;
   isolation: isolate;
 }
-
-.glass-backdrop {
-  position: absolute;
-  inset: -16px -12px;
-  z-index: -1;
-  overflow: hidden;
-  pointer-events: none;
-  /* As bordas somem aos poucos: o fundo de vidro não vira um cartão escuro */
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 90%, transparent);
-  mask-composite: intersect;
-}
-
-.glass-backdrop span {
-  position: absolute;
-  border-radius: 999px;
-  filter: blur(60px);
-}
-
-.glass-backdrop span:nth-child(1) { top: 2%; left: -6%; width: 46%; height: 340px; background: rgb(37 55 69 / 0.55); }
-.glass-backdrop span:nth-child(2) { top: 18%; right: -8%; width: 40%; height: 420px; background: rgb(74 92 106 / 0.5); }
-.glass-backdrop span:nth-child(3) { top: 48%; left: 22%; width: 44%; height: 380px; background: rgb(17 33 45 / 0.42); }
-.glass-backdrop span:nth-child(4) { bottom: 4%; right: 6%; width: 36%; height: 300px; background: rgb(155 168 171 / 0.8); }
-.glass-backdrop span:nth-child(5) { bottom: -4%; left: -4%; width: 34%; height: 280px; background: rgb(74 92 106 / 0.45); }
 
 .glass-panel {
   border-radius: 26px;
@@ -708,6 +683,36 @@ body {
     inset 1px 1px 0 rgb(255 255 255 / 0.65),
     inset -1px -1px 0 rgb(74 92 106 / 0.18),
     0 22px 44px -24px rgb(6 20 27 / 0.45);
+}
+
+/* Próximos 7 dias: o dia em foco sobe um pouco e ganha o cartão; os outros recuam */
+.chart-day {
+  transition: opacity 200ms var(--ease-out-strong);
+}
+
+.chart-day .chart-bar {
+  transition: transform 200ms var(--ease-out-strong), box-shadow 200ms var(--ease-out-strong);
+}
+
+.chart-day[data-active] .chart-bar {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 18px -10px rgb(6 20 27 / 0.55);
+}
+
+.chart-day[data-dimmed] {
+  opacity: 0.45;
+}
+
+.chart-day:focus-visible {
+  box-shadow: 0 0 0 2px var(--color-ardosia-800);
+}
+
+.chart-tip {
+  border-radius: 14px;
+  /* Sólido, não vidro: o cartão passa por cima do título e precisa ler limpo */
+  background: var(--color-ardosia-200);
+  box-shadow: inset 1px 1px 0 rgb(255 255 255 / 0.7), 0 14px 28px -12px rgb(6 20 27 / 0.5), 0 2px 6px rgb(6 20 27 / 0.12);
+  animation: mo-swap 160ms var(--ease-out-strong) backwards;
 }
 
 /* Trilho de vidro para os atalhos de período */
@@ -744,7 +749,6 @@ body {
 }
 
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .glass-backdrop { display: none; }
   .glass-panel,
   .glass-track,
   .glass-dialog {
@@ -755,7 +759,6 @@ body {
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .glass-backdrop { display: none; }
   .glass-panel,
   .glass-track,
   .glass-dialog {
@@ -824,6 +827,9 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .chart-day[data-active] .chart-bar {
+    transform: none;
+  }
   .reserva-card {
     animation: pass-fade 300ms ease both;
   }

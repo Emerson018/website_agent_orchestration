@@ -20,14 +20,6 @@ export default function DashboardView({ bookings, config, onGuest }) {
 
   return (
     <section aria-labelledby="dashboard-title" className="glass-root pb-6">
-      <div className="glass-backdrop" aria-hidden>
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 id="dashboard-title" className="text-[24px] font-semibold leading-tight tracking-[-0.02em] text-ardosia-950 sm:text-[30px]">
