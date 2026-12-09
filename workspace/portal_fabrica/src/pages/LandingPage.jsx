@@ -137,10 +137,10 @@ const SOLUCOES = [
     titulo: 'Site',
     resumo: 'Para quem precisa ser encontrado.',
     problema:
-      'Sem um lugar seu, quem procura o seu negócio depende do que estiver espalhado no Google e no Instagram, e nem sempre acha preço, horário ou caminho.',
+      'Quem procura o seu negócio não acha preço, horário nem endereço num lugar só.',
     solucao:
-      'Uma página criada do zero com a sua cara: o cardápio ou os serviços, as fotos, o horário e o mapa, e um botão que leva direto ao seu WhatsApp.',
-    ideal: 'Restaurantes, cafés, lojas e qualquer negócio que vive de ser encontrado.'
+      'Uma página com a sua cara: cardápio ou serviços, fotos, horário, mapa e botão para o WhatsApp.',
+    ideal: 'Restaurantes, cafés e lojas.'
   },
   {
     titulo: 'Agenda',
@@ -833,7 +833,7 @@ export default function LandingPage() {
             Valores
           </h2>
           {modoPrecos === 'grade' ? (
-            <div className="relative mx-auto -mt-1 max-w-[1180px] sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)]">
+            <div className="relative mx-auto mt-1 max-w-[1180px] sm:-mt-[clamp(0.3rem,1.4vw,1.25rem)]">
               <PriceGrid onChoose={handleChoosePrice} />
             </div>
           ) : (
@@ -843,7 +843,7 @@ export default function LandingPage() {
             ref={precosRowRef}
             tabIndex={0}
             aria-label="Preços: deslize para o lado para comparar"
-            className="swipe-row relative mx-auto -mt-1 max-w-[1180px] sm:-mt-[clamp(0.9rem,3.6vw,3.3rem)] max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:items-stretch max-lg:gap-4 max-lg:px-5 max-lg:pb-10 max-lg:scroll-px-5 sm:max-lg:-mx-8 sm:max-lg:px-8 sm:max-lg:scroll-px-8 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0"
+            className="swipe-row relative mx-auto mt-1 max-w-[1180px] sm:-mt-[clamp(0.3rem,1.4vw,1.25rem)] max-lg:-mx-5 max-lg:flex max-lg:snap-x max-lg:snap-mandatory max-lg:overflow-x-auto max-lg:items-stretch max-lg:gap-4 max-lg:px-5 max-lg:pb-10 max-lg:scroll-px-5 sm:max-lg:-mx-8 sm:max-lg:px-8 sm:max-lg:scroll-px-8 lg:grid lg:grid-cols-3 lg:gap-x-6 lg:gap-y-0"
           >
             {PRICE_COLUMNS.map((column, i) => (
               <PriceColumn key={column.titulo} column={column} index={i} onChoose={handleChoosePrice} />
