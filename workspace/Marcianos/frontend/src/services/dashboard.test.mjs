@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { STATUS } from './agenda.js';
-import { guestKey, guestProfile, guestSections, periodRange, summary } from './dashboard.js';
+import { guestKey, guestProfile, guestSections, nextDays, periodRange, summary } from './dashboard.js';
 
 const TODAY = new Date('2099-03-15T12:00:00');
 
@@ -123,4 +123,17 @@ test('no período, novos fizeram a primeira Visita nele e os que voltaram já ti
   const s = guestSections(bookings, periodRange('30d', TODAY), TODAY);
   assert.equal(s.novos, 1);
   assert.equal(s.recorrentes, 1);
+});
+
+test('os próximos 7 dias começam hoje e mostram reservas sobre a capacidade de cada dia aberto', () => {
+  // 15/03/2099 é domingo; o restaurante abre de terça a domingo, 2 horários de 5 vagas
+  const config = { dias_funcionamento: [2, 3, 4, 5, 6, 0], horarios_disponiveis: ['19:00', '20:00'], vagas_padrao: 5, limites_customizados: { '2099-03-17': { '20:00': 0 } } };
+  const bookings = [b('2099-03-15', 2), b('2099-03-15', 4, STATUS.CANCELADA), b('2099-03-17', 6, STATUS.PRE_RESERVA), b('2099-03-22', 2)];
+  const days = nextDays(bookings, config, TODAY);
+  assert.equal(days.length, 7);
+  assert.deepEqual(days[0], { dateKey: '2099-03-15', open: true, reservas: 1, pessoas: 2, capacidade: 10 });
+  assert.equal(days[1].open, false); // segunda
+  assert.equal(days[2].capacidade, 5); // 20:00 fechado por exceção
+  assert.equal(days[2].reservas, 1); // pré-reserva ocupa lugar
+  assert.equal(days[6].dateKey, '2099-03-21');
 });

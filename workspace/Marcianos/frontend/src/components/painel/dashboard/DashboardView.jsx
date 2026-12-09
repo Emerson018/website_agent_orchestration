@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Minus } from 'lucide-react';
-import { guestSections, periodRange, summary } from '../../../services/dashboard';
+import { guestSections, nextDays, periodRange, summary } from '../../../services/dashboard';
+import NextDaysChart from './NextDaysChart';
 import ClientesSection from './ClientesSection';
 import { PERIODS, formatDelta, formatPct } from './format';
 
@@ -10,6 +11,7 @@ export default function DashboardView({ bookings, config, onGuest }) {
   const period = PERIODS.find((p) => p.id === preset);
   const range = useMemo(() => periodRange(preset, new Date()), [preset]);
   const band = useMemo(() => summary(bookings, range, new Date()), [bookings, range]);
+  const proximos = useMemo(() => nextDays(bookings, config, new Date()), [bookings, config]);
   const clientes = useMemo(() => guestSections(bookings, range, new Date()), [bookings, range]);
 
   return (
@@ -53,6 +55,8 @@ export default function DashboardView({ bookings, config, onGuest }) {
         />
         <Figure i={3} label="Pré-reservas esperando" value={band.preEsperando} tone="amarelo" note={band.preEsperando ? 'para você confirmar' : 'nenhuma para confirmar'} />
       </div>
+
+      <NextDaysChart days={proximos} />
 
       <ClientesSection sections={clientes} appName={config?.app_name || 'Marcianos'} onGuest={onGuest} />
     </section>

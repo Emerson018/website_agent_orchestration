@@ -1,6 +1,6 @@
 // Números do Dashboard do dono, calculados só a partir das reservas da Agenda.
 // Funções puras: recebem as reservas e "hoje", nunca leem o relógio nem o banco.
-import { STATUS, fromDateKey, toDateKey } from './agenda.js';
+import { STATUS, fromDateKey, getSlotLimit, ocupaLugar, toDateKey } from './agenda.js';
 
 const DAY_MS = 86400000;
 
@@ -130,4 +130,27 @@ export function guestSections(bookings, range, today = new Date()) {
     novos,
     recorrentes,
   };
+}
+
+/** Capacidade de um dia: a soma das vagas de cada horário, já com as exceções do dia. Zero se fechado. */
+function dayCapacity(config, dateKey) {
+  const open = (config?.dias_funcionamento || []).includes(fromDateKey(dateKey).getDay());
+  if (!open) return { open, capacidade: 0 };
+  const capacidade = (config.horarios_disponiveis || []).reduce((sum, t) => sum + getSlotLimit(config, dateKey, t), 0);
+  return { open, capacidade };
+}
+
+/** Os próximos dias a partir de hoje: quantas reservas já ocupam lugar, sobre a capacidade do dia. */
+export function nextDays(bookings, config, today = new Date(), count = 7) {
+  const first = toDateKey(today);
+  return Array.from({ length: count }, (_, i) => {
+    const dateKey = addDays(first, i);
+    const own = bookings.filter((b) => b.data === dateKey && ocupaLugar(b.status));
+    return {
+      dateKey,
+      ...dayCapacity(config, dateKey),
+      reservas: own.length,
+      pessoas: own.reduce((sum, b) => sum + (Number(b.pessoas) || 0), 0),
+    };
+  });
 }

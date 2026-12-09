@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useCallback, useEffect, useRef, useState } from 'react';
 import { ExternalLink, Loader2, LogOut, TriangleAlert, X } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { usePainel } from '../components/painel/usePainel';
@@ -6,7 +6,8 @@ import HojeView from '../components/painel/HojeView';
 import SemanaView from '../components/painel/SemanaView';
 import ConfigView from '../components/painel/ConfigView';
 import HistoricoView from '../components/painel/HistoricoView';
-import DashboardView from '../components/painel/dashboard/DashboardView';
+// O Dashboard (e a biblioteca de gráficos) só carrega quando o dono abre a aba
+const DashboardView = lazy(() => import('../components/painel/dashboard/DashboardView'));
 import ReservaDialog from '../components/painel/ReservaDialog';
 import GuestDialog from '../components/painel/GuestDialog';
 import logo from '../logo.png';
@@ -135,7 +136,17 @@ function AdminDashboard() {
           <div role="tabpanel" id={`panel-${tab}`} aria-labelledby={`tab-${tab}`} tabIndex={-1}>
             {tab === 'hoje' && <HojeView bookings={bookings} config={config} onStatus={changeStatus} onOpen={setSelected} />}
             {tab === 'semana' && <SemanaView bookings={bookings} config={config} onOpen={setSelected} />}
-            {tab === 'dashboard' && <DashboardView bookings={bookings} config={config} onGuest={setGuestPhone} />}
+            {tab === 'dashboard' && (
+              <Suspense
+                fallback={
+                  <p className="flex items-center gap-2 text-[15px] text-ardosia-800" role="status">
+                    <Loader2 className="size-4 animate-spin" aria-hidden /> Carregando o dashboard…
+                  </p>
+                }
+              >
+                <DashboardView bookings={bookings} config={config} onGuest={setGuestPhone} />
+              </Suspense>
+            )}
             {tab === 'config' && <ConfigView config={config} usingDb={usingDb} onSave={saveConfig} onDirtyChange={handleDirty} />}
             {tab === 'historico' && <HistoricoView logs={logs} />}
           </div>
